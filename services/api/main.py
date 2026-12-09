@@ -1,0 +1,747 @@
+"""TripMate Rehearsal API.
+
+    uvicorn services.api.main:app --reload
+
+Anonymous use is allowed: creating a plan returns an ``edit_token`` that the
+client sends back as ``X-Edit-Token`` to change it. Signed-in users own their
+plans instead. Squad members never see each other's budgets.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import hmac
+import io
+import json
+import logging
+import os
+import re
+import secrets
+import threading
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any, Optional
+
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, EmailStr, Field
+
+load_dotenv()
+
+from services.agents import graph as agent_graph  # noqa: E402
+from services.agents.live import replan  # noqa: E402
+from services.agents.repair_agent import propose_fixes, repair_graph  # noqa: E402
+from services.core.rate_limit import RateLimitExceeded, check_rate_limit  # noqa: E402
+from services.engine.cli import load as load_sample  # noqa: E402
+from services.engine.models import Plan, RehearsalResult, Traveller, World  # noqa: E402
+from services.engine.rehearse import rehearse  # noqa: E402
+from services.engine.repair import fix_all  # noqa: E402
+from services.tools import curated  # noqa: E402
+
+from .auth import create_access_token, get_current_user_id, hash_password, require_user_id, verify_password  # noqa: E402
+from .store import get_store, new_id  # noqa: E402
+
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger("tripmate.api")
+
+ROOT = Path(__file__).resolve().parents[2]
+SAMPLES = ROOT / "data" / "samples"
+WEB_DIST = ROOT / "apps" / "web" / "dist"
+MAX_UPLOAD = 5 * 1024 * 1024
+MAX_TEXT = 40_000
+
+
+# ------------------------------------------------------------------ events
+
+
+class EventBus:
+    """Per-plan progress events: kept in memory so late SSE subscribers can replay them."""
+
+    def __init__(self) -> None:
+        self.history: dict[str, list[dict]] = {}
+        self.subs: dict[str, set[asyncio.Queue]] = {}
+        self.loop: asyncio.AbstractEventLoop | None = None
+        self.lock = threading.Lock()
+
+    def publish(self, plan_id: str, event: dict) -> None:
+        event = {**event, "at": dt.datetime.now(dt.timezone.utc).isoformat()}
+        with self.lock:
+            self.history.setdefault(plan_id, []).append(event)
+            del self.history[plan_id][:-200]
+            subs = list(self.subs.get(plan_id, ()))
+        for q in subs:
+            if self.loop:
+                self.loop.call_soon_threadsafe(q.put_nowait, event)
+
+    def subscribe(self, plan_id: str) -> tuple[asyncio.Queue, list[dict]]:
+        q: asyncio.Queue = asyncio.Queue()
+        with self.lock:
+            self.subs.setdefault(plan_id, set()).add(q)
+            past = list(self.history.get(plan_id, []))
+        return q, past
+
+    def unsubscribe(self, plan_id: str, q: asyncio.Queue) -> None:
+        with self.lock:
+            self.subs.get(plan_id, set()).discard(q)
+
+
+bus = EventBus()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    bus.loop = asyncio.get_running_loop()
+    get_store()
+    yield
+
+
+app = FastAPI(title="TripMate Rehearsal", version="0.2.0", lifespan=lifespan)
+origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+
+
+@app.exception_handler(RateLimitExceeded)
+async def _rate_limited(_: Request, exc: RateLimitExceeded):
+    return JSONResponse(status_code=429, content={"detail": exc.message}, headers={"Retry-After": str(exc.retry_after_seconds)})
+
+
+def _limit(request: Request, user_id: str | None) -> None:
+    check_rate_limit(request.client.host if request.client else "unknown", user_id)
+
+
+# ------------------------------------------------------------------ helpers
+
+
+def _plan_row(plan_id: str) -> dict:
+    row = get_store().get_plan(plan_id)
+    if not row:
+        raise HTTPException(404, "No plan with that id.")
+    return row
+
+
+async def _editor(request: Request, plan_id: str) -> dict:
+    """The plan row, if the caller may change it (owner, or holder of the edit token)."""
+    row = _plan_row(plan_id)
+    uid = await get_current_user_id(request)
+    token = request.headers.get("X-Edit-Token", "")
+    secret = (row.get("extras") or {}).get("edit_token", "")
+    if (uid and row.get("owner_id") == uid) or (token and secret and hmac.compare_digest(token, secret)):
+        return row
+    raise HTTPException(403, "You can view this plan but not change it. Use the device that created it, or sign in as its owner.")
+
+
+def _plan_from_row(row: dict) -> Plan:
+    if not row.get("doc"):
+        raise HTTPException(409, "This plan is still being read. Try again in a moment.")
+    return Plan.model_validate(row["doc"])
+
+
+def _with_squad(plan: Plan) -> Plan:
+    """The plan with squad members' private caps added, for rehearsal only."""
+    trs = get_store().travellers(plan.id)
+    if not trs:
+        return plan
+    p = plan.model_copy(deep=True)
+    group = [Traveller(id="group", name="Each person", budget_cap=plan.budget_pp)] if plan.budget_pp else []
+    p.travellers = group + [Traveller(id=t["id"], name=t["name"], budget_cap=t["budget_cap"], must_dos=t["must_dos"],
+                                      vetoes=t["vetoes"]) for t in trs]
+    return p
+
+
+SQUAD_MSG = "Costs more than one person in your squad said they can spend. They see the details on their own badge."
+
+
+def _redact(result: dict) -> dict:
+    """Remove squad members' budget amounts from a rehearsal before anyone sees it."""
+    out = dict(result)
+    bps = []
+    for b in result.get("breakpoints", []):
+        if b.get("rule_id") == "over_budget" and (b.get("traveller_id") or "").startswith("trv_"):
+            b = {**b, "title": "Over someone's budget", "message": SQUAD_MSG, "evidence": [], "traveller_id": None}
+        bps.append(b)
+    out["breakpoints"] = bps
+    return out
+
+
+def _save_rehearsal(plan_id: str, res: RehearsalResult) -> dict:
+    data = _redact(res.model_dump(mode="json"))
+    rid = get_store().save_rehearsal(plan_id, data)
+    return {"id": rid, **data}
+
+
+def _rehearse_row(row: dict, refresh_world: bool = False, emit=None) -> tuple[Plan, dict, str]:
+    plan = _plan_from_row(row)
+    if refresh_world:
+        state = agent_graph.rerun_from_plan(plan, row.get("world"), emit=emit)
+        world = World.model_validate(state["world"])
+        plan = Plan.model_validate(state["plan"])
+        summary = state["summary"]
+        get_store().set_world(row["id"], state["world"])
+    else:
+        world = World.model_validate(row.get("world") or {})
+        summary = None
+    res = rehearse(_with_squad(plan), world)
+    saved = _save_rehearsal(row["id"], res)
+    if summary is None or get_store().travellers(plan.id):
+        # Summarize the redacted result: the summary is shown on the share page too.
+        summary = agent_graph.summarize(plan, RehearsalResult.model_validate({k: v for k, v in saved.items() if k != "id"}))
+    extras = row.get("extras") or {}
+    extras["summary"] = summary
+    get_store().set_plan_extras(row["id"], extras)
+    _refresh_badges(plan, res)
+    return plan, saved, summary
+
+
+def _public_plan(row: dict, include_source: bool = True) -> dict:
+    extras = row.get("extras") or {}
+    latest = get_store().latest_rehearsal(row["id"])
+    return {
+        "id": row["id"], "title": row["title"], "destination": row.get("destination"), "status": row["status"],
+        "error": row.get("error"), "version": row["version"], "source_type": row["source_type"],
+        "source_text": row.get("source_text") if include_source else None,
+        "doc": row.get("doc"), "summary": extras.get("summary"), "parser": extras.get("parser"),
+        "rehearsal_id": latest["id"] if latest else None, "score": latest["score"] if latest else None,
+        "created_at": row["created_at"], "updated_at": row["updated_at"], "owned": bool(row.get("owner_id")),
+    }
+
+
+# -------------------------------------------------------------------- auth
+
+
+class Credentials(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
+    name: Optional[str] = Field(default=None, max_length=60)
+
+
+@app.post("/api/auth/register")
+def register(body: Credentials):
+    store = get_store()
+    if store.user_by_email(body.email.lower()):
+        raise HTTPException(409, "That email already has an account. Sign in instead.")
+    uid = store.create_user(body.email.lower(), hash_password(body.password), name=body.name)
+    return {"token": create_access_token(uid, body.email.lower()), "user": {"id": uid, "email": body.email.lower(), "name": body.name}}
+
+
+@app.post("/api/auth/login")
+def login(body: Credentials):
+    user = get_store().user_by_email(body.email.lower())
+    if not user or not user.get("password_hash") or not verify_password(body.password, user["password_hash"]):
+        raise HTTPException(401, "Wrong email or password.")
+    return {"token": create_access_token(user["id"], user["email"]), "user": {"id": user["id"], "email": user["email"], "name": user.get("name")}}
+
+
+@app.get("/api/auth/me")
+async def me(user_id: str = Depends(require_user_id)):
+    user = get_store().one("SELECT id, email, name FROM users WHERE id = ?", (user_id,))
+    if not user:
+        raise HTTPException(401, "Account not found.")
+    return user
+
+
+# ------------------------------------------------------------------- plans
+
+
+@app.get("/api/health")
+def health():
+    from services.agents import llm
+
+    return {"ok": True, "llm": llm.available(), "offline": os.getenv("TRIPMATE_OFFLINE") == "1",
+            "db": "postgres" if get_store().pg else "sqlite"}
+
+
+@app.get("/api/samples")
+def samples():
+    out = []
+    for p in sorted(SAMPLES.glob("*.json")):
+        plan, world = load_sample(str(p))
+        res = rehearse(plan, world)
+        out.append({"id": p.stem, "title": plan.title, "destination": plan.destination, "origin": plan.origin,
+                    "days": len(plan.days), "party_size": plan.party_size, "budget_pp": plan.budget_pp, "score": res.score,
+                    "counts": res.counts, "text": (SAMPLES / f"{p.stem}.txt").read_text() if (SAMPLES / f"{p.stem}.txt").exists() else None})
+    order = {"gokarna": 0}
+    return sorted(out, key=lambda s: (order.get(s["id"], 1), s["id"]))
+
+
+@app.get("/api/destinations")
+def destinations():
+    return [{"id": d["id"], "name": d["name"], "state": d.get("state"), "places": len(d.get("places", []))}
+            for d in curated.load()["destinations"]]
+
+
+class NewPlan(BaseModel):
+    type: str = Field(pattern="^(vibe|text|sample)$")
+    text: Optional[str] = Field(default=None, max_length=MAX_TEXT)
+    sample: Optional[str] = Field(default=None, pattern="^[a-z0-9_-]{1,40}$")
+
+
+def _extract_pdf(data: bytes) -> str:
+    from pypdf import PdfReader
+
+    reader = PdfReader(io.BytesIO(data))
+    text = "\n".join((page.extract_text() or "") for page in reader.pages[:30])
+    return text.strip()
+
+
+def _run_intake_job(plan_id: str, job_id: str, text: str, kind: str) -> None:
+    store = get_store()
+    store.update_job(job_id, "running")
+
+    def emit(ev: dict) -> None:
+        bus.publish(plan_id, ev)
+
+    try:
+        state = agent_graph.run_intake(text, kind, plan_id, emit=emit)
+        plan = Plan.model_validate(state["plan"])
+        plan.id = plan_id
+        store.save_plan_doc(plan_id, plan.model_dump(mode="json"), reason="parsed", world=state["world"], status="parsing", bump=False)
+        if state.get("text") and kind == "vibe":
+            store.execute("UPDATE plans SET source_text = ? WHERE id = ?", (state["text"], plan_id))
+        res = RehearsalResult.model_validate(state["result"])
+        saved = _save_rehearsal(plan_id, res)
+        row = store.get_plan(plan_id)
+        extras = row.get("extras") or {}
+        extras.update(summary=state.get("summary"), parser=state.get("parser"))
+        store.set_plan_extras(plan_id, extras)
+        store.set_plan_status(plan_id, "ready")
+        store.update_job(job_id, "done", result={"rehearsal_id": saved["id"], "score": saved["score"]})
+        bus.publish(plan_id, {"type": "done", "plan_id": plan_id, "rehearsal_id": saved["id"], "score": saved["score"]})
+    except Exception as e:  # noqa: BLE001
+        logger.exception("intake failed for %s", plan_id)
+        msg = str(e) if isinstance(e, ValueError) else "Something went wrong while reading this plan. Try again, or paste it as text."
+        store.set_plan_status(plan_id, "error", msg)
+        store.update_job(job_id, "error", result={"error": msg})
+        bus.publish(plan_id, {"type": "error", "message": msg})
+
+
+@app.post("/api/plans", status_code=201)
+async def create_plan(request: Request):
+    """JSON {type, text|sample}, or multipart with a file (PDF or .txt) and an optional type."""
+    user_id = await get_current_user_id(request)
+    _limit(request, user_id)
+    ctype = request.headers.get("content-type", "")
+    if ctype.startswith("multipart/"):
+        form = await request.form()
+        f = form.get("file")
+        if f is None or not hasattr(f, "read"):
+            raise HTTPException(400, "Attach a PDF or text file as 'file'.")
+        data = await f.read()
+        if len(data) > MAX_UPLOAD:
+            raise HTTPException(413, "That file is over 5 MB.")
+        name = (getattr(f, "filename", "") or "").lower()
+        if name.endswith(".pdf") or data[:4] == b"%PDF":
+            try:
+                text = await asyncio.to_thread(_extract_pdf, data)
+            except Exception:  # noqa: BLE001
+                raise HTTPException(400, "I couldn't read that PDF. Try copying its text instead.")
+            kind = "pdf"
+        else:
+            text, kind = data.decode("utf-8", errors="replace"), "text"
+        if len(text.strip()) < 20:
+            raise HTTPException(400, "That file has almost no text I can read (scanned PDFs aren't supported yet).")
+        body = NewPlan(type="text", text=text[:MAX_TEXT])
+    else:
+        try:
+            body = NewPlan.model_validate(await request.json())
+        except Exception as e:  # noqa: BLE001
+            raise HTTPException(422, f"Send JSON like {{\"type\": \"text\", \"text\": \"...\"}}. ({e.__class__.__name__})")
+        kind = body.type
+    store = get_store()
+    edit_token = secrets.token_urlsafe(24)
+    if body.type == "sample":
+        path = SAMPLES / f"{body.sample}.json"
+        if not body.sample or not path.exists():
+            raise HTTPException(404, "No sample with that name.")
+        plan, world = load_sample(str(path))
+        pid = new_id("pln")
+        plan.id = pid
+        store.create_plan(plan_id=pid, title=plan.title, source_type="sample", owner_id=user_id, status="ready",
+                          source_text=(SAMPLES / f"{body.sample}.txt").read_text() if (SAMPLES / f"{body.sample}.txt").exists() else None,
+                          doc=plan.model_dump(mode="json"), world=world.model_dump(mode="json"), destination=plan.destination,
+                          start_date=plan.start_date.isoformat() if plan.start_date else None)
+        store.set_plan_extras(pid, {"edit_token": edit_token})
+        res = rehearse(plan, world)
+        saved = _save_rehearsal(pid, res)
+        store.set_plan_extras(pid, {"edit_token": edit_token, "summary": agent_graph.summarize(plan, res), "sample": body.sample})
+        bus.publish(pid, {"type": "done", "plan_id": pid, "rehearsal_id": saved["id"], "score": saved["score"]})
+        return {"id": pid, "edit_token": edit_token, "status": "ready", "rehearsal_id": saved["id"]}
+    text = (body.text or "").strip()
+    if len(text) < 8:
+        raise HTTPException(400, "Tell me a bit more: a destination and how many days, or paste a plan.")
+    title = re.sub(r"\s+", " ", text.split("\n")[0])[:80]
+    pid = store.create_plan(title=title, source_type=kind, source_text=text, owner_id=user_id, status="parsing")
+    store.set_plan_extras(pid, {"edit_token": edit_token})
+    job = store.create_job(pid, "intake")
+    asyncio.get_running_loop().run_in_executor(None, _run_intake_job, pid, job, text, kind)
+    return {"id": pid, "edit_token": edit_token, "status": "parsing", "job_id": job, "stream": f"/api/plans/{pid}/stream"}
+
+
+@app.get("/api/plans/{plan_id}/stream")
+async def stream(plan_id: str, request: Request):
+    row = _plan_row(plan_id)
+    q, past = bus.subscribe(plan_id)
+
+    async def gen():
+        try:
+            yield f"data: {json.dumps({'type': 'hello', 'status': row['status'], 'steps': agent_graph.STEPS})}\n\n"
+            for ev in past:
+                yield f"data: {json.dumps(ev)}\n\n"
+            if row["status"] != "parsing" or any(e["type"] in ("done", "error") for e in past):
+                if not any(e["type"] in ("done", "error") for e in past):
+                    yield f"data: {json.dumps({'type': 'done' if row['status'] == 'ready' else 'error', 'message': row.get('error')})}\n\n"
+                return
+            while True:
+                if await request.is_disconnected():
+                    return
+                try:
+                    ev = await asyncio.wait_for(q.get(), timeout=15)
+                except asyncio.TimeoutError:
+                    yield ": keep-alive\n\n"
+                    continue
+                yield f"data: {json.dumps(ev)}\n\n"
+                if ev["type"] in ("done", "error"):
+                    return
+        finally:
+            bus.unsubscribe(plan_id, q)
+
+    return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.get("/api/plans")
+async def list_plans(request: Request, ids: str = ""):
+    uid = await get_current_user_id(request)
+    store = get_store()
+    want = [i for i in ids.split(",") if re.fullmatch(r"pln_[0-9a-f]{12}", i)][:50]
+    rows = store.list_plans(owner_id=uid) if uid else []
+    if want:
+        seen = {r["id"] for r in rows}
+        rows += [r for r in store.list_plans(ids=want) if r["id"] not in seen]
+    return rows
+
+
+@app.get("/api/plans/{plan_id}")
+def get_plan(plan_id: str):
+    return _public_plan(_plan_row(plan_id))
+
+
+@app.get("/api/plans/{plan_id}/versions")
+def plan_versions(plan_id: str):
+    _plan_row(plan_id)
+    return get_store().query("SELECT version, reason, created_at FROM plan_versions WHERE plan_id = ? ORDER BY version DESC", (plan_id,))
+
+
+class PlanPatch(BaseModel):
+    doc: Optional[dict] = None
+    title: Optional[str] = Field(default=None, max_length=80)
+    base_version: Optional[int] = None
+    refresh_world: bool = True
+
+
+@app.patch("/api/plans/{plan_id}")
+async def patch_plan(plan_id: str, body: PlanPatch, request: Request):
+    row = await _editor(request, plan_id)
+    if body.base_version is not None and body.base_version != row["version"]:
+        raise HTTPException(409, f"This plan changed (now version {row['version']}). Reload and try again.")
+    plan = _plan_from_row(row)
+    if body.doc is not None:
+        try:
+            plan = Plan.model_validate({**body.doc, "id": plan_id})
+        except Exception as e:  # noqa: BLE001
+            raise HTTPException(422, f"That plan doesn't validate: {e}")
+    if body.title:
+        plan.title = body.title
+    store = get_store()
+    store.save_plan_doc(plan_id, plan.model_dump(mode="json"), reason="edited")
+    row = store.get_plan(plan_id)
+    _, saved, summary = await asyncio.to_thread(_rehearse_row, row, body.refresh_world and body.doc is not None)
+    return {"plan": _public_plan(store.get_plan(plan_id)), "rehearsal": saved}
+
+
+@app.delete("/api/plans/{plan_id}", status_code=204)
+async def delete_plan(plan_id: str, request: Request):
+    await _editor(request, plan_id)
+    get_store().delete_plan(plan_id)
+
+
+@app.post("/api/plans/{plan_id}/claim")
+async def claim_plan(plan_id: str, request: Request, user_id: str = Depends(require_user_id)):
+    await _editor(request, plan_id)
+    get_store().claim_plan(plan_id, user_id)
+    return {"ok": True}
+
+
+@app.post("/api/plans/{plan_id}/rehearse")
+async def rehearse_plan(plan_id: str, request: Request, refresh: bool = False):
+    user_id = await get_current_user_id(request)
+    _limit(request, user_id)
+    row = _plan_row(plan_id)
+    if refresh:
+        await _editor(request, plan_id)
+    _, saved, summary = await asyncio.to_thread(_rehearse_row, row, refresh)
+    return {**saved, "summary": summary}
+
+
+@app.get("/api/rehearsals/{rehearsal_id}")
+def get_rehearsal(rehearsal_id: str):
+    row = get_store().get_rehearsal(rehearsal_id)
+    if not row:
+        raise HTTPException(404, "No rehearsal with that id.")
+    plan_row = get_store().get_plan(row["plan_id"])
+    return {"id": row["id"], "plan_id": row["plan_id"], "created_at": row["created_at"],
+            "current_version": plan_row["version"] if plan_row else None,
+            "summary": ((plan_row or {}).get("extras") or {}).get("summary"), **row["result"]}
+
+
+# ------------------------------------------------------------------- fixes
+
+
+class FixRequest(BaseModel):
+    breakpoint_id: str
+
+
+def _load_for_fix(rehearsal_id: str) -> tuple[dict, dict, Plan, World, RehearsalResult]:
+    store = get_store()
+    reh = store.get_rehearsal(rehearsal_id)
+    if not reh:
+        raise HTTPException(404, "No rehearsal with that id.")
+    row = _plan_row(reh["plan_id"])
+    if row["version"] != reh["plan_version"]:
+        raise HTTPException(409, "The plan changed since this rehearsal. Rehearse again first.")
+    plan = _with_squad(_plan_from_row(row))
+    world = World.model_validate(row.get("world") or {})
+    return reh, row, plan, world, rehearse(plan, world)
+
+
+@app.post("/api/rehearsals/{rehearsal_id}/fixes")
+async def propose(rehearsal_id: str, body: FixRequest, request: Request):
+    _limit(request, await get_current_user_id(request))
+    reh, row, plan, world, res = _load_for_fix(rehearsal_id)
+    if not any(b.id == body.breakpoint_id for b in res.breakpoints):
+        raise HTTPException(404, "That breakpoint isn't in this rehearsal.")
+    thread = f"{rehearsal_id}:{body.breakpoint_id}"
+    cfg = {"configurable": {"thread_id": thread}}
+
+    def run():
+        return repair_graph().invoke({"plan": plan.model_dump(mode="json"), "world": world.model_dump(mode="json"),
+                                      "result": res.model_dump(mode="json"), "breakpoint_id": body.breakpoint_id}, cfg)
+
+    out = await asyncio.to_thread(run)
+    state = repair_graph().get_state(cfg).values
+    fixes = state.get("fixes") or []
+    for f in fixes:
+        doc = state["fix_plans"][f["id"]]
+        doc["travellers"] = _plan_from_row(row).model_dump(mode="json")["travellers"]
+        get_store().save_fix(fix_id=f["id"], rehearsal_id=rehearsal_id, breakpoint_id=body.breakpoint_id, operator=f["operator"],
+                             summary=f["summary"], diff=f["diff"], score_gain=f["score_gain"], plan_doc=doc)
+        get_store().execute("UPDATE fixes SET status = ? WHERE id = ?", (f"thread:{thread}", f["id"]))
+    return {"breakpoint_id": body.breakpoint_id, "fixes": fixes,
+            "message": None if fixes else "No small change fixes this without breaking something else. Try editing the plan by hand."}
+
+
+@app.post("/api/rehearsals/{rehearsal_id}/fix-all")
+async def propose_fix_all(rehearsal_id: str, request: Request):
+    _limit(request, await get_current_user_id(request))
+    reh, row, plan, world, res = _load_for_fix(rehearsal_id)
+    out = await asyncio.to_thread(fix_all, plan, world)
+    if not out.applied:
+        return {"fix": None, "steps": [], "message": "No verified fixes for the red breakpoints."}
+    fid = "fix_all_" + secrets.token_hex(5)
+    doc = out.plan.model_dump(mode="json")
+    doc["travellers"] = _plan_from_row(row).model_dump(mode="json")["travellers"]
+    diff = []
+    for a in out.applied:
+        diff.extend(a.diff)
+    steps = [{"summary": a.summary, "operator": a.operator, "score_before": a.score_before, "score_after": a.score_after} for a in out.applied]
+    get_store().save_fix(fix_id=fid, rehearsal_id=rehearsal_id, breakpoint_id="*", operator="fix_all",
+                         summary=" ".join(s["summary"] for s in steps), diff=diff, score_gain=out.result.score - res.score, plan_doc=doc)
+    return {"fix": {"id": fid, "score_before": res.score, "score_after": out.result.score, "steps": steps,
+                    "diff": diff, "after_counts": out.result.counts}}
+
+
+@app.post("/api/fixes/{fix_id}/apply")
+async def apply_fix(fix_id: str, request: Request):
+    store = get_store()
+    fix = store.get_fix(fix_id)
+    if not fix:
+        raise HTTPException(404, "No fix with that id.")
+    reh = store.get_rehearsal(fix["rehearsal_id"])
+    row = await _editor(request, reh["plan_id"])
+    if row["version"] != reh["plan_version"]:
+        raise HTTPException(409, "The plan changed since this fix was proposed. Rehearse again for fresh fixes.")
+    status = fix.get("status") or ""
+    doc = fix["plan_doc"]
+    if status.startswith("thread:"):
+        from langgraph.types import Command
+
+        cfg = {"configurable": {"thread_id": status.split(":", 1)[1]}}
+        try:
+            snap = repair_graph().get_state(cfg)
+            if snap.next:
+                final = await asyncio.to_thread(repair_graph().invoke, Command(resume=fix_id), cfg)
+                if final.get("applied_plan"):
+                    doc = {**final["applied_plan"], "travellers": doc.get("travellers", [])}
+        except Exception as e:  # noqa: BLE001
+            logger.info("repair thread not resumable (%s); applying stored fix", e)
+    store.save_plan_doc(row["id"], {**doc, "id": row["id"]}, reason=f"fix: {fix['summary'][:120]}")
+    store.set_fix_status(fix_id, "applied")
+    _, saved, summary = await asyncio.to_thread(_rehearse_row, store.get_plan(row["id"]))
+    return {"plan": _public_plan(store.get_plan(row["id"])), "rehearsal": {**saved, "summary": summary}}
+
+
+# ------------------------------------------------------------------- squad
+
+
+def _badge(plan: Plan, res: RehearsalResult, t: dict) -> dict:
+    spend = max(res.spend_pp.values()) if res.spend_pp else 0.0
+    cap = t.get("budget_cap")
+    if not cap:
+        budget = "unknown"
+    elif spend <= 0.9 * cap:
+        budget = "fits"
+    elif spend <= cap:
+        budget = "tight"
+    else:
+        budget = "over"
+    names = [(s.name.lower(), s.category.lower()) for d in plan.days for s in d.stops]
+
+    def hit(text: str) -> bool:
+        w = text.lower().strip()
+        return bool(w) and any(w in n or w == c or (len(w) > 4 and w.rstrip("s") in n) for n, c in names)
+
+    must = [{"text": m, "met": hit(m)} for m in t.get("must_dos") or []]
+    veto = [{"text": v, "conflict": hit(v)} for v in t.get("vetoes") or []]
+    overall = "clash" if budget == "over" or any(v["conflict"] for v in veto) else (
+        "tight" if budget == "tight" or any(not m["met"] for m in must) else "fits")
+    return {"overall": overall, "budget": budget, "must_dos": must, "vetoes": veto}
+
+
+def _refresh_badges(plan: Plan, res: RehearsalResult) -> None:
+    store = get_store()
+    for t in store.travellers(plan.id):
+        store.update_traveller_badge(t["id"], _badge(plan, res, t))
+
+
+@app.post("/api/plans/{plan_id}/share")
+async def share(plan_id: str, request: Request):
+    await _editor(request, plan_id)
+    token = get_store().create_share(plan_id)
+    return {"token": token, "path": f"/s/{token}"}
+
+
+def _share_row(token: str) -> dict:
+    pid = get_store().resolve_share(token)
+    if not pid:
+        raise HTTPException(404, "This share link doesn't exist or has expired.")
+    return _plan_row(pid)
+
+
+@app.get("/api/share/{token}")
+def get_share(token: str):
+    row = _share_row(token)
+    latest = get_store().latest_rehearsal(row["id"])
+    squad = [{"id": t["id"], "name": t["name"], "badge": {k: v for k, v in (t["badge"] or {}).items()}}
+             for t in get_store().travellers(row["id"])]
+    doc = dict(row.get("doc") or {})
+    doc["travellers"] = []
+    return {"plan": {**_public_plan(row, include_source=False), "doc": doc},
+            "rehearsal": {"id": latest["id"], **_redact(latest["result"])} if latest else None,
+            "squad": squad}
+
+
+class Joiner(BaseModel):
+    name: str = Field(min_length=1, max_length=40)
+    budget_cap: Optional[float] = Field(default=None, ge=0, le=10_000_000)
+    must_dos: list[str] = Field(default_factory=list, max_length=8)
+    vetoes: list[str] = Field(default_factory=list, max_length=8)
+
+
+@app.post("/api/share/{token}/travellers", status_code=201)
+async def join(token: str, body: Joiner, request: Request):
+    _limit(request, await get_current_user_id(request))
+    row = _share_row(token)
+    plan = _plan_from_row(row)
+    world = World.model_validate(row.get("world") or {})
+    res = rehearse(plan, world)
+    t = {"budget_cap": body.budget_cap, "must_dos": [m.strip()[:60] for m in body.must_dos if m.strip()],
+         "vetoes": [v.strip()[:60] for v in body.vetoes if v.strip()]}
+    badge = _badge(plan, res, t)
+    tid = get_store().add_traveller(row["id"], body.name.strip(), body.budget_cap, t["must_dos"], t["vetoes"], badge)
+    # The squad now counts in the plan's rehearsal (with amounts redacted).
+    _rehearse_row(get_store().get_plan(row["id"]))
+    spend = max(res.spend_pp.values()) if res.spend_pp else 0.0
+    private = {"spend_pp": round(spend), "budget_cap": body.budget_cap,
+               "over_by": round(spend - body.budget_cap) if body.budget_cap and spend > body.budget_cap else 0}
+    return {"traveller_id": tid, "badge": badge, "private": private}
+
+
+# -------------------------------------------------------------------- live
+
+
+class CheckIn(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    at: Optional[dt.datetime] = None
+
+
+@app.post("/api/plans/{plan_id}/live/checkin")
+async def checkin(plan_id: str, body: CheckIn, request: Request):
+    row = await _editor(request, plan_id)
+    plan = _plan_from_row(row)
+    world = World.model_validate(row.get("world") or {})
+    tz = dt.timezone(dt.timedelta(minutes=plan.tz_offset_min))
+    at = body.at.astimezone(tz).replace(tzinfo=None) if body.at and body.at.tzinfo else (
+        body.at or dt.datetime.now(tz).replace(tzinfo=None))
+    get_store().add_checkin(plan_id, body.lat, body.lon, at.isoformat())
+    out = await asyncio.to_thread(replan, plan, world, body.lat, body.lon, at)
+    if out.get("result"):
+        out["result"] = _redact(out["result"])
+    if out.get("fixed_result"):
+        out["fixed_result"] = _redact(out["fixed_result"])
+    return out
+
+
+@app.post("/api/plans/{plan_id}/replay", status_code=501)
+def replay(plan_id: str):
+    _plan_row(plan_id)
+    raise HTTPException(501, "Replay video rendering isn't built yet. The rehearsal theater can play the trip in the browser instead.")
+
+
+@app.get("/api/jobs/{job_id}")
+def get_job(job_id: str):
+    job = get_store().get_job(job_id)
+    if not job:
+        raise HTTPException(404, "No job with that id.")
+    return job
+
+
+# ---------------------------------------------------------------- web app
+
+import mimetypes  # noqa: E402
+
+mimetypes.add_type("text/javascript", ".mjs")  # MapLibre's worker is an ES module
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+
+if WEB_DIST.exists():
+    app.mount("/assets", StaticFiles(directory=WEB_DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        if path.startswith("api/"):
+            raise HTTPException(404, "Not found.")
+        f = (WEB_DIST / path).resolve()
+        if path and f.is_file() and WEB_DIST.resolve() in f.parents:
+            return FileResponse(f)
+        return FileResponse(WEB_DIST / "index.html")
+
+
+def run() -> None:  # pragma: no cover
+    import uvicorn
+
+    uvicorn.run("services.api.main:app", host="0.0.0.0", port=int(os.getenv("PORT", "8000")))
+
+
+__all__ = ["app", "Any"]

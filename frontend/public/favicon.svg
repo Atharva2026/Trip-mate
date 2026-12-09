@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
-  <!-- Outer circle -->
-  <circle cx="24" cy="24" r="18" stroke="#E8650A" stroke-width="4.5" />
-  <!-- Compass Pointer -->
-  <path d="M30 18 L26 26 L18 30 L22 22 Z" stroke="#E8650A" stroke-width="3.5" stroke-linejoin="round" fill="none" />
-</svg>

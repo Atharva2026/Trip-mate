@@ -1,34 +1,24 @@
-# --- Stage 1: Build the React Frontend ---
-FROM node:20-alpine AS frontend-builder
-WORKDIR /app/frontend
-
-COPY frontend/package*.json ./
-RUN npm install
-
-COPY frontend/ ./
+# --- Stage 1: build the web app ---
+FROM node:22-alpine AS web
+WORKDIR /web
+COPY apps/web/package*.json ./
+RUN npm ci
+COPY apps/web/ ./
 RUN npm run build
 
-# --- Stage 2: Build the FastAPI Backend ---
+# --- Stage 2: API (serves the built web app too) ---
 FROM python:3.11-slim
 WORKDIR /app
-
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt redis
 
-COPY . .
-
-# Copy built frontend assets to the server package path
-COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
+COPY services/ services/
+COPY data/curated/ data/curated/
+COPY data/samples/ data/samples/
+COPY app.py .
+COPY --from=web /web/dist apps/web/dist
 
 EXPOSE 8000
-
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn services.api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

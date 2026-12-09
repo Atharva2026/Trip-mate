@@ -1,20 +1,9 @@
-# Environments
-.venv/
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-# Git
-.git/
-.gitignore
-
-# Cache
-**/__pycache__/
-**/*.pyc
-
-# Node / Build artifacts
-**/node_modules/
-frontend/dist/
-frontend/node_modules/
+.git
+.venv
+**/node_modules
+apps/web/dist
+data/*.db*
+.env
+*.egg-info
+__pycache__
+.pytest_cache

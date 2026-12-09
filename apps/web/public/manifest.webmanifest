@@ -1,0 +1,10 @@
+{
+  "name": "TripMate Rehearsal",
+  "short_name": "Rehearsal",
+  "description": "Rehearse a trip before you take it, and replan live on the day.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F6F7",
+  "theme_color": "#14212B",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,53 @@
+# TripMate Rehearsal: API + web, Postgres, Redis and a self-hosted OSRM.
+#
+#   ./infra/osrm/prepare.sh            # once: download and preprocess the road graph
+#   docker compose -f infra/docker-compose.yml up --build
+#
+# Then open http://localhost:8000. Put GROQ_API_KEY and JWT_SECRET in ../.env
+# (or leave GROQ_API_KEY out: the app then parses with its heuristic parser).
+
+name: tripmate
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports: ["8000:8000"]
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://tripmate:tripmate@postgres:5432/tripmate
+      REDIS_URL: redis://redis:6379/0
+      OSRM_URL: http://osrm:5000
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+      osrm: { condition: service_started }
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tripmate
+      POSTGRES_PASSWORD: tripmate
+      POSTGRES_DB: tripmate
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tripmate"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:v5.27.1
+    command: ["osrm-routed", "--algorithm", "mld", "/data/region.osrm"]
+    volumes: ["./osrm/data:/data:ro"]
+    ports: ["5000:5000"]
+
+volumes:
+  pgdata:

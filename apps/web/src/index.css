@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/fraunces";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-display: "Fraunces Variable", Georgia, serif;
+
+  --color-paper: #f3f6f7;
+  --color-paper-2: #e6ecee;
+  --color-ink: #14212b;
+  --color-ink-2: #3d4f5c;
+  --color-ink-3: #6b7c88;
+  --color-line: #cfd9dd;
+  --color-route: #0f8b8d;
+  --color-route-2: #2bb3b1;
+  --color-red: #c8372d;
+  --color-red-wash: #fbe9e7;
+  --color-amber: #a86f00;
+  --color-amber-wash: #fdf1d8;
+  --color-tip: #4f6170;
+  --color-tip-wash: #e8edf0;
+  --color-sun: #f2b84b;
+  --color-night: #1d2b4f;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-route-2) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-route);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
