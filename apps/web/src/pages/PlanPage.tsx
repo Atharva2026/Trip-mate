@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CalendarPlus,
   Check,
+  Clock,
   Image as ImageIcon,
   Loader2,
   MapPinned,
@@ -15,6 +16,7 @@ import clsx from "clsx";
 import { api, canEdit } from "../lib/api";
 import type {
   Breakpoint,
+  LeaveBy,
   PlaceMedia,
   PlanDoc,
   PlanRow,
@@ -24,6 +26,8 @@ import type {
 import { usePlaces } from "../lib/places";
 import { PhotoThumb } from "../components/Photo";
 import { NearbyPlaces } from "../components/NearbyPlaces";
+import { Checklist } from "../components/Checklist";
+import { RainPlans } from "../components/RainPlans";
 import { downloadIcs } from "../lib/ics";
 import { PostcardDialog } from "../components/Postcard";
 import { fmtClock, fmtDate, fmtHHMM, inr, minutesOfDay } from "../lib/format";
@@ -182,15 +186,37 @@ function DayEditor({
 
 const WORST = { red: 0, amber: 1, tip: 2 } as const;
 
+function LeaveByLine({ l, why }: { l: LeaveBy; why: boolean }) {
+  const tight = l.slack_min <= 15;
+  return (
+    <p
+      className={clsx(
+        "mt-1 flex items-start gap-1.5 text-sm",
+        tight ? "text-amber" : "text-ink-3",
+      )}
+    >
+      <Clock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+      <span>
+        <span className={clsx("font-medium", !tight && "text-ink-2")}>
+          Leave by {fmtClock(l.leave_by)}
+        </span>
+        {why || tight ? `, or ${l.because.reason}.` : ""}
+      </span>
+    </p>
+  );
+}
+
 function DayList({
   doc,
   r,
   edit,
   photos,
+  leave,
 }: {
   doc: PlanDoc;
   r?: Rehearsal;
   photos?: Record<string, PlaceMedia>;
+  leave?: Record<string, LeaveBy>;
   edit?: {
     set: (di: number, si: number, patch: Record<string, unknown>) => void;
   };
@@ -348,6 +374,23 @@ function DayList({
                             </span>
                           </p>
                         ))}
+                      {!edit && leave?.[s.id] && (
+                        <LeaveByLine
+                          l={leave[s.id]}
+                          why={(() => {
+                            // Say why only when the reason changes from the stop before.
+                            const prev = d.stops
+                              .slice(0, si)
+                              .reverse()
+                              .find((x) => leave[x.id]);
+                            return (
+                              !prev ||
+                              leave[prev.id].because.reason !==
+                                leave[s.id].because.reason
+                            );
+                          })()}
+                        />
+                      )}
                       {s.source_ref && !edit && (
                         <p className="mt-1 text-sm italic text-ink-3">
                           “{s.source_ref}”
@@ -393,6 +436,28 @@ export function PlanPage() {
     enabled: Boolean(rid),
   });
   const media = usePlaces(plan.data?.status === "ready" ? id : undefined);
+  const ready = plan.data?.status === "ready";
+  const leaveBy = useQuery({
+    queryKey: ["leave-by", id, plan.data?.version],
+    queryFn: () => api.leaveBy(id),
+    enabled: ready,
+  });
+  const prep = useQuery({
+    queryKey: ["checklist", id, plan.data?.version],
+    queryFn: () => api.checklist(id),
+    enabled: ready,
+  });
+  const [rainNote, setRainNote] = useState<string | null>(null);
+  const rain = useQuery({
+    queryKey: [
+      "rain",
+      id,
+      plan.data?.version,
+      media.data?.status === "ready" || media.data?.status === "off",
+    ],
+    queryFn: () => api.rainPlans(id),
+    enabled: ready && Boolean(media.data) && media.data?.status !== "pending",
+  });
   const save = useMutation({
     mutationFn: (doc: PlanDoc) =>
       api.patchPlan(id, { doc, base_version: plan.data?.version }),
@@ -511,9 +576,32 @@ export function PlanPage() {
             onSave={(d) => save.mutate(d)}
           />
         ) : (
-          <DayList doc={p.doc} r={reh.data} photos={media.data?.stops} />
+          <DayList
+            doc={p.doc}
+            r={reh.data}
+            photos={media.data?.stops}
+            leave={
+              leaveBy.data?.plan_version === p.version
+                ? leaveBy.data.stops
+                : undefined
+            }
+          />
         )}
       </div>
+      {prep.data?.plan_version === p.version && (
+        <Checklist planId={id} items={prep.data.items} />
+      )}
+      {rain.data && (
+        <RainPlans
+          plans={rain.data.plan_version === p.version ? rain.data.plans : []}
+          note={rainNote}
+          onSwitched={setRainNote}
+          doc={p.doc}
+          planId={id}
+          version={p.version}
+          editable={mine}
+        />
+      )}
       <NearbyPlaces
         planId={id}
         doc={p.doc}

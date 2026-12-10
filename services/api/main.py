@@ -568,6 +568,76 @@ async def what_if(plan_id: str, body: WhatIf):
             "doc": changed.model_dump(mode="json")}
 
 
+_leave_by_cache: dict[tuple[str, int], dict] = {}
+
+
+@app.get("/api/plans/{plan_id}/leave-by")
+async def plan_leave_by(plan_id: str):
+    """For each stop, the latest you can leave without a later train, sunset or closing time slipping away."""
+    from services.engine.slack import leave_by
+
+    row = _plan_row(plan_id)
+    key = (plan_id, row["version"])
+    if key not in _leave_by_cache:
+        if len(_leave_by_cache) > 500:
+            _leave_by_cache.clear()
+        plan = _with_squad(_plan_from_row(row))
+        world = World.model_validate(row.get("world") or {})
+        _leave_by_cache[key] = await asyncio.to_thread(leave_by, plan, world)
+    return {"plan_version": row["version"], "stops": _leave_by_cache[key]}
+
+
+@app.get("/api/plans/{plan_id}/checklist")
+async def plan_checklist(plan_id: str):
+    """"Before you go": bookings, packing and on-the-day reminders drawn from the rehearsal. No money amounts."""
+    from services.engine.prep import checklist
+
+    row = _plan_row(plan_id)
+    plan = _with_squad(_plan_from_row(row))
+    world = World.model_validate(row.get("world") or {})
+    res = await asyncio.to_thread(rehearse, plan, world)
+    today = dt.datetime.now(dt.timezone(dt.timedelta(minutes=plan.tz_offset_min))).date()
+    return {"plan_version": row["version"], "items": checklist(plan, res, world, today=today)}
+
+
+_rain_cache: dict[tuple, list] = {}
+
+
+def _rain_plans(plan: Plan, world: World, places: list[dict]) -> list[dict]:
+    from services.agents.rainplan import judge, rain_plans
+    from services.agents.resolver import snapshot_world
+
+    base = rehearse(plan, world)
+    out = []
+    for rp in rain_plans(plan, world, places):
+        # Route the swapped-in stop for real before offering it, as saving would.
+        changed = Plan.model_validate(rp["doc"])
+        w2 = snapshot_world(changed, curated.find_destination(changed.destination), world)
+        res, fresh = judge(plan, w2, base, rp["day_index"], changed)
+        if any(b.severity == "red" for b in fresh):
+            continue
+        rp["score_after"] = res.score
+        rp["new_problems"] = [{"title": b.title, "severity": b.severity, "message": b.message} for b in fresh]
+        out.append(rp)
+    return out
+
+
+@app.get("/api/plans/{plan_id}/rain-plans")
+async def plan_rain_plans(plan_id: str):
+    """For each day, a rehearsed swap of its main outdoor stop for a sheltered place nearby."""
+    row = _plan_row(plan_id)
+    media = (row.get("extras") or {}).get("media") or {}
+    key = (plan_id, row["version"], media.get("fetched_at"))
+    if key not in _rain_cache:
+        if len(_rain_cache) > 300:
+            _rain_cache.clear()
+        plan = _with_squad(_plan_from_row(row))
+        world = World.model_validate(row.get("world") or {})
+        _rain_cache[key] = await asyncio.to_thread(_rain_plans, plan, world, media.get("places") or [])
+    plans = _rain_cache[key]
+    return {"plan_version": row["version"], "places_ready": bool(media), "plans": plans}
+
+
 _places_jobs: set[str] = set()
 _places_lock = threading.Lock()
 PLACES_RETRY_S = 30 * 60

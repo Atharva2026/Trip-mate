@@ -288,3 +288,41 @@ export interface PlacesResponse {
   places: NearbyPlace[];
   credit?: string;
 }
+
+export interface LeaveBy {
+  leave_by: string;
+  slack_min: number;
+  because: { title: string; stop_name: string | null; reason: string };
+  from?: string | null; // live mode: the stop you're standing at
+  spare_min?: number; // live mode: minutes from check-in to leave-by
+}
+
+export interface ChecklistItem {
+  id: string;
+  group: "book" | "pack" | "day";
+  text: string;
+  detail: string | null;
+  day_index: number | null;
+}
+
+export interface RainPlan {
+  day_index: number;
+  stop_id: string;
+  stop_name: string;
+  forecast: string | null;
+  alt: {
+    name: string;
+    category: string;
+    label?: string | null;
+    description?: string | null;
+    image?: string | null;
+    thumb?: string | null;
+    image_page?: string | null;
+    wikipedia?: string | null;
+    km: number;
+  };
+  score_before: number;
+  score_after: number;
+  new_problems: { title: string; severity: "red" | "amber"; message: string }[];
+  doc: PlanDoc;
+}

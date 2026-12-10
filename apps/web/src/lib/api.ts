@@ -1,4 +1,7 @@
 import type {
+  ChecklistItem,
+  LeaveBy,
+  RainPlan,
   Fix,
   FixAll,
   NearbyPlace,
@@ -223,6 +226,18 @@ export const api = {
     post<LiveResult>(`/api/plans/${planId}/live/checkin`, body, planId),
   places: (planId: string) =>
     request<PlacesResponse>(`/api/plans/${planId}/places`),
+  leaveBy: (planId: string) =>
+    request<{ plan_version: number; stops: Record<string, LeaveBy> }>(
+      `/api/plans/${planId}/leave-by`,
+    ),
+  checklist: (planId: string) =>
+    request<{ plan_version: number; items: ChecklistItem[] }>(
+      `/api/plans/${planId}/checklist`,
+    ),
+  rainPlans: (planId: string) =>
+    request<{ plan_version: number; places_ready: boolean; plans: RainPlan[] }>(
+      `/api/plans/${planId}/rain-plans`,
+    ),
   whatIf: (planId: string, body: WhatIfChanges) =>
     post<{ rehearsal: Rehearsal; doc: PlanDoc }>(
       `/api/plans/${planId}/what-if`,
@@ -247,4 +262,5 @@ export interface LiveResult {
     score_after: number;
   }[];
   fixed_result?: Rehearsal | null;
+  leave_by?: LeaveBy | null;
 }

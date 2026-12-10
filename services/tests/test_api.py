@@ -166,3 +166,14 @@ def test_places_offline_and_adding_a_place(client):
     again = client.post(f"/api/plans/{pid}/what-if", json={"add": [add]}).json()
     assert next(s for s in next(x for x in again["doc"]["days"] if x["index"] == 2)["stops"] if s["name"] == "Belekan Beach")["id"] == new["id"]
     assert client.post(f"/api/plans/{pid}/what-if", json={"add": [{**add, "lat": 200}]}).status_code == 422
+
+
+def test_leave_by_checklist_and_rain_plan_routes(client):
+    r = client.post("/api/plans", json={"type": "sample", "sample": "hampi"}).json()
+    pid = r["id"]
+    lb = client.get(f"/api/plans/{pid}/leave-by").json()
+    assert lb["stops"] and all("reason" in v["because"] for v in lb["stops"].values())
+    items = client.get(f"/api/plans/{pid}/checklist").json()["items"]
+    assert items and {"book", "pack", "day"} >= {i["group"] for i in items}
+    rain = client.get(f"/api/plans/{pid}/rain-plans").json()
+    assert rain["places_ready"] is False and isinstance(rain["plans"], list)

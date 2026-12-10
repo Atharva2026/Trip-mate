@@ -7,6 +7,7 @@ import datetime as dt
 
 from services.engine.models import Place, Plan, Stop, StopFlags, World, Leg, Evidence
 from services.engine.rehearse import rehearse
+from services.engine.slack import leave_by
 from services.engine.repair import fix_all
 from services.engine.travel import fmt_minutes, haversine_km
 from services.engine.hours import fmt_clock
@@ -47,6 +48,10 @@ def replan(plan: Plan, world: World, lat: float, lon: float, at: dt.datetime) ->
     d.stay_cost_pp = 0
     p.days = [d]
     now_res = rehearse(p, world)
+    # Standing at the next stop already? Then the limit is on leaving it, not this spot.
+    at_stop = keep[0] if keep[0].place.lat is not None and haversine_km(lat, lon, keep[0].place.lat, keep[0].place.lon) < 0.25 else None
+    limit_id = at_stop.id if at_stop else here.id
+    limits = leave_by(p, world, only={limit_id})
     arrive = next((s.start for s in now_res.stops if s.stop_id == nxt.id), None)
     late = (arrive - expected).total_seconds() / 60 if arrive else 0
     out = fix_all(p, world)
@@ -62,6 +67,10 @@ def replan(plan: Plan, world: World, lat: float, lon: float, at: dt.datetime) ->
         "late_min": round(late),
         "next_stop": {"id": nxt.id, "name": nxt.name, "arrive": arrive.isoformat() if arrive else None},
         "result": now_res.model_dump(mode="json"),
+        # Latest you can leave (this spot, or the stop you're at) without breaking the rest of today.
+        "leave_by": ({**limits[limit_id], "from": at_stop.name if at_stop else None,
+                      "spare_min": round((dt.datetime.fromisoformat(limits[limit_id]["leave_by"]) - at).total_seconds() / 60)}
+                     if limit_id in limits else None),
         "suggestions": [{"summary": a.summary, "score_before": a.score_before, "score_after": a.score_after, "diff": a.diff}
                         for a in out.applied],
         "fixed_result": out.result.model_dump(mode="json") if out.applied else None,

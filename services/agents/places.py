@@ -338,10 +338,11 @@ def build(plan: Plan, fetch: Fetch | None = None, max_places: int = 10) -> dict:
             twin["file"] = twin["file"] or it.get("file")
             twin["wikipedia"] = twin["wikipedia"] or it.get("wikipedia")
             twin["fame"] += it.get("links", 0) * 3
+            twin["types"] = it.get("types") or []
             continue
         cands.append({"id": it["qid"], "name": it["name"], "description": it.get("description"), "category": kind,
                       "lat": it["lat"], "lon": it["lon"], "file": it.get("file"), "wikipedia": it.get("wikipedia"),
-                      "opening_hours": None, "entry_fee": None, "osm_id": None,
+                      "opening_hours": None, "entry_fee": None, "osm_id": None, "types": it.get("types") or [],
                       "fame": it.get("links", 0) * 3 + (4 if it.get("wikipedia") else 0) + BASE_FAME.get(kind, 1)})
     for sg in sights:
         if SETTLEMENT.search(sg["name"]) or in_plan(sg["name"], sg["lat"], sg["lon"]) or not distinctive(sg["name"], dest):
@@ -385,6 +386,7 @@ def build(plan: Plan, fetch: Fetch | None = None, max_places: int = 10) -> dict:
         places.append({k: v for k, v in c.items() if k != "file"} | {
             "near": near, "duration_min": DURATION.get(c["category"], 60), "label": LABEL.get(c["category"], "Sight"),
             "about_url": c.get("about_url"),
+            "types": c.get("types") or [],
             **{k: media.get(k) for k in ("image", "thumb", "image_page")}})
     places.sort(key=lambda p: (p["image"] is None, -p["fame"]))
     places = places[:max_places]
