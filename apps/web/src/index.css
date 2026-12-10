@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/full.css";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 @theme {
@@ -9,12 +9,13 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --font-display: "Fraunces Variable", Georgia, serif;
 
-  --color-paper: #f3f6f7;
-  --color-paper-2: #e6ecee;
-  --color-ink: #14212b;
-  --color-ink-2: #3d4f5c;
-  --color-ink-3: #6b7c88;
-  --color-line: #cfd9dd;
+  --color-paper: #f1f4f3;
+  --color-paper-2: #e4eae9;
+  --color-card: #fbfcfc;
+  --color-ink: #13202a;
+  --color-ink-2: #3b4d59;
+  --color-ink-3: #687a85;
+  --color-line: #d3dcdc;
   --color-route: #0f8b8d;
   --color-route-2: #2bb3b1;
   --color-red: #c8372d;
@@ -24,7 +25,8 @@
   --color-tip: #4f6170;
   --color-tip-wash: #e8edf0;
   --color-sun: #f2b84b;
-  --color-night: #1d2b4f;
+  --color-night: #182340;
+  --color-dusk: #d87c70;
 }
 
 @layer base {
@@ -50,8 +52,75 @@
   .display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
-    letter-spacing: -0.01em;
+    font-variation-settings: "SOFT" 30, "WONK" 0;
+    letter-spacing: -0.015em;
   }
+  h1.display {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* The scrubber: a transparent range input laid over the day's sky. */
+.sky-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.sky-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.sky-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+.sky-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 4px;
+  height: 100%;
+  min-height: 28px;
+  border-radius: 2px;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px #fff, 0 1px 6px rgb(19 32 42 / 0.35);
+}
+.sky-range::-moz-range-thumb {
+  width: 4px;
+  height: 28px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px #fff, 0 1px 6px rgb(19 32 42 / 0.35);
+}
+.sky-range:focus-visible {
+  outline: none;
+}
+.sky-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-route);
+}
+
+/* Hero rehearsal: the playhead sweeps once, problems surface as it passes them. */
+@keyframes sweep {
+  from { left: 0%; }
+  to { left: var(--end); }
+}
+@keyframes surface {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-playhead {
+  animation: sweep 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.4s both;
+}
+.hero-reveal {
+  animation: surface 0.45s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-playhead { animation: none; left: var(--end); }
+  .hero-reveal { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,4 +134,28 @@
 
 .maplibregl-ctrl-attrib {
   font-size: 10px;
+}
+
+/* Theater map at night: dim and cool the tiles, never the route drawn on top. */
+.night-map .maplibregl-canvas {
+  filter: brightness(calc(1 - var(--night, 0) * 0.66)) saturate(calc(1 - var(--night, 0) * 0.2))
+    sepia(calc(var(--night, 0) * 0.6)) hue-rotate(calc(var(--night, 0) * 192deg));
+  transition: filter 0.6s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-map .maplibregl-canvas {
+    transition: none;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  li {
+    break-inside: avoid;
+  }
+  h2 {
+    break-after: avoid;
+  }
 }

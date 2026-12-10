@@ -17,7 +17,7 @@ export function ShareButton({ planId, icon }: { planId: string; icon?: ReactNode
   });
   if (url)
     return (
-      <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-line">
+      <span className="inline-flex items-center gap-2 rounded-xl bg-card px-3 py-2 text-sm ring-1 ring-line">
         <Link2 className="size-4 text-route" />
         <span className="max-w-56 truncate">{url}</span>
         <button
@@ -93,7 +93,7 @@ export function Squad() {
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-8">
       <p className="text-ink-2">You're invited to</p>
-      <h1 className="display text-4xl font-semibold">{plan.doc?.title ?? plan.title}</h1>
+      <h1 className="display mt-1 text-5xl font-medium leading-[1.05]">{plan.doc?.title ?? plan.title}</h1>
       {rehearsal && (
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <ScoreDial score={rehearsal.score} />
@@ -106,7 +106,7 @@ export function Squad() {
       {plan.summary && <p className="mt-3 text-ink-2">{plan.summary}</p>}
 
       <section className="mt-10" aria-labelledby="squad">
-        <h2 id="squad" className="display text-2xl font-semibold">
+        <h2 id="squad" className="display text-2xl font-medium">
           Squad
         </h2>
         <p className="mt-1 text-sm text-ink-2">Everyone sees whether the plan fits each person. Nobody sees anyone else's budget.</p>
@@ -122,11 +122,11 @@ export function Squad() {
       </section>
 
       <section className="mt-10 max-w-md" aria-labelledby="join">
-        <h2 id="join" className="display text-2xl font-semibold">
+        <h2 id="join" className="display text-2xl font-medium">
           Check whether it fits you
         </h2>
         {join.data ? (
-          <div className="mt-4 space-y-3 rounded-xl bg-white p-4 ring-1 ring-line">
+          <div className="mt-4 space-y-3 rounded-xl bg-card p-4 ring-1 ring-line">
             <BadgeView b={join.data.badge} />
             <p className="text-sm text-ink-2">
               Only you see this: the trip costs about {inr(join.data.private.spend_pp)} per person
@@ -157,7 +157,7 @@ export function Squad() {
                   value={f.value}
                   placeholder={f.ph}
                   onChange={(e) => f.set(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2"
+                  className="mt-1 w-full rounded-lg border border-line bg-card px-3 py-2"
                 />
               </label>
             ))}

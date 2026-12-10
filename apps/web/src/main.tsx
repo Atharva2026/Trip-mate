@@ -12,6 +12,7 @@ import { SharedTheater } from "./pages/SharedTheater";
 import { Live } from "./pages/Live";
 import { Trips } from "./pages/Trips";
 import { Account } from "./pages/Account";
+import { How } from "./pages/How";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
 
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: "/s/:token", element: <Squad /> },
       { path: "/trips", element: <Trips /> },
       { path: "/account", element: <Account /> },
+      { path: "/how", element: <How /> },
     ],
   },
   { path: "/p/:id/rehearsal", element: <Theater /> },

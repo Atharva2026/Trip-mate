@@ -35,7 +35,7 @@ export function Live() {
       <Link to={`/p/${id}`} className="inline-flex items-center gap-1 text-sm text-ink-2">
         <ChevronLeft className="size-4" /> {plan.data?.doc?.title ?? "Back to the plan"}
       </Link>
-      <h1 className="display mt-4 text-3xl font-semibold">Live mode</h1>
+      <h1 className="display mt-4 text-4xl font-medium">Live mode</h1>
       <p className="mt-1 text-ink-2">Check in wherever you are. The rest of today is rehearsed again from here, and fixes are tested before you see them.</p>
       <button
         type="button"
@@ -52,9 +52,9 @@ export function Live() {
       </label>
       {manual && (
         <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
-          <input value={lat} onChange={(e) => setLat(e.target.value)} placeholder="Latitude" inputMode="decimal" className="rounded-lg border border-line bg-white px-3 py-2" aria-label="Latitude" />
-          <input value={lon} onChange={(e) => setLon(e.target.value)} placeholder="Longitude" inputMode="decimal" className="rounded-lg border border-line bg-white px-3 py-2" aria-label="Longitude" />
-          <input type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} className="col-span-2 rounded-lg border border-line bg-white px-3 py-2" aria-label="Time" />
+          <input value={lat} onChange={(e) => setLat(e.target.value)} placeholder="Latitude" inputMode="decimal" className="rounded-lg border border-line bg-card px-3 py-2" aria-label="Latitude" />
+          <input value={lon} onChange={(e) => setLon(e.target.value)} placeholder="Longitude" inputMode="decimal" className="rounded-lg border border-line bg-card px-3 py-2" aria-label="Longitude" />
+          <input type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} className="col-span-2 rounded-lg border border-line bg-card px-3 py-2" aria-label="Time" />
         </div>
       )}
       {(geoError || check.isError) && (
@@ -64,7 +64,7 @@ export function Live() {
       )}
       {r && (
         <section className="mt-8 space-y-4" aria-live="polite">
-          <p className={clsx("display text-2xl font-semibold", r.status === "late" ? "text-amber" : "text-ink")}>{r.message}</p>
+          <p className={clsx("display text-2xl font-medium", r.status === "late" ? "text-amber" : "text-ink")}>{r.message}</p>
           {r.result?.breakpoints
             .filter((b) => b.severity !== "tip")
             .map((b) => (
@@ -77,7 +77,7 @@ export function Live() {
               </div>
             ))}
           {r.suggestions && r.suggestions.length > 0 && (
-            <div className="rounded-xl bg-white p-4 ring-1 ring-line">
+            <div className="rounded-xl bg-card p-4 ring-1 ring-line">
               <h2 className="font-medium">Suggested changes</h2>
               <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
                 {r.suggestions.map((s, i) => (

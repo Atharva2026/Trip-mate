@@ -56,6 +56,7 @@ export interface PlanDoc {
   destination: string;
   origin: string | null;
   start_date: string | null;
+  tz_offset_min?: number;
   party_size: number;
   budget_pp: number | null;
   days: Day[];

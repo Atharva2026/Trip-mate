@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, Loader2, MapPinned, Play, Users } from "lucide-react";
+import { CalendarPlus, Check, Image as ImageIcon, Loader2, MapPinned, Play, Printer, Users } from "lucide-react";
 import clsx from "clsx";
 import { api, canEdit } from "../lib/api";
-import type { PlanDoc, PlanRow, StepEvent } from "../lib/types";
-import { fmtDate, fmtHHMM, inr } from "../lib/format";
-import { ScoreDial } from "../components/Severity";
+import type { Breakpoint, PlanDoc, PlanRow, Rehearsal, StepEvent } from "../lib/types";
+import { downloadIcs } from "../lib/ics";
+import { PostcardDialog } from "../components/Postcard";
+import { fmtClock, fmtDate, fmtHHMM, inr, minutesOfDay } from "../lib/format";
+import { ScoreDial, SEVERITY, SeverityMark } from "../components/Severity";
 import { ShareButton } from "./Squad";
 
 function Progress({ plan, onDone }: { plan: PlanRow; onDone: () => void }) {
@@ -38,7 +40,7 @@ function Progress({ plan, onDone }: { plan: PlanRow; onDone: () => void }) {
   const shown = steps.filter(([k]) => state[k] || k !== "drafter");
   return (
     <div className="mx-auto max-w-2xl px-4 pt-12 sm:px-8">
-      <h1 className="display text-3xl font-semibold">Reading your plan</h1>
+      <h1 className="display text-3xl font-medium">Reading your plan</h1>
       <ol className="mt-8 space-y-4">
         {shown.map(([k, label], i) => {
           const s = state[k];
@@ -95,7 +97,7 @@ function DayEditor({ doc, onSave, saving }: { doc: PlanDoc; onSave: (d: PlanDoc)
             if (isNaN(+start)) return;
             setDraft((d) => ({ ...d, start_date: e.target.value, days: d.days.map((day, i) => ({ ...day, date: new Date(+start + i * 86400000).toISOString().slice(0, 10) })) }));
           }}
-          className="rounded-md border border-line bg-white px-2 py-1"
+          className="rounded-md border border-line bg-card px-2 py-1"
         />
       </label>
       <DayList doc={draft} edit={{ set }} />
@@ -108,55 +110,103 @@ function DayEditor({ doc, onSave, saving }: { doc: PlanDoc; onSave: (d: PlanDoc)
   );
 }
 
-function DayList({ doc, edit }: { doc: PlanDoc; edit?: { set: (di: number, si: number, patch: Record<string, unknown>) => void } }) {
+const WORST = { red: 0, amber: 1, tip: 2 } as const;
+
+function DayList({
+  doc,
+  r,
+  edit,
+}: {
+  doc: PlanDoc;
+  r?: Rehearsal;
+  edit?: { set: (di: number, si: number, patch: Record<string, unknown>) => void };
+}) {
+  const timing = new globalThis.Map((r?.stops ?? []).map((t) => [t.stop_id, t]));
+  const byStop = new globalThis.Map<string, Breakpoint[]>();
+  for (const b of r?.breakpoints ?? []) {
+    if (!b.stop_id || b.rule_id === "backtracking") continue;
+    byStop.set(b.stop_id, [...(byStop.get(b.stop_id) ?? []), b]);
+  }
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {doc.days.map((d, di) => (
         <section key={d.index} aria-labelledby={`day-${d.index}`}>
-          <h2 id={`day-${d.index}`} className="display text-xl font-semibold">
-            Day {d.index + 1} <span className="font-normal text-ink-2">{fmtDate(d.date)}</span>
+          <h2 id={`day-${d.index}`} className="flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2">
+            <span className="display text-2xl font-medium">Day {d.index + 1}</span>
+            <span className="text-ink-2">{fmtDate(d.date)}</span>
+            {d.note && <span className="ml-auto text-sm text-ink-3">Staying at {d.note}</span>}
           </h2>
-          {d.note && <p className="text-sm text-ink-2">Staying at {d.note}</p>}
-          <ol className="mt-3 border-l-2 border-route/30">
-            {d.stops.map((s, si) => (
-              <li key={s.id} className="relative py-2.5 pl-5">
-                <span aria-hidden className="absolute -left-[5px] top-4 size-2 rounded-full bg-route" />
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <ol className="mt-2">
+            {d.stops.map((s, si) => {
+              const tm = timing.get(s.id);
+              const bps = (byStop.get(s.id) ?? []).sort((a, b) => WORST[a.severity] - WORST[b.severity]);
+              const worst = bps[0]?.severity;
+              const planned = s.planned_start;
+              const drift = tm && planned ? minutesOfDay(tm.start) - (Number(planned.slice(0, 2)) * 60 + Number(planned.slice(3, 5))) : 0;
+              return (
+                <li key={s.id} className="relative grid grid-cols-[4.75rem_1.5rem_minmax(0,1fr)] gap-x-2 py-3">
                   {edit ? (
                     <input
                       type="time"
                       aria-label={`Start time for ${s.name}`}
                       value={s.planned_start ?? ""}
                       onChange={(e) => edit.set(di, si, { planned_start: e.target.value || null })}
-                      className="tabular w-28 rounded-md border border-line bg-white px-1.5 py-0.5 text-sm"
+                      className="tabular h-8 w-[4.75rem] rounded-md border border-line bg-card px-1 text-xs"
                     />
                   ) : (
-                    <span className="tabular w-16 text-sm text-ink-2">{fmtHHMM(s.planned_start)}</span>
+                    <span className="tabular pt-0.5 text-sm text-ink-2">{planned ? fmtHHMM(planned) : tm ? fmtClock(tm.start) : ""}</span>
                   )}
-                  <span className="font-medium">{s.name}</span>
-                  {edit ? (
-                    <label className="text-sm text-ink-2">
-                      <input
-                        type="number"
-                        min={0}
-                        max={720}
-                        step={5}
-                        value={s.duration_min}
-                        onChange={(e) => edit.set(di, si, { duration_min: Number(e.target.value) })}
-                        className="tabular w-16 rounded-md border border-line bg-white px-1.5 py-0.5"
-                      />{" "}
-                      min
-                    </label>
-                  ) : (
-                    <span className="text-sm text-ink-3">
-                      {s.duration_min} min{s.cost_pp ? `, ${inr(s.cost_pp)}` : ""}
-                      {!s.place.resolved && ", location not found"}
-                    </span>
-                  )}
-                </div>
-                {s.source_ref && !edit && <p className="mt-0.5 text-sm italic text-ink-3">“{s.source_ref}”</p>}
-              </li>
-            ))}
+                  <span aria-hidden className="relative flex justify-center">
+                    <span className={clsx("absolute w-px bg-line", si === 0 ? "top-3" : "-top-3", si === d.stops.length - 1 ? "h-3" : "bottom-[-0.75rem]")} />
+                    <span
+                      className={clsx(
+                        "relative mt-1.5 size-2.5 rounded-full ring-4 ring-paper",
+                        worst === "red" ? "bg-red" : worst === "amber" ? "bg-amber" : "bg-route",
+                      )}
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="font-medium">{s.name}</span>
+                      {edit ? (
+                        <label className="text-sm text-ink-2">
+                          <input
+                            type="number"
+                            min={0}
+                            max={720}
+                            step={5}
+                            value={s.duration_min}
+                            onChange={(e) => edit.set(di, si, { duration_min: Number(e.target.value) })}
+                            className="tabular w-16 rounded-md border border-line bg-card px-1.5 py-0.5"
+                          />{" "}
+                          min
+                        </label>
+                      ) : (
+                        <span className="text-sm text-ink-3">
+                          {s.duration_min} min{s.cost_pp ? `, ${inr(s.cost_pp)}` : ""}
+                          {!s.place.resolved && ", location not found"}
+                        </span>
+                      )}
+                    </div>
+                    {!edit && tm && Math.abs(drift) >= 10 && (
+                      <p className={clsx("mt-0.5 text-sm", drift > 0 ? "text-amber" : "text-ink-2")}>
+                        Plays out at <span className="tabular-nums">{fmtClock(tm.start)}</span>, {Math.abs(Math.round(drift))} min {drift > 0 ? "late" : "early"}
+                      </p>
+                    )}
+                    {!edit &&
+                      bps.map((b) => (
+                        <p key={b.id} className={clsx("mt-1 flex items-start gap-1.5 text-sm", SEVERITY[b.severity].text)}>
+                          <SeverityMark severity={b.severity} className="mt-0.5" />
+                          <span>
+                            <span className="font-medium">{b.title}.</span> <span className="text-ink-2">{b.message}</span>
+                          </span>
+                        </p>
+                      ))}
+                    {s.source_ref && !edit && <p className="mt-1 text-sm italic text-ink-3">“{s.source_ref}”</p>}
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </section>
       ))}
@@ -168,7 +218,10 @@ export function PlanPage() {
   const { id = "" } = useParams();
   const qc = useQueryClient();
   const [editing, setEditing] = useState(false);
+  const [card, setCard] = useState(false);
   const plan = useQuery({ queryKey: ["plan", id], queryFn: () => api.plan(id), refetchInterval: (q) => (q.state.data?.status === "parsing" ? 4000 : false) });
+  const rid = plan.data?.rehearsal_id;
+  const reh = useQuery({ queryKey: ["rehearsal", rid], queryFn: () => api.rehearsal(rid!), enabled: Boolean(rid) });
   const save = useMutation({
     mutationFn: (doc: PlanDoc) => api.patchPlan(id, { doc, base_version: plan.data?.version }),
     onSuccess: (d) => {
@@ -184,20 +237,21 @@ export function PlanPage() {
   if (!p.doc) return null;
   const mine = canEdit(id);
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-24 pt-6 sm:px-8">
-      <div className="flex flex-wrap items-start gap-6">
+    <div className="mx-auto max-w-3xl px-4 pb-24 pt-8 sm:px-8">
+      <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
         <div className="min-w-0 flex-1">
-          <h1 className="display text-3xl font-semibold sm:text-4xl">{p.doc.title}</h1>
-          <p className="mt-2 leading-relaxed text-ink-2">{p.summary}</p>
+          <h1 className="display text-4xl font-medium leading-[1.05] sm:text-5xl">{p.doc.title}</h1>
+          <p className="mt-4 max-w-xl leading-relaxed text-ink-2">{p.summary}</p>
         </div>
         {p.score !== null && (
           <div className="text-right">
             <ScoreDial score={p.score} size="lg" />
-            <div className="text-sm text-ink-2">Reality Score</div>
+            <div className="mt-1 text-sm text-ink-2">Reality Score</div>
+            {reh.data && <div className="text-xs text-ink-3">{Math.round(reh.data.confidence * 100)}% of facts verified</div>}
           </div>
         )}
       </div>
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-7 flex flex-wrap gap-2 print:hidden">
         <Link to={`/p/${id}/rehearsal`} className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 font-medium text-white hover:bg-ink-2">
           <Play className="size-4" fill="currentColor" /> Watch the rehearsal
         </Link>
@@ -212,6 +266,19 @@ export function PlanPage() {
             </Link>
           </>
         )}
+        {reh.data && (
+          <button type="button" onClick={() => downloadIcs(p.doc!, reh.data!)} className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-ink-2 hover:bg-paper-2">
+            <CalendarPlus className="size-4" /> Add to calendar
+          </button>
+        )}
+        {reh.data && (
+          <button type="button" onClick={() => setCard(true)} className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-ink-2 hover:bg-paper-2">
+            <ImageIcon className="size-4" /> Postcard
+          </button>
+        )}
+        <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-ink-2 hover:bg-paper-2">
+          <Printer className="size-4" /> Print
+        </button>
       </div>
       {p.doc.notes.length > 0 && (
         <ul className="mt-6 space-y-1 border-l-2 border-amber/50 pl-4 text-sm text-ink-2">
@@ -221,7 +288,8 @@ export function PlanPage() {
         </ul>
       )}
       {save.isError && <p className="mt-4 text-red">{(save.error as Error).message}</p>}
-      <div className="mt-10">{editing ? <DayEditor doc={p.doc} saving={save.isPending} onSave={(d) => save.mutate(d)} /> : <DayList doc={p.doc} />}</div>
+      <div className="mt-10">{editing ? <DayEditor doc={p.doc} saving={save.isPending} onSave={(d) => save.mutate(d)} /> : <DayList doc={p.doc} r={reh.data} />}</div>
+      {card && reh.data && <PostcardDialog r={reh.data} title={p.doc.title} onClose={() => setCard(false)} />}
     </div>
   );
 }

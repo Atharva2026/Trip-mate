@@ -1,4 +1,10 @@
-import type { Fix, FixAll, PlanRow, Rehearsal, Sample, Badge } from "./types";
+import type { Fix, FixAll, PlanDoc, PlanRow, Rehearsal, Sample, Badge } from "./types";
+
+export interface WhatIfChanges {
+  skip: string[];
+  shift: Record<number, number>;
+  extend: Record<string, number>;
+}
 
 const TOKENS = "tripmate.editTokens";
 const AUTH = "tripmate.auth";
@@ -102,6 +108,7 @@ export const api = {
     ),
   checkin: (planId: string, body: { lat: number; lon: number; at?: string }) =>
     post<LiveResult>(`/api/plans/${planId}/live/checkin`, body, planId),
+  whatIf: (planId: string, body: WhatIfChanges) => post<{ rehearsal: Rehearsal; doc: PlanDoc }>(`/api/plans/${planId}/what-if`, body),
   replay: (planId: string) => post<unknown>(`/api/plans/${planId}/replay`),
   register: (email: string, password: string) => post<AuthState>("/api/auth/register", { email, password }),
   login: (email: string, password: string) => post<AuthState>("/api/auth/login", { email, password }),

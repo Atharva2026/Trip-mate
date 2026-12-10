@@ -2,7 +2,8 @@ import { Pause, Play, SkipBack } from "lucide-react";
 import clsx from "clsx";
 import { SPEEDS, useClock } from "../lib/clock";
 import type { Rehearsal } from "../lib/types";
-import { fmtDate } from "../lib/format";
+import { clockFromT, fmtClock, fmtDate, minutesOfDay, tFromClock } from "../lib/format";
+import { skyGradient } from "../lib/sky";
 import { SEVERITY } from "./Severity";
 
 export function PlaybackBar({ r }: { r: Rehearsal }) {
@@ -12,8 +13,13 @@ export function PlaybackBar({ r }: { r: Rehearsal }) {
   if (!range) return null;
   const span = Math.max(1, range.t1 - range.t0);
   const bps = r.breakpoints.filter((b) => b.day_index === day && b.severity !== "tip");
+  const sun = r.sun.find((s) => s.day_index === day);
+  const m0 = minutesOfDay(clockFromT(r.trip_start, range.t0));
+  const sky = skyGradient(m0, m0 + span, sun?.sunrise ? minutesOfDay(sun.sunrise) : 390, sun?.sunset ? minutesOfDay(sun.sunset) : 1080, 24);
+  const pct = (tt: number) => `${Math.min(100, Math.max(0, ((tt - range.t0) / span) * 100))}%`;
+  const visits = r.stops.filter((s) => s.day_index === day);
   return (
-    <div className="flex flex-col gap-3 border-t border-line bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
+    <div className="flex flex-col gap-2.5 border-t border-line bg-card/95 px-4 pb-4 pt-3 backdrop-blur sm:px-6">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -36,7 +42,7 @@ export function PlaybackBar({ r }: { r: Rehearsal }) {
                 seek(d.t0);
                 select(null);
               }}
-              className={clsx("rounded-full px-3 py-1.5 text-sm", d.day === day ? "bg-route text-white" : "text-ink-2 hover:bg-paper-2")}
+              className={clsx("rounded-full px-3 py-1.5 text-sm transition-colors", d.day === day ? "bg-ink text-white" : "text-ink-2 hover:bg-paper-2")}
             >
               Day {d.day + 1}
               <span className="ml-1 hidden opacity-75 md:inline">{r.sun[d.day] ? fmtDate(r.sun[d.day].date) : ""}</span>
@@ -48,7 +54,7 @@ export function PlaybackBar({ r }: { r: Rehearsal }) {
             <input type="checkbox" checked={pauseOnRed} onChange={(e) => setPauseOnRed(e.target.checked)} className="accent-route" />
             Stop at problems
           </label>
-          <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="rounded-md border border-line bg-white px-2 py-1" aria-label="Playback speed">
+          <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="rounded-md border border-line bg-card px-2 py-1" aria-label="Playback speed">
             {SPEEDS.map((s) => (
               <option key={s.minPerSec} value={s.minPerSec}>
                 {s.label}
@@ -57,7 +63,35 @@ export function PlaybackBar({ r }: { r: Rehearsal }) {
           </select>
         </div>
       </div>
-      <div className="relative h-6">
+      <div className="relative pt-3">
+        {bps.map((b) => (
+          <button
+            key={b.id}
+            type="button"
+            title={`${b.title}, ${fmtClock(b.sim_time)}`}
+            aria-label={`${SEVERITY[b.severity].label}: ${b.title}, ${fmtClock(b.sim_time)}`}
+            onClick={() => {
+              seek(b.t);
+              select(b.id);
+            }}
+            className={clsx(
+              "absolute top-0 z-10 size-3 -translate-x-1/2 rotate-45 rounded-[2px] border-2 border-white shadow-sm transition-transform hover:scale-125",
+              b.severity === "red" ? "bg-red" : "bg-amber",
+            )}
+            style={{ left: pct(b.t) }}
+          />
+        ))}
+        <div className="relative h-9 overflow-hidden rounded-lg shadow-[inset_0_0_0_1px_rgb(19_32_42/0.08)]" style={{ background: sky }}>
+          {visits.map((v) => (
+            <span
+              key={v.stop_id}
+              aria-hidden
+              className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-white/85"
+              style={{ left: pct(tFromClock(r.trip_start, v.start)), width: `calc(${pct(tFromClock(r.trip_start, v.end))} - ${pct(tFromClock(r.trip_start, v.start))})` }}
+            />
+          ))}
+          <span aria-hidden className="absolute inset-y-0 left-0 bg-ink/10" style={{ width: pct(t) }} />
+        </div>
         <input
           type="range"
           min={range.t0}
@@ -65,23 +99,10 @@ export function PlaybackBar({ r }: { r: Rehearsal }) {
           step={1}
           value={Math.min(range.t1, Math.max(range.t0, t))}
           onChange={(e) => seek(Number(e.target.value))}
-          className="absolute inset-0 w-full accent-route"
+          className="sky-range absolute inset-x-0 bottom-0 h-9 w-full"
           aria-label="Time of day"
+          aria-valuetext={fmtClock(clockFromT(r.trip_start, t))}
         />
-        {bps.map((b) => (
-          <button
-            key={b.id}
-            type="button"
-            title={b.title}
-            aria-label={`${SEVERITY[b.severity].label}: ${b.title}`}
-            onClick={() => {
-              seek(b.t);
-              select(b.id);
-            }}
-            className={clsx("absolute -top-2 size-3 -translate-x-1/2 rotate-45 border border-white", b.severity === "red" ? "bg-red" : "bg-amber")}
-            style={{ left: `${((b.t - range.t0) / span) * 100}%` }}
-          />
-        ))}
       </div>
     </div>
   );

@@ -485,6 +485,57 @@ async def rehearse_plan(plan_id: str, request: Request, refresh: bool = False):
     return {**saved, "summary": summary}
 
 
+class WhatIf(BaseModel):
+    """Changes to try on a plan without saving it."""
+
+    skip: list[str] = Field(default_factory=list, max_length=60)  # stop ids to leave out
+    shift: dict[int, int] = Field(default_factory=dict, max_length=30)  # day index -> minutes (negative = earlier)
+    extend: dict[str, int] = Field(default_factory=dict, max_length=60)  # stop id -> minutes added to the visit
+
+
+def _apply_what_if(plan: Plan, w: WhatIf) -> Plan:
+    from services.engine.operators import _fmt, _minutes, drop, shift_rest
+
+    p = plan.model_copy(deep=True)
+    for day_index, delta in w.shift.items():
+        delta = max(-180, min(180, int(delta)))
+        if not delta or not any(d.index == day_index for d in p.days):
+            continue
+        p = shift_rest(p, day_index, 0, delta)
+        day = next(d for d in p.days if d.index == day_index)
+        wake = _minutes(day.wake_time)
+        if wake is not None:
+            day.wake_time = _fmt(max(0, min(23 * 60 + 59, wake + delta)))
+    for sid, delta in w.extend.items():
+        found = p.find_stop(sid)
+        if found:
+            day, i = found
+            day.stops[i].duration_min = max(10, min(720, day.stops[i].duration_min + int(delta)))
+    for sid in w.skip:
+        if p.find_stop(sid):
+            p = drop(p, sid)
+    p.version = plan.version
+    return p
+
+
+@app.post("/api/plans/{plan_id}/what-if")
+async def what_if(plan_id: str, body: WhatIf):
+    """Rehearse a variation of the plan and return it; nothing is saved.
+
+    Not rate-limited like the LLM routes: it is one deterministic rehearsal
+    (about 2 ms) against the stored world, with bounded input.
+    """
+    row = _plan_row(plan_id)
+    base = _plan_from_row(row)
+    changed = _apply_what_if(base, body)
+    world = World.model_validate(row.get("world") or {})
+    res = await asyncio.to_thread(rehearse, _with_squad(changed), world)
+    data = _redact(res.model_dump(mode="json"))
+    return {"rehearsal": {"id": f"whatif_{row['version']}", "plan_id": plan_id, "plan_version": row["version"],
+                          "current_version": row["version"], **data},
+            "doc": changed.model_dump(mode="json")}
+
+
 @app.get("/api/rehearsals/{rehearsal_id}")
 def get_rehearsal(rehearsal_id: str):
     row = get_store().get_rehearsal(rehearsal_id)

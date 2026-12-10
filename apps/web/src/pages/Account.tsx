@@ -17,7 +17,7 @@ export function Account() {
   if (who)
     return (
       <div className="mx-auto max-w-sm px-4 pt-12">
-        <h1 className="display text-3xl font-semibold">Signed in</h1>
+        <h1 className="display text-3xl font-medium">Signed in</h1>
         <p className="mt-2 text-ink-2">{who.user.email}. Plans you create now are saved to this account.</p>
         <button
           type="button"
@@ -25,7 +25,7 @@ export function Account() {
             setAuth(null);
             setWho(null);
           }}
-          className="mt-6 rounded-lg px-4 py-2 text-ink-2 ring-1 ring-line hover:bg-white"
+          className="mt-6 rounded-lg px-4 py-2 text-ink-2 ring-1 ring-line hover:bg-card"
         >
           Sign out
         </button>
@@ -33,7 +33,7 @@ export function Account() {
     );
   return (
     <div className="mx-auto max-w-sm px-4 pt-12">
-      <h1 className="display text-3xl font-semibold">{mode === "login" ? "Sign in" : "Create an account"}</h1>
+      <h1 className="display text-3xl font-medium">{mode === "login" ? "Sign in" : "Create an account"}</h1>
       <p className="mt-2 text-ink-2">You don't need an account to rehearse a trip. Sign in to keep your trips across devices.</p>
       <form
         className="mt-6 space-y-3"
@@ -44,7 +44,7 @@ export function Account() {
       >
         <label className="block text-sm">
           <span className="text-ink-2">Email</span>
-          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2" />
+          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-lg border border-line bg-card px-3 py-2" />
         </label>
         <label className="block text-sm">
           <span className="text-ink-2">Password (8 characters or more)</span>
@@ -55,7 +55,7 @@ export function Account() {
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2"
+            className="mt-1 w-full rounded-lg border border-line bg-card px-3 py-2"
           />
         </label>
         {go.isError && <p className="text-sm text-red">{(go.error as Error).message}</p>}

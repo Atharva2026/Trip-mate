@@ -21,7 +21,7 @@ interface ClockState {
   redTimes: { t: number; id: string }[];
   pauseOnRed: boolean;
   selected: string | null;
-  load: (r: Rehearsal) => void;
+  load: (r: Rehearsal, keepPosition?: boolean) => void;
   tick: (seconds: number) => void;
   seek: (t: number) => void;
   setPlaying: (p: boolean) => void;
@@ -39,7 +39,7 @@ export const useClock = create<ClockState>((set, get) => ({
   redTimes: [],
   pauseOnRed: true,
   selected: null,
-  load: (r) => {
+  load: (r, keepPosition = false) => {
     const by = new Map<number, DayRange>();
     for (const e of r.timeline) {
       const d = by.get(e.day_index);
@@ -50,12 +50,21 @@ export const useClock = create<ClockState>((set, get) => ({
       }
     }
     const days = [...by.values()].sort((a, b) => a.day - b.day);
+    const redTimes = r.breakpoints.filter((b) => b.severity === "red").map((b) => ({ t: b.t, id: b.id }));
+    if (keepPosition && days.length) {
+      // A what-if swapped the rehearsal under the playhead: stay where you were.
+      const { t, selected } = get();
+      const lo = days[0].t0;
+      const hi = days[days.length - 1].t1;
+      set({ days, redTimes, t: Math.min(hi, Math.max(lo, t)), selected: r.breakpoints.some((b) => b.id === selected) ? selected : null });
+      return;
+    }
     set({
       days,
       t: days[0]?.t0 ?? 0,
       playing: false,
       selected: null,
-      redTimes: r.breakpoints.filter((b) => b.severity === "red").map((b) => ({ t: b.t, id: b.id })),
+      redTimes,
     });
   },
   dayAt: (t) => {

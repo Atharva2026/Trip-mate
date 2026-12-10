@@ -119,3 +119,30 @@ def test_share_summary_hides_caps_after_fixes(client):
     owner = client.get(f"/api/plans/{r['id']}").json()
     for blob in (str(pub), str(owner)):
         assert "₹3,777" not in blob and "₹3777" not in blob and "cap is" not in blob
+
+
+def test_what_if_previews_without_saving(client):
+    r = client.post("/api/plans", json={"type": "sample", "sample": "gokarna"}).json()
+    pid, tok = r["id"], r["edit_token"]
+    plan = client.get(f"/api/plans/{pid}").json()
+    base = client.get(f"/api/rehearsals/{plan['rehearsal_id']}").json()
+    day2 = next(d for d in plan["doc"]["days"] if d["index"] == 1)
+    ghat = next(b for b in base["breakpoints"] if b["rule_id"] == "impossible_leg")
+    # Leave an hour earlier on the day the ghat road breaks: something must change.
+    out = client.post(f"/api/plans/{pid}/what-if", json={"shift": {"1": -60}}).json()
+    assert out["rehearsal"]["score"] != base["score"] or out["rehearsal"]["breakpoints"] != base["breakpoints"]
+    assert next(d for d in out["doc"]["days"] if d["index"] == 1)["wake_time"] < day2["wake_time"]
+    # Skipping a stop removes it and keeps legs consistent.
+    sid = day2["stops"][2]["id"]
+    out = client.post(f"/api/plans/{pid}/what-if", json={"skip": [sid]}).json()
+    d2 = next(d for d in out["doc"]["days"] if d["index"] == 1)
+    assert all(s["id"] != sid for s in d2["stops"]) and len(d2["legs"]) == len(d2["stops"]) - 1
+    assert all(b["stop_id"] != sid for b in out["rehearsal"]["breakpoints"])
+    # Nothing was saved.
+    after = client.get(f"/api/plans/{pid}").json()
+    assert after["version"] == plan["version"] and after["rehearsal_id"] == plan["rehearsal_id"]
+    # Saving the variation goes through the normal edit path.
+    assert client.patch(f"/api/plans/{pid}", json={"doc": out["doc"]}).status_code == 403
+    saved = client.patch(f"/api/plans/{pid}", json={"doc": out["doc"]}, headers={"X-Edit-Token": tok}).json()
+    assert saved["rehearsal"]["score"] == out["rehearsal"]["score"]
+    assert ghat["day_index"] == 1
