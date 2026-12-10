@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import datetime as dt
+import hashlib
 import hmac
 import io
 import json
@@ -485,16 +486,30 @@ async def rehearse_plan(plan_id: str, request: Request, refresh: bool = False):
     return {**saved, "summary": summary}
 
 
+class AddPlace(BaseModel):
+    day_index: int
+    name: str = Field(min_length=1, max_length=120)
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    category: str = Field(default="sight", max_length=20)
+    duration_min: int = Field(default=60, ge=10, le=480)
+    opening_hours: Optional[str] = Field(default=None, max_length=200)
+    entry_fee: Optional[float] = Field(default=None, ge=0, le=100000)
+    osm_id: Optional[str] = Field(default=None, max_length=40)
+
+
 class WhatIf(BaseModel):
     """Changes to try on a plan without saving it."""
 
+    add: list[AddPlace] = Field(default_factory=list, max_length=10)  # places to fit into a day
     skip: list[str] = Field(default_factory=list, max_length=60)  # stop ids to leave out
     shift: dict[int, int] = Field(default_factory=dict, max_length=30)  # day index -> minutes (negative = earlier)
     extend: dict[str, int] = Field(default_factory=dict, max_length=60)  # stop id -> minutes added to the visit
 
 
 def _apply_what_if(plan: Plan, w: WhatIf) -> Plan:
-    from services.engine.operators import _fmt, _minutes, drop, shift_rest
+    from services.engine.models import Place, Stop, StopFlags
+    from services.engine.operators import _fmt, _minutes, drop, insert_stop, shift_rest
 
     p = plan.model_copy(deep=True)
     for day_index, delta in w.shift.items():
@@ -514,6 +529,18 @@ def _apply_what_if(plan: Plan, w: WhatIf) -> Plan:
     for sid in w.skip:
         if p.find_stop(sid):
             p = drop(p, sid)
+    for a in w.add:
+        if not any(d.index == a.day_index for d in p.days):
+            continue
+        sid = "x" + hashlib.sha1(f"{a.day_index}|{a.name}|{a.lat:.5f}|{a.lon:.5f}".encode()).hexdigest()[:7]
+        if p.find_stop(sid):
+            continue
+        outdoor = a.category in ("beach", "trek", "viewpoint", "falls", "fort")
+        stop = Stop(id=sid, name=a.name, category=a.category, duration_min=a.duration_min, cost_pp=a.entry_fee,
+                    place=Place(name=a.name, lat=a.lat, lon=a.lon, osm_id=a.osm_id, opening_hours=a.opening_hours,
+                                entry_fee=a.entry_fee, resolved=True),
+                    flags=StopFlags(outdoor=outdoor, optional=True), source_ref="Added from places nearby")
+        p = insert_stop(p, a.day_index, stop)
     p.version = plan.version
     return p
 
@@ -523,17 +550,75 @@ async def what_if(plan_id: str, body: WhatIf):
     """Rehearse a variation of the plan and return it; nothing is saved.
 
     Not rate-limited like the LLM routes: it is one deterministic rehearsal
-    (about 2 ms) against the stored world, with bounded input.
+    (about 2 ms) against the stored world, with bounded input. Adding a place
+    also routes its new legs (cached), so the preview matches what saving does.
     """
     row = _plan_row(plan_id)
     base = _plan_from_row(row)
     changed = _apply_what_if(base, body)
     world = World.model_validate(row.get("world") or {})
+    if body.add:
+        from services.agents.resolver import snapshot_world
+
+        world = await asyncio.to_thread(snapshot_world, changed, curated.find_destination(changed.destination), world)
     res = await asyncio.to_thread(rehearse, _with_squad(changed), world)
     data = _redact(res.model_dump(mode="json"))
     return {"rehearsal": {"id": f"whatif_{row['version']}", "plan_id": plan_id, "plan_version": row["version"],
                           "current_version": row["version"], **data},
             "doc": changed.model_dump(mode="json")}
+
+
+_places_jobs: set[str] = set()
+_places_lock = threading.Lock()
+PLACES_RETRY_S = 30 * 60
+
+
+def _build_places(plan_id: str, plan: Plan) -> None:
+    from services.agents import places
+
+    try:
+        out = places.build(plan)
+        if out["failed_all"]:
+            return
+        row = get_store().get_plan(plan_id)
+        if row:
+            extras = row.get("extras") or {}
+            extras["media"] = out
+            get_store().set_plan_extras(plan_id, extras)
+    except Exception:  # noqa: BLE001
+        logger.exception("places lookup failed for %s", plan_id)
+    finally:
+        with _places_lock:
+            _places_jobs.discard(plan_id)
+
+
+@app.get("/api/plans/{plan_id}/places")
+def plan_places(plan_id: str):
+    """Photos of the plan's stops and well-known places nearby, from Wikimedia and OpenStreetMap.
+
+    Looked up once in the background and kept with the plan; poll while status is "pending".
+    """
+    from services.agents import places
+    from services.agents.resolver import offline
+
+    row = _plan_row(plan_id)
+    plan = _plan_from_row(row)
+    cached = (row.get("extras") or {}).get("media")
+    if offline():
+        return {"status": "off", "stops": {}, "places": [], **({k: cached[k] for k in ("stops", "places", "credit")} if cached else {})}
+    key = places.plan_key(plan)
+    fresh = bool(cached and cached.get("key") == key)
+    stale_partial = bool(fresh and not cached.get("complete") and
+                         (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(cached["fetched_at"])).total_seconds() > PLACES_RETRY_S)
+    if fresh and not stale_partial:
+        return {"status": "ready", **cached}
+    with _places_lock:
+        if plan_id not in _places_jobs:
+            _places_jobs.add(plan_id)
+            threading.Thread(target=_build_places, args=(plan_id, plan), daemon=True).start()
+    if cached:
+        return {"status": "refreshing", **cached}
+    return {"status": "pending", "stops": {}, "places": []}
 
 
 @app.get("/api/rehearsals/{rehearsal_id}")

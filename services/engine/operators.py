@@ -222,3 +222,46 @@ def materialize(plan: Plan, timings: dict[str, dt.datetime]) -> Plan:
             if s.planned_start is None and s.id in timings:
                 s.planned_start = hhmm(timings[s.id])
     return plan
+
+
+def insert_stop(plan: Plan, day_index: int, stop: Stop) -> Plan:
+    """Add a stop to a day where it costs the least extra travel.
+
+    It never goes before the day's first stop, nor after a closing departure.
+    Neighbouring anchors keep their times; the simulation shows what moves.
+    """
+    from .travel import haversine_km
+
+    p = _copy(plan)
+    day = _day(p, day_index)
+    n = len(day.stops)
+    if n == 0:
+        day.stops, day.legs = [stop], []
+        return p
+
+    def km(a: Stop, b: Stop) -> float:
+        if a.place.lat is None or b.place.lat is None or stop.place.lat is None:
+            return 50.0
+        return haversine_km(a.place.lat, a.place.lon, b.place.lat, b.place.lon)
+
+    last = n - 1 if n > 1 and day.stops[-1].category == "transit" else n
+    best_pos, best_cost = n, float("inf")
+    for pos in range(1, max(1, last) + 1):
+        prev = day.stops[pos - 1]
+        cost = km(prev, stop)
+        if pos < n:
+            cost += km(stop, day.stops[pos]) - km(prev, day.stops[pos])
+        if cost < best_cost - 1e-9:
+            best_pos, best_cost = pos, cost
+
+    def leg(a: Stop, b: Stop) -> Leg:
+        return Leg(mode="walk") if km(a, b) < 1.0 else _default_leg(day, best_pos)
+
+    stops = day.stops[:best_pos] + [stop] + day.stops[best_pos:]
+    legs = list(day.legs)
+    if best_pos < n:
+        legs[best_pos - 1: best_pos] = [leg(stops[best_pos - 1], stop), leg(stop, stops[best_pos + 1])]
+    else:
+        legs.append(leg(stops[best_pos - 1], stop))
+    day.stops, day.legs = stops, legs
+    return p

@@ -185,6 +185,23 @@ def missed_departure(trace: Trace) -> list[Breakpoint]:
             out.append(
                 _bp(trace, "missed_departure", d.day.index, f"dep>{lt.to_stop.id}", lt.ready, msg, ev, lt.from_stop)
             )
+    # A train, bus or flight written as a timed stop: reaching it after its time means missing it.
+    for d, v in _visits(trace):
+        if v.index == 0 or v.stop.category != "transit" or not v.planned_start:
+            continue
+        day = d.day
+        came_by = day.legs[v.index - 1].mode if v.index - 1 < len(day.legs) else None
+        leaves = day.legs[v.index] if v.index < len(day.legs) else None
+        if came_by not in ("cab", "car", "bike", "walk"):
+            continue  # arriving on the train itself: being late is the train's doing
+        if leaves and (leaves.fixed_departure or leaves.departures):
+            continue  # the timetable rule above covers it
+        if v.arrive <= v.planned_start + dt.timedelta(minutes=1):
+            continue
+        late = round((v.arrive - v.planned_start).total_seconds() / 60)
+        msg = f"{v.stop.name} is at {fmt_clock(v.planned_start)}; you get there at {fmt_clock(v.arrive)}, {late} min late."
+        ev = [Evidence(kind="timetable", label=f"Departure {fmt_clock(v.planned_start)}, from your plan", source="plan")]
+        out.append(_bp(trace, "missed_departure", d.day.index, v.stop.id, v.arrive, msg, ev, v.stop))
     return out
 
 

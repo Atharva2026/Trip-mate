@@ -24,8 +24,23 @@ def osrm_base() -> str:
     return os.getenv("OSRM_URL", PUBLIC_DEMO).rstrip("/")
 
 
+_routes: dict[tuple, RouteInfo] = {}
+_ROUTES_MAX = 4000
+
+
 def route(a: tuple[float, float], b: tuple[float, float], profile: str = "driving") -> RouteInfo:
     """Route between (lat, lon) points. Raises on failure so safe_tool_call can fall back."""
+    key = (round(a[0], 5), round(a[1], 5), round(b[0], 5), round(b[1], 5), profile, osrm_base())
+    if key in _routes:
+        return _routes[key].model_copy(deep=True)
+    info = _fetch_route(a, b, profile)
+    if len(_routes) >= _ROUTES_MAX:
+        _routes.clear()
+    _routes[key] = info
+    return info.model_copy(deep=True)
+
+
+def _fetch_route(a: tuple[float, float], b: tuple[float, float], profile: str) -> RouteInfo:
     base = osrm_base()
     # The public demo server only serves the driving profile.
     if base == PUBLIC_DEMO and profile != "driving":

@@ -29,14 +29,19 @@ CATEGORY_TAGS = {
 }
 
 
-def _query(q: str, timeout: float = 12.0) -> list[dict]:
-    try:
-        r = requests.post(OVERPASS_URL, data={"data": q}, headers={"User-Agent": USER_AGENT}, timeout=timeout)
-        r.raise_for_status()
-        return r.json().get("elements", [])
-    except Exception as e:  # noqa: BLE001
-        logger.warning("overpass failed: %s", e)
-        return []
+MIRRORS = [OVERPASS_URL, "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+
+
+def _query(q: str, timeout: float = 12.0, mirrors: bool = False) -> list[dict] | None:
+    """Elements of an Overpass query; [] on failure, or None when mirrors are tried and all fail."""
+    for url in MIRRORS if mirrors else [OVERPASS_URL]:
+        try:
+            r = requests.post(url, data={"data": q}, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+            r.raise_for_status()
+            return r.json().get("elements", [])
+        except Exception as e:  # noqa: BLE001
+            logger.warning("overpass failed (%s): %s", url, e)
+    return None if mirrors else []
 
 
 def _fee(tags: dict) -> float | None:
@@ -77,4 +82,43 @@ def alternatives_near(lat: float, lon: float, category: str, radius_m: int = 600
                     "entry_fee": _fee(tags), "osm_id": f"{el['type']}/{el['id']}"})
         if len(out) >= limit:
             break
+    return out
+
+
+# Things people travel to see. Order matters: the first match sets the category.
+SIGHT_TAGS = [
+    ("beach", "natural", "beach"),
+    ("falls", "waterway", "waterfall"),
+    ("cave", "natural", "cave_entrance"),
+    ("viewpoint", "tourism", "viewpoint"),
+    ("fort", "historic", "fort|castle"),
+    ("monument", "historic", "monument|ruins|archaeological_site|memorial"),
+    ("museum", "tourism", "museum|gallery"),
+    ("temple", "amenity", "place_of_worship"),
+    ("sight", "tourism", "attraction"),
+    ("trek", "natural", "peak"),
+]
+
+
+def sights_near(lat: float, lon: float, radius_m: int = 12000, limit: int = 120) -> list[dict] | None:
+    """Named sights near a point, with the tags that hint at how well known they are. None if Overpass failed."""
+    parts = "".join(f'nwr["name"]["{k}"~"^({v})$"](around:{radius_m},{lat},{lon});' for _, k, v in SIGHT_TAGS)
+    els = _query(f"[out:json][timeout:20];({parts});out center tags {limit};", timeout=12, mirrors=True)
+    if els is None:
+        return None
+    out = []
+    for el in els:
+        tags = el.get("tags", {})
+        name = tags.get("name:en") or tags.get("name")
+        la = el.get("lat") or (el.get("center") or {}).get("lat")
+        lo = el.get("lon") or (el.get("center") or {}).get("lon")
+        if not name or la is None:
+            continue
+        cat = next((c for c, k, v in SIGHT_TAGS if re.fullmatch(v, tags.get(k, ""))), "sight")
+        if cat == "temple" and not (tags.get("wikidata") or tags.get("tourism") or tags.get("heritage")):
+            continue  # every village shrine is a place_of_worship; keep the notable ones
+        out.append({"name": name, "lat": la, "lon": lo, "category": cat, "osm_id": f"{el['type']}/{el['id']}",
+                    "wikidata": tags.get("wikidata"), "commons": tags.get("wikimedia_commons"),
+                    "opening_hours": tags.get("opening_hours"), "entry_fee": _fee(tags),
+                    "tourism": tags.get("tourism")})
     return out

@@ -146,3 +146,23 @@ def test_what_if_previews_without_saving(client):
     saved = client.patch(f"/api/plans/{pid}", json={"doc": out["doc"]}, headers={"X-Edit-Token": tok}).json()
     assert saved["rehearsal"]["score"] == out["rehearsal"]["score"]
     assert ghat["day_index"] == 1
+
+
+def test_places_offline_and_adding_a_place(client):
+    r = client.post("/api/plans", json={"type": "sample", "sample": "gokarna"}).json()
+    pid = r["id"]
+    # Offline (tests), the lookup is switched off rather than half-done.
+    assert client.get(f"/api/plans/{pid}/places").json()["status"] == "off"
+    plan = client.get(f"/api/plans/{pid}").json()
+    day = next(d for d in plan["doc"]["days"] if d["index"] == 2)
+    add = {"day_index": 2, "name": "Belekan Beach", "lat": 14.51, "lon": 74.345, "category": "beach", "duration_min": 90}
+    out = client.post(f"/api/plans/{pid}/what-if", json={"add": [add]}).json()
+    d = next(x for x in out["doc"]["days"] if x["index"] == 2)
+    assert len(d["stops"]) == len(day["stops"]) + 1 and len(d["legs"]) == len(d["stops"]) - 1
+    new = next(s for s in d["stops"] if s["name"] == "Belekan Beach")
+    assert new["flags"]["outdoor"] and new["place"]["resolved"]
+    assert any(s["stop_id"] == new["id"] for s in out["rehearsal"]["stops"])
+    # Same request, same answer: the new stop's id is stable.
+    again = client.post(f"/api/plans/{pid}/what-if", json={"add": [add]}).json()
+    assert next(s for s in next(x for x in again["doc"]["days"] if x["index"] == 2)["stops"] if s["name"] == "Belekan Beach")["id"] == new["id"]
+    assert client.post(f"/api/plans/{pid}/what-if", json={"add": [{**add, "lat": 200}]}).status_code == 422

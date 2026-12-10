@@ -27,7 +27,13 @@ export interface Stop {
   planned_start: string | null;
   duration_min: number;
   cost_pp: number | null;
-  flags: { outdoor: boolean; sun: "sunrise" | "sunset" | null; booking_needed: boolean; meal: boolean; optional: boolean };
+  flags: {
+    outdoor: boolean;
+    sun: "sunrise" | "sunset" | null;
+    booking_needed: boolean;
+    meal: boolean;
+    optional: boolean;
+  };
   source_ref: string | null;
 }
 
@@ -202,7 +208,12 @@ export interface FixAll {
   id: string;
   score_before: number;
   score_after: number;
-  steps: { summary: string; operator: string; score_before: number; score_after: number }[];
+  steps: {
+    summary: string;
+    operator: string;
+    score_before: number;
+    score_after: number;
+  }[];
   diff: DayDiff[];
   after_counts: Record<Severity, number>;
 }
@@ -238,4 +249,42 @@ export interface StepEvent {
   steps?: [string, string][];
   rehearsal_id?: string;
   score?: number;
+}
+
+export interface PlaceMedia {
+  image: string;
+  thumb: string;
+  file: string;
+  image_page: string;
+  source: string;
+  title?: string;
+  description?: string | null;
+  wikipedia?: string | null;
+}
+
+export interface NearbyPlace {
+  id: string;
+  name: string;
+  description: string | null;
+  label: string;
+  category: string;
+  lat: number;
+  lon: number;
+  image: string | null;
+  thumb: string | null;
+  image_page: string | null;
+  wikipedia: string | null;
+  opening_hours: string | null;
+  entry_fee: number | null;
+  osm_id: string | null;
+  duration_min: number;
+  fame: number;
+  near: { day_index: number; stop_id: string; stop_name: string; km: number };
+}
+
+export interface PlacesResponse {
+  status: "ready" | "pending" | "refreshing" | "off";
+  stops: Record<string, PlaceMedia>;
+  places: NearbyPlace[];
+  credit?: string;
 }
