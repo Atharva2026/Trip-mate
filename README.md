@@ -89,6 +89,14 @@ This starts the API (which serves the web app), Postgres, Redis and OSRM. The pr
 script downloads the southern India road graph once (about 400 MB; set `REGION_URL`
 for another Geofabrik extract).
 
+## Deploy to Render
+
+`render.yaml` describes one Docker web service built from the `Dockerfile`: the API, which
+also serves the web app. In Render, choose **New > Blueprint**, pick this repository and
+branch, then fill in `DATABASE_URL` (a Postgres connection string) and, optionally,
+`GROQ_API_KEY`. Render generates `JWT_SECRET`. On the free plan the service sleeps
+when idle, so the first visit after a while takes about a minute to load.
+
 ## Test and benchmark
 
 ```bash
