@@ -174,11 +174,20 @@ class Alternative(BaseModel):
     source: str = "OpenStreetMap"
 
 
+class LearnedFactor(BaseModel):
+    """A road-time multiplier measured from real trips (Live mode check-ins)."""
+
+    factor: float
+    legs: int
+    trips: int
+
+
 class World(BaseModel):
     routes: dict[str, RouteInfo] = Field(default_factory=dict)  # key: route_key(a, b, mode)
     weather: list[WeatherSeries] = Field(default_factory=list)
     alternatives: list[Alternative] = Field(default_factory=list)
     road_factors: dict[str, float] = Field(default_factory=dict)  # road_type -> multiplier override
+    learned: dict[str, LearnedFactor] = Field(default_factory=dict)  # bucket -> factor from real trips
     snapshot_at: Optional[str] = None
 
 

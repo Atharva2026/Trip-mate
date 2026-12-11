@@ -1,9 +1,10 @@
 import { usePlaces } from "../lib/places";
 import { useEffect, useMemo, useRef, useState } from "react";
-import clsx from "clsx";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  ArrowRight,
+  Check,
   ChevronLeft,
   Image as ImageIcon,
   Keyboard,
@@ -24,7 +25,8 @@ import {
   BreakpointList,
 } from "../components/BreakpointPanel";
 import { Counts } from "../components/Severity";
-import { ScoreButton, useTween } from "../components/ScoreBreakdown";
+import { ScoreButton } from "../components/ScoreBreakdown";
+import { ScoreRing, Skeleton } from "../components/ui";
 import { hasChanges, NO_CHANGES, WhatIfPanel } from "../components/WhatIfPanel";
 import { DiffView } from "../components/DiffView";
 import { PostcardDialog } from "../components/Postcard";
@@ -59,22 +61,23 @@ function FixAllDialog({
   applying: boolean;
   editable: boolean;
 }) {
-  const [target, setTarget] = useState(fix.score_before);
   useEffect(() => {
-    const h = window.setTimeout(() => setTarget(fix.score_after), 250);
-    return () => window.clearTimeout(h);
-  }, [fix.score_after]);
-  const after = useTween(target, 1100);
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !applying) onClose();
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [onClose, applying]);
   return (
     <div
-      className="fixed inset-0 z-30 flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-6"
+      className="fixed inset-0 z-30 flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="fixall-title"
     >
-      <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-paper p-6 shadow-xl sm:rounded-2xl">
+      <div className="pop-in max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-[var(--radius-panel)] bg-paper p-6 shadow-[var(--shadow-pop)] sm:rounded-[var(--radius-panel)] sm:p-8">
         <div className="flex items-start justify-between">
-          <h2 id="fixall-title" className="display text-2xl font-medium">
+          <h2 id="fixall-title" className="h-section text-3xl">
             Fix everything that breaks
           </h2>
           <button
@@ -86,31 +89,54 @@ function FixAllDialog({
             <X className="size-5" />
           </button>
         </div>
-        <div className="mt-4 flex items-end gap-4">
-          <span className="display text-5xl font-medium leading-none text-red tabular-nums">
-            {fix.score_before}
-          </span>
-          <span aria-hidden className="mb-3 h-px w-10 bg-line" />
-          <span
-            className="display text-7xl font-medium leading-none text-route tabular-nums"
-            aria-label={`${fix.score_after} after the fixes`}
-          >
-            {after}
-          </span>
-          <span className="mb-1 text-sm leading-snug text-ink-2">
-            Reality Score after {fix.steps.length}{" "}
-            {fix.steps.length === 1 ? "change" : "changes"},
-            <br />
-            {fix.after_counts.red} breaking and {fix.after_counts.amber} tight.
-          </span>
+        <div className="card mt-5 flex flex-wrap items-center gap-x-6 gap-y-4 p-5">
+          <ScoreRing score={fix.score_before} size={76} label="Now" />
+          <ArrowRight aria-hidden className="mb-5 size-5 text-ink-3" />
+          <ScoreRing
+            score={fix.score_after}
+            size={96}
+            label="After the fixes"
+            delay={250}
+          />
+          <p className="min-w-40 flex-1 text-sm leading-relaxed text-ink-2">
+            {fix.steps.length} {fix.steps.length === 1 ? "change" : "changes"},
+            each re-rehearsed. Left over:{" "}
+            <span
+              className={
+                fix.after_counts.red
+                  ? "font-semibold text-red"
+                  : "font-semibold text-route"
+              }
+            >
+              {fix.after_counts.red} breaking
+            </span>
+            ,{" "}
+            <span
+              className={
+                fix.after_counts.amber
+                  ? "font-semibold text-amber"
+                  : "font-semibold text-route"
+              }
+            >
+              {fix.after_counts.amber} tight
+            </span>
+            .
+          </p>
         </div>
-        <ol className="mt-4 space-y-2">
+        <ol className="mt-5 space-y-2">
           {fix.steps.map((s, i) => (
-            <li key={i} className="flex gap-3">
-              <span className="tabular text-ink-3">{i + 1}.</span>
-              <span className="flex-1">{s.summary}</span>
-              <span className="tabular text-sm text-ink-3">
-                {s.score_before} to {s.score_after}
+            <li
+              key={i}
+              className="tile flex items-center gap-3 bg-card px-4 py-3"
+            >
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-route-wash text-xs font-semibold text-route">
+                {i + 1}
+              </span>
+              <span className="flex-1 text-sm">{s.summary}</span>
+              <span className="badge badge-route shrink-0 tabular-nums">
+                {s.score_before}
+                <ArrowRight className="size-3" aria-label="to" />
+                {s.score_after}
               </span>
             </li>
           ))}
@@ -123,14 +149,19 @@ function FixAllDialog({
             )}
           />
         </div>
-        <div className="mt-6 flex gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           {editable ? (
             <button
               type="button"
               disabled={applying}
               onClick={onApply}
-              className="rounded-lg bg-route px-5 py-2.5 font-medium text-white disabled:opacity-60"
+              className="btn btn-teal btn-lg"
             >
+              {applying ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Check className="size-4" />
+              )}
               {applying ? "Applying" : "Apply all fixes"}
             </button>
           ) : (
@@ -138,11 +169,7 @@ function FixAllDialog({
               Only the person who made this plan can apply fixes.
             </p>
           )}
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg px-4 py-2.5 text-ink-2 hover:bg-paper-2"
-          >
+          <button type="button" onClick={onClose} className="btn btn-ghost">
             Keep the plan as it is
           </button>
         </div>
@@ -360,11 +387,11 @@ export function TheaterView({
   const open = shown.counts.red + shown.counts.amber;
   return (
     <div className="flex h-dvh flex-col">
-      <header className="flex items-center gap-3 border-b border-line bg-card px-4 py-2 sm:px-6">
+      <header className="relative z-20 flex items-center gap-2 border-b border-line bg-card/95 px-3 py-2 shadow-[0_8px_24px_-20px_rgb(26_34_56/0.5)] backdrop-blur sm:gap-3 sm:px-5">
         {backTo && (
           <Link
             to={backTo}
-            className="rounded-full p-1 text-ink-2 hover:bg-paper-2"
+            className="btn btn-icon btn-ghost"
             aria-label="Back to the plan"
           >
             <ChevronLeft className="size-5" />
@@ -389,7 +416,7 @@ export function TheaterView({
             type="button"
             disabled={proposeAll.isPending}
             onClick={() => proposeAll.mutate()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-sm font-medium text-white hover:bg-ink-2 disabled:opacity-60"
+            className="btn btn-sm btn-primary"
           >
             {proposeAll.isPending ? (
               <Loader2 className="size-4 animate-spin" />
@@ -402,41 +429,46 @@ export function TheaterView({
         <button
           type="button"
           onClick={() => setCard(true)}
-          className="hidden rounded-full p-1.5 text-ink-3 hover:bg-paper-2 hover:text-ink sm:block"
+          className="btn btn-icon btn-ghost hidden sm:inline-flex"
           aria-label="Make a postcard"
+          title="Make a postcard"
         >
           <ImageIcon className="size-5" />
         </button>
         <button
           type="button"
           onClick={() => setHelp(true)}
-          className="hidden rounded-full p-1.5 text-ink-3 hover:bg-paper-2 hover:text-ink lg:block"
+          className="btn btn-icon btn-ghost hidden lg:inline-flex"
           aria-label="Keyboard shortcuts"
+          title="Keyboard shortcuts"
         >
           <Keyboard className="size-5" />
         </button>
       </header>
       {msg && (
-        <p role="status" className="bg-amber-wash px-6 py-2 text-sm">
-          {msg}{" "}
-          <button className="underline" onClick={() => setMsg(null)}>
+        <p
+          role="status"
+          className="pop-in flex items-center justify-between gap-3 bg-amber-wash px-5 py-2 text-sm"
+        >
+          {msg}
+          <button className="btn btn-sm btn-ghost" onClick={() => setMsg(null)}>
             Dismiss
           </button>
         </p>
       )}
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        <aside className="order-2 flex min-h-0 flex-col gap-5 overflow-y-auto border-line bg-card p-4 lg:order-1 lg:w-[400px] lg:border-r sm:p-5">
+        <aside className="order-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain border-line bg-card p-4 lg:order-1 lg:w-[400px] lg:flex-none lg:border-r sm:p-5">
           <SkyClock
             now={now}
             sun={shown.sun.find((s) => s.day_index === day)}
           />
           {meters && <Meters m={meters} />}
-          <div className="border-t border-line pt-5">
+          <div className="border-t border-line pt-4">
             {doc && (
               <div
                 role="tablist"
                 aria-label="Sidebar"
-                className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-paper-2 p-1"
+                className="seg mb-4 grid w-full grid-cols-2"
               >
                 {(
                   [
@@ -450,12 +482,7 @@ export function TheaterView({
                     type="button"
                     aria-selected={tab === id}
                     onClick={() => setTab(id)}
-                    className={clsx(
-                      "relative rounded-lg py-1.5 text-sm font-medium transition-colors",
-                      tab === id
-                        ? "bg-card text-ink shadow-sm"
-                        : "text-ink-2 hover:text-ink",
-                    )}
+                    className="relative"
                   >
                     {label}
                     {id === "whatif" && dirty && (
@@ -496,7 +523,7 @@ export function TheaterView({
             )}
           </div>
         </aside>
-        <div className="order-1 h-[45dvh] min-h-0 lg:order-2 lg:h-auto lg:flex-1">
+        <div className="order-1 h-[34dvh] min-h-0 sm:h-[45dvh] lg:order-2 lg:h-auto lg:flex-1">
           <TheaterMap
             r={shown}
             t={t}
@@ -548,7 +575,30 @@ export function Theater() {
       </p>
     );
   if (!reh.data || !plan.data)
-    return <p className="p-8 text-ink-3">Setting the stage</p>;
+    return (
+      <div
+        className="flex h-dvh flex-col"
+        aria-busy="true"
+        aria-label="Setting the stage"
+      >
+        <div className="flex items-center gap-3 border-b border-line bg-card px-5 py-3">
+          <Skeleton className="h-6 w-56" />
+          <Skeleton className="ml-auto h-8 w-24 rounded-full" />
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+          <div className="order-2 space-y-3 bg-card p-5 lg:order-1 lg:w-[400px]">
+            <Skeleton className="h-36 rounded-[var(--radius-card)]" />
+            <Skeleton className="h-16" />
+            <Skeleton className="h-20" />
+            <Skeleton className="h-20" />
+          </div>
+          <Skeleton className="order-1 h-[34dvh] flex-none rounded-none sm:h-[45dvh] lg:flex-1 lg:h-auto" />
+        </div>
+        <div className="border-t border-line bg-card p-4">
+          <Skeleton className="h-12" />
+        </div>
+      </div>
+    );
   return (
     <TheaterView
       r={reh.data}

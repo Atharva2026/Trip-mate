@@ -52,6 +52,10 @@ SCHEMA = [
         token TEXT PRIMARY KEY, plan_id TEXT NOT NULL, expires_at TEXT, created_at TEXT NOT NULL)""",
     """CREATE TABLE IF NOT EXISTS live_checkins (
         id TEXT PRIMARY KEY, plan_id TEXT NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL, at TEXT NOT NULL)""",
+    # Travel times measured on real trips. Deliberately no coordinates or times of day: just road type and minutes.
+    """CREATE TABLE IF NOT EXISTS road_observations (
+        id TEXT PRIMARY KEY, plan_id TEXT NOT NULL, bucket TEXT NOT NULL, mode TEXT NOT NULL,
+        routing_min REAL NOT NULL, net_min REAL NOT NULL, created_at TEXT NOT NULL)""",
     """CREATE TABLE IF NOT EXISTS jobs (
         id TEXT PRIMARY KEY, plan_id TEXT, kind TEXT NOT NULL, status TEXT NOT NULL, output_url TEXT,
         result TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)""",
@@ -216,7 +220,7 @@ class Store:
 
     def delete_plan(self, pid: str) -> None:
         for table, col in (("plan_versions", "plan_id"), ("travellers", "plan_id"), ("share_links", "plan_id"),
-                           ("live_checkins", "plan_id"), ("jobs", "plan_id"), ("plans", "id")):
+                           ("live_checkins", "plan_id"), ("road_observations", "plan_id"), ("jobs", "plan_id"), ("plans", "id")):
             self.execute(f"DELETE FROM {table} WHERE {col} = ?", (pid,))
 
     # ----------------------------------------------------------- rehearsals
@@ -303,6 +307,22 @@ class Store:
 
     def clear_checkins(self, plan_id: str) -> None:
         self.execute("DELETE FROM live_checkins WHERE plan_id = ?", (plan_id,))
+
+    def checkins(self, plan_id: str) -> list[dict]:
+        return self.query("SELECT lat, lon, at FROM live_checkins WHERE plan_id = ? ORDER BY at", (plan_id,))
+
+    def set_observations(self, plan_id: str, rows: list[dict]) -> None:
+        """Replace this plan's measured legs (sharing again never double-counts)."""
+        self.execute("DELETE FROM road_observations WHERE plan_id = ?", (plan_id,))
+        t = now()
+        for r in rows:
+            self.execute("INSERT INTO road_observations (id, plan_id, bucket, mode, routing_min, net_min, created_at) VALUES (?,?,?,?,?,?,?)",
+                         (new_id("obs"), plan_id, r["bucket"], r["mode"], r["routing_min"], r["net_min"], t))
+
+    def observations(self, plan_id: str | None = None) -> list[dict]:
+        if plan_id:
+            return self.query("SELECT plan_id, bucket, mode, routing_min, net_min FROM road_observations WHERE plan_id = ?", (plan_id,))
+        return self.query("SELECT plan_id, bucket, mode, routing_min, net_min FROM road_observations")
 
     def create_job(self, plan_id: str | None, kind: str) -> str:
         jid = new_id("job")

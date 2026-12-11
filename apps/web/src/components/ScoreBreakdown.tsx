@@ -12,7 +12,8 @@ const NOUN: Record<Severity, [string, string]> = {
   tip: ["tip", "tips"],
 };
 
-export const scoreTone = (s: number) => (s >= 85 ? "text-route" : s >= 50 ? "text-amber" : "text-red");
+export const scoreTone = (s: number) =>
+  s >= 85 ? "text-route" : s >= 50 ? "text-amber" : "text-red";
 
 /** Count from the last value to the new one, so a change reads as a change. */
 export function useTween(value: number, ms = 650) {
@@ -51,10 +52,14 @@ export function ScoreButton({ r, base }: { r: Rehearsal; base?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const delta = base === undefined ? 0 : r.score - base;
   const pct = Math.round(r.confidence * 100);
-  const penalty = (["red", "amber", "tip"] as const).reduce((a, k) => a + r.counts[k] * WEIGHTS[k], 0);
+  const penalty = (["red", "amber", "tip"] as const).reduce(
+    (a, k) => a + r.counts[k] * WEIGHTS[k],
+    0,
+  );
   useEffect(() => {
     if (!open) return;
-    const down = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const down = (e: PointerEvent) =>
+      !ref.current?.contains(e.target as Node) && setOpen(false);
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("pointerdown", down);
     document.addEventListener("keydown", key);
@@ -72,9 +77,17 @@ export function ScoreButton({ r, base }: { r: Rehearsal; base?: number }) {
         onClick={() => setOpen(!open)}
         className="flex items-center gap-2.5 rounded-xl px-2 py-1 hover:bg-paper-2"
       >
-        <span className={clsx("display text-3xl font-semibold leading-none tabular-nums", scoreTone(r.score))}>
+        <span
+          className={clsx(
+            "display text-3xl font-semibold leading-none tabular-nums",
+            scoreTone(r.score),
+          )}
+        >
           {shown}
-          <span className="sr-only"> out of 100. Show how the score is worked out.</span>
+          <span className="sr-only">
+            {" "}
+            out of 100. Show how the score is worked out.
+          </span>
         </span>
         {delta !== 0 && (
           <span
@@ -100,14 +113,23 @@ export function ScoreButton({ r, base }: { r: Rehearsal; base?: number }) {
           aria-label="How the Reality Score is worked out"
           className="absolute right-0 top-full z-40 mt-2 w-[20rem] rounded-2xl border border-line bg-card p-4 shadow-xl"
         >
-          <p className="text-sm leading-relaxed text-ink-2">Every plan starts at 100. Each problem the rehearsal finds takes points off.</p>
+          <p className="text-sm leading-relaxed text-ink-2">
+            Every plan starts at 100. Each problem the rehearsal finds takes
+            points off.
+          </p>
           <dl className="mt-3 space-y-1.5 text-sm">
             <div className="flex justify-between">
               <dt>Start</dt>
               <dd className="tabular">100</dd>
             </div>
             {(["red", "amber", "tip"] as const).map((k) => (
-              <div key={k} className={clsx("flex items-center justify-between gap-3", !r.counts[k] && "text-ink-3")}>
+              <div
+                key={k}
+                className={clsx(
+                  "flex items-center justify-between gap-3",
+                  !r.counts[k] && "text-ink-3",
+                )}
+              >
                 <dt className="flex items-center gap-1.5">
                   <SeverityMark severity={k} />
                   {label(k, r.counts[k])}, {WEIGHTS[k]} each
@@ -119,14 +141,23 @@ export function ScoreButton({ r, base }: { r: Rehearsal; base?: number }) {
               <dt>Reality Score</dt>
               <dd className={clsx("tabular", scoreTone(r.score))}>
                 {r.score}
-                {penalty > 100 && <span className="font-normal text-ink-3"> (it stops at 0)</span>}
+                {penalty > 100 && (
+                  <span className="font-normal text-ink-3">
+                    {" "}
+                    (it stops at 0)
+                  </span>
+                )}
               </dd>
             </div>
           </dl>
           <p className="mt-3 text-xs leading-relaxed text-ink-3">
-            {pct}% of stops have their location, opening hours and price checked against a source. The rest use estimates and say so.
+            {pct}% of stops have their location, opening hours and price checked
+            against a source. The rest use estimates and say so.
           </p>
-          <Link to="/how" className="mt-3 inline-block text-sm font-medium text-route underline underline-offset-2">
+          <Link
+            to="/how"
+            className="mt-3 inline-block text-sm font-medium text-route underline underline-offset-2"
+          >
             How the rehearsal works
           </Link>
         </div>

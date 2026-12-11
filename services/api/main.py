@@ -34,6 +34,7 @@ from pydantic import BaseModel, EmailStr, Field
 load_dotenv()
 
 from services.agents import graph as agent_graph  # noqa: E402
+from services.agents import learning  # noqa: E402
 from services.agents.live import replan  # noqa: E402
 from services.agents.repair_agent import propose_fixes, repair_graph  # noqa: E402
 from services.core.rate_limit import RateLimitExceeded, check_rate_limit  # noqa: E402
@@ -135,6 +136,32 @@ async def _editor(request: Request, plan_id: str) -> dict:
     raise HTTPException(403, "You can view this plan but not change it. Use the device that created it, or sign in as its owner.")
 
 
+_learned: dict = {}
+
+
+def _learned_factors() -> dict:
+    """Road factors measured on real trips, recomputed when someone shares or withdraws times."""
+    from services.engine.learn import aggregate
+
+    if "value" not in _learned:
+        _learned["value"] = aggregate(get_store().observations())
+    return _learned["value"]
+
+
+def _learning_changed() -> None:
+    _learned.pop("value", None)
+
+
+learning.set_source(_learned_factors)
+
+
+def _world(row: dict) -> World:
+    """The plan's world snapshot, with the latest factors learned from real trips."""
+    world = World.model_validate(row.get("world") or {})
+    world.learned = learning.current()
+    return world
+
+
 def _plan_from_row(row: dict) -> Plan:
     if not row.get("doc"):
         raise HTTPException(409, "This plan is still being read. Try again in a moment.")
@@ -179,11 +206,12 @@ def _rehearse_row(row: dict, refresh_world: bool = False, emit=None) -> tuple[Pl
     if refresh_world:
         state = agent_graph.rerun_from_plan(plan, row.get("world"), emit=emit)
         world = World.model_validate(state["world"])
+        world.learned = learning.current()
         plan = Plan.model_validate(state["plan"])
         summary = state["summary"]
         get_store().set_world(row["id"], state["world"])
     else:
-        world = World.model_validate(row.get("world") or {})
+        world = _world(row)
         summary = None
     res = rehearse(_with_squad(plan), world)
     saved = _save_rehearsal(row["id"], res)
@@ -257,13 +285,19 @@ def health():
 
 @app.get("/api/samples")
 def samples():
+    from services.tools.wikimedia import file_page, thumb_url
+
+    photos_file = ROOT / "data" / "curated" / "sample_photos.json"
+    photos = json.loads(photos_file.read_text()) if photos_file.exists() else {}
     out = []
     for p in sorted(SAMPLES.glob("*.json")):
         plan, world = load_sample(str(p))
         res = rehearse(plan, world)
         out.append({"id": p.stem, "title": plan.title, "destination": plan.destination, "origin": plan.origin,
                     "days": len(plan.days), "party_size": plan.party_size, "budget_pp": plan.budget_pp, "score": res.score,
-                    "counts": res.counts, "text": (SAMPLES / f"{p.stem}.txt").read_text() if (SAMPLES / f"{p.stem}.txt").exists() else None})
+                    "counts": res.counts, "text": (SAMPLES / f"{p.stem}.txt").read_text() if (SAMPLES / f"{p.stem}.txt").exists() else None,
+                    "photo": ({"image": thumb_url(ph["file"], 900), "thumb": thumb_url(ph["file"], 500),
+                               "page": file_page(ph["file"]), "of": ph["of"]} if (ph := photos.get(p.stem)) else None)})
     order = {"gokarna": 0}
     return sorted(out, key=lambda s: (order.get(s["id"], 1), s["id"]))
 
@@ -358,6 +392,7 @@ async def create_plan(request: Request):
         if not body.sample or not path.exists():
             raise HTTPException(404, "No sample with that name.")
         plan, world = load_sample(str(path))
+        world.learned = learning.current()
         pid = new_id("pln")
         plan.id = pid
         store.create_plan(plan_id=pid, title=plan.title, source_type="sample", owner_id=user_id, status="ready",
@@ -466,6 +501,7 @@ async def patch_plan(plan_id: str, body: PlanPatch, request: Request):
 async def delete_plan(plan_id: str, request: Request):
     await _editor(request, plan_id)
     get_store().delete_plan(plan_id)
+    _learning_changed()
 
 
 @app.post("/api/plans/{plan_id}/claim")
@@ -556,7 +592,7 @@ async def what_if(plan_id: str, body: WhatIf):
     row = _plan_row(plan_id)
     base = _plan_from_row(row)
     changed = _apply_what_if(base, body)
-    world = World.model_validate(row.get("world") or {})
+    world = _world(row)
     if body.add:
         from services.agents.resolver import snapshot_world
 
@@ -568,7 +604,7 @@ async def what_if(plan_id: str, body: WhatIf):
             "doc": changed.model_dump(mode="json")}
 
 
-_leave_by_cache: dict[tuple[str, int], dict] = {}
+_leave_by_cache: dict[tuple, dict] = {}
 
 
 @app.get("/api/plans/{plan_id}/leave-by")
@@ -577,12 +613,12 @@ async def plan_leave_by(plan_id: str):
     from services.engine.slack import leave_by
 
     row = _plan_row(plan_id)
-    key = (plan_id, row["version"])
+    key = (plan_id, row["version"], learning.stamp())
     if key not in _leave_by_cache:
         if len(_leave_by_cache) > 500:
             _leave_by_cache.clear()
         plan = _with_squad(_plan_from_row(row))
-        world = World.model_validate(row.get("world") or {})
+        world = _world(row)
         _leave_by_cache[key] = await asyncio.to_thread(leave_by, plan, world)
     return {"plan_version": row["version"], "stops": _leave_by_cache[key]}
 
@@ -594,7 +630,7 @@ async def plan_checklist(plan_id: str):
 
     row = _plan_row(plan_id)
     plan = _with_squad(_plan_from_row(row))
-    world = World.model_validate(row.get("world") or {})
+    world = _world(row)
     res = await asyncio.to_thread(rehearse, plan, world)
     today = dt.datetime.now(dt.timezone(dt.timedelta(minutes=plan.tz_offset_min))).date()
     return {"plan_version": row["version"], "items": checklist(plan, res, world, today=today)}
@@ -627,15 +663,127 @@ async def plan_rain_plans(plan_id: str):
     """For each day, a rehearsed swap of its main outdoor stop for a sheltered place nearby."""
     row = _plan_row(plan_id)
     media = (row.get("extras") or {}).get("media") or {}
-    key = (plan_id, row["version"], media.get("fetched_at"))
+    key = (plan_id, row["version"], media.get("fetched_at"), learning.stamp())
     if key not in _rain_cache:
         if len(_rain_cache) > 300:
             _rain_cache.clear()
         plan = _with_squad(_plan_from_row(row))
-        world = World.model_validate(row.get("world") or {})
+        world = _world(row)
         _rain_cache[key] = await asyncio.to_thread(_rain_plans, plan, world, media.get("places") or [])
     plans = _rain_cache[key]
     return {"plan_version": row["version"], "places_ready": bool(media), "plans": plans}
+
+
+# ------------------------------------------------- weather day swaps
+
+
+_swap_cache: dict[tuple, list] = {}
+
+
+def _day_swaps(plan: Plan, world: World) -> list[dict]:
+    from services.agents.resolver import snapshot_world
+    from services.engine.dayswap import day_swaps, wet_hours
+
+    base = rehearse(plan, world)
+    out = []
+    for sw in day_swaps(plan, world, base):
+        # Route the changed legs for real before offering it, as saving would.
+        changed = Plan.model_validate(sw["doc"])
+        w2 = snapshot_world(changed, curated.find_destination(changed.destination), world)
+        res = rehearse(changed, w2)
+        reds = {(b.rule_id, b.stop_id) for b in base.breakpoints if b.severity == "red"}
+        if any((b.rule_id, b.stop_id) not in reds for b in res.breakpoints if b.severity == "red"):
+            continue
+        after = sum(wet_hours(res).values())
+        if after > sw["wet_before_h"] - 0.5:
+            continue
+        sw.update(score_after=res.score, wet_after_h=round(after, 1))
+        out.append(sw)
+        if len(out) == 2:
+            break
+    return out
+
+
+@app.get("/api/plans/{plan_id}/day-swaps")
+async def plan_day_swaps(plan_id: str):
+    """When rain is forecast while you'd be outdoors: rehearsed moves of stops between days that keep you drier."""
+    row = _plan_row(plan_id)
+    world = _world(row)
+    key = (plan_id, row["version"], world.snapshot_at, learning.stamp())
+    if key not in _swap_cache:
+        if len(_swap_cache) > 300:
+            _swap_cache.clear()
+        plan = _with_squad(_plan_from_row(row))
+        _swap_cache[key] = await asyncio.to_thread(_day_swaps, plan, world)
+    forecast = any(series.hours for series in world.weather)
+    return {"plan_version": row["version"], "forecast": forecast, "swaps": _swap_cache[key]}
+
+
+# ------------------------------------------------------------ compare
+
+
+@app.get("/api/compare")
+async def compare_plans(a: str, b: str):
+    """Two plans rehearsed side by side. No money amounts."""
+    from services.engine.compare import compare
+
+    if a == b:
+        raise HTTPException(400, "Pick two different plans.")
+    rows = [_plan_row(a), _plan_row(b)]
+    if any(r["status"] != "ready" for r in rows):
+        return {"ready": False, "status": {r["id"]: r["status"] for r in rows}}
+    plans = [_plan_from_row(r) for r in rows]
+    results = [await asyncio.to_thread(rehearse, _with_squad(p), _world(r)) for p, r in zip(plans, rows)]
+    out = compare(plans[0], results[0], plans[1], results[1])
+    return {"ready": True, **out}
+
+
+# --------------------------------------------------- learn from real trips
+
+
+@app.get("/api/plans/{plan_id}/review")
+async def plan_review(plan_id: str, request: Request):
+    """Planned vs rehearsed vs what really happened, from Live mode check-ins. Editors only: it's where you were."""
+    from services.engine.learn import review
+
+    row = await _editor(request, plan_id)
+    store = get_store()
+    checkins = store.checkins(plan_id)
+    if not checkins:
+        return {"checkins": 0, "stops": [], "legs": [], "shared": 0, "learned": {}}
+    plan = _plan_from_row(row)
+    world = _world(row)
+    res = await asyncio.to_thread(rehearse, plan, world)
+    out = review(plan, world, res, checkins)
+    learned = {k: v.model_dump() for k, v in world.learned.items()}
+    return {"checkins": len(checkins), **out, "shared": len(store.observations(plan_id)), "learned": learned}
+
+
+@app.post("/api/plans/{plan_id}/learn")
+async def plan_learn(plan_id: str, request: Request):
+    """Share this trip's measured travel times (road type and minutes only) to improve everyone's estimates."""
+    from services.engine.learn import review
+
+    row = await _editor(request, plan_id)
+    store = get_store()
+    plan = _plan_from_row(row)
+    world = _world(row)
+    res = await asyncio.to_thread(rehearse, plan, world)
+    legs = review(plan, world, res, store.checkins(plan_id))["legs"]
+    if not legs:
+        raise HTTPException(400, "No travel times to share yet: check in at two stops in a row with Live mode first.")
+    store.set_observations(plan_id, legs)
+    _learning_changed()
+    learned = {k: v.model_dump() for k, v in learning.current().items()}
+    return {"shared": len(legs), "learned": learned}
+
+
+@app.delete("/api/plans/{plan_id}/learn")
+async def plan_unlearn(plan_id: str, request: Request):
+    await _editor(request, plan_id)
+    get_store().set_observations(plan_id, [])
+    _learning_changed()
+    return {"shared": 0, "learned": {k: v.model_dump() for k, v in learning.current().items()}}
 
 
 _places_jobs: set[str] = set()
@@ -718,7 +866,7 @@ def _load_for_fix(rehearsal_id: str) -> tuple[dict, dict, Plan, World, Rehearsal
     if row["version"] != reh["plan_version"]:
         raise HTTPException(409, "The plan changed since this rehearsal. Rehearse again first.")
     plan = _with_squad(_plan_from_row(row))
-    world = World.model_validate(row.get("world") or {})
+    world = _world(row)
     return reh, row, plan, world, rehearse(plan, world)
 
 
@@ -870,7 +1018,7 @@ async def join(token: str, body: Joiner, request: Request):
     _limit(request, await get_current_user_id(request))
     row = _share_row(token)
     plan = _plan_from_row(row)
-    world = World.model_validate(row.get("world") or {})
+    world = _world(row)
     res = rehearse(plan, world)
     t = {"budget_cap": body.budget_cap, "must_dos": [m.strip()[:60] for m in body.must_dos if m.strip()],
          "vetoes": [v.strip()[:60] for v in body.vetoes if v.strip()]}
@@ -897,7 +1045,7 @@ class CheckIn(BaseModel):
 async def checkin(plan_id: str, body: CheckIn, request: Request):
     row = await _editor(request, plan_id)
     plan = _plan_from_row(row)
-    world = World.model_validate(row.get("world") or {})
+    world = _world(row)
     tz = dt.timezone(dt.timedelta(minutes=plan.tz_offset_min))
     at = body.at.astimezone(tz).replace(tzinfo=None) if body.at and body.at.tzinfo else (
         body.at or dt.datetime.now(tz).replace(tzinfo=None))

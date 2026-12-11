@@ -1,10 +1,10 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, CloudRain, Umbrella } from "lucide-react";
+import { ArrowLeftRight, Check, CloudRain, Umbrella } from "lucide-react";
 import { api } from "../lib/api";
-import type { PlanDoc, PlanRow, RainPlan } from "../lib/types";
-import { fmtDate } from "../lib/format";
+import type { DaySwap, PlanDoc, PlanRow, RainPlan } from "../lib/types";
+import { fmtDate, fmtMinutes } from "../lib/format";
 import { SeverityMark } from "./Severity";
 import { PhotoThumb } from "./Photo";
 
@@ -42,7 +42,7 @@ function RainCard({
       );
       qc.setQueryData<PlanRow>(["plan", planId], d.plan);
       qc.setQueryData(["rehearsal", d.rehearsal.id], d.rehearsal);
-      for (const k of ["places", "leave-by", "checklist", "rain"])
+      for (const k of ["places", "leave-by", "checklist", "rain", "day-swaps"])
         qc.invalidateQueries({ queryKey: [k, planId] });
     },
     onError: (e: Error) => setError(e.message),
@@ -142,6 +142,74 @@ function RainCard({
   );
 }
 
+function SwapCard({
+  sw,
+  planId,
+  version,
+  editable,
+  onSwitched,
+}: {
+  sw: DaySwap;
+  planId: string;
+  version: number;
+  editable: boolean;
+  onSwitched: (note: string) => void;
+}) {
+  const qc = useQueryClient();
+  const [error, setError] = useState<string | null>(null);
+  const use = useMutation({
+    mutationFn: () =>
+      api.patchPlan(planId, { doc: sw.doc, base_version: version }),
+    onSuccess: (d) => {
+      onSwitched(
+        `Done: ${sw.title.charAt(0).toLowerCase()}${sw.title.slice(1)}.`,
+      );
+      qc.setQueryData<PlanRow>(["plan", planId], d.plan);
+      qc.setQueryData(["rehearsal", d.rehearsal.id], d.rehearsal);
+      for (const k of ["places", "leave-by", "checklist", "rain", "day-swaps"])
+        qc.invalidateQueries({ queryKey: [k, planId] });
+    },
+    onError: (e: Error) => setError(e.message),
+  });
+  const delta = sw.score_after - sw.score_before;
+  return (
+    <div className="mt-6 flex gap-4 rounded-2xl bg-[#2f5f8a] p-5 text-white">
+      <ArrowLeftRight className="mt-1 size-6 shrink-0 opacity-80" aria-hidden />
+      <div className="min-w-0 flex-1">
+        {sw.why && <p className="text-sm text-white/80">{sw.why}</p>}
+        <p className="display mt-1 text-2xl font-medium leading-snug">
+          {sw.title}.
+        </p>
+        <p className="mt-1.5 text-white/85">
+          Time outdoors in likely rain drops from{" "}
+          {fmtMinutes(sw.wet_before_h * 60)} to{" "}
+          {sw.wet_after_h ? fmtMinutes(sw.wet_after_h * 60) : "none"}
+          {delta > 0
+            ? `, and the score goes from ${sw.score_before} to ${sw.score_after}`
+            : ""}
+          .
+        </p>
+        {sw.new_problems.map((p, i) => (
+          <p key={i} className="mt-1 text-sm text-white/80">
+            New to watch: {p.title.toLowerCase()}. {p.message}
+          </p>
+        ))}
+        {editable && !use.isSuccess && (
+          <button
+            type="button"
+            onClick={() => use.mutate()}
+            disabled={use.isPending}
+            className="mt-4 rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-[#2f5f8a] hover:bg-white/90 disabled:opacity-60"
+          >
+            {use.isPending ? "Rearranging" : "Rearrange the days"}
+          </button>
+        )}
+        {error && <p className="mt-2 text-sm text-white">{error}</p>}
+      </div>
+    </div>
+  );
+}
+
 /** One rehearsed rain plan per day; days with rain in the forecast come first. */
 export function RainPlans({
   plans,
@@ -151,7 +219,9 @@ export function RainPlans({
   editable,
   note,
   onSwitched,
+  swap,
 }: {
+  swap?: DaySwap | null;
   plans: RainPlan[];
   doc: PlanDoc;
   planId: string;
@@ -160,13 +230,13 @@ export function RainPlans({
   note?: string | null;
   onSwitched: (note: string) => void;
 }) {
-  if (!plans.length && !note) return null;
+  if (!plans.length && !note && !swap) return null;
   const sorted = [...plans].sort(
     (a, b) =>
       Number(Boolean(b.forecast)) - Number(Boolean(a.forecast)) ||
       a.day_index - b.day_index,
   );
-  const wet = plans.some((p) => p.forecast);
+  const wet = Boolean(swap) || plans.some((p) => p.forecast);
   return (
     <section
       aria-labelledby="rain"
@@ -190,7 +260,21 @@ export function RainPlans({
           <Check className="size-4 shrink-0" /> {note}
         </p>
       )}
-      <ul className="mt-6 space-y-3">
+      {swap && (
+        <SwapCard
+          sw={swap}
+          planId={planId}
+          version={version}
+          editable={editable}
+          onSwitched={onSwitched}
+        />
+      )}
+      {swap && sorted.length > 0 && (
+        <h3 className="mt-8 text-sm font-medium text-ink-2">
+          Or keep the days and swap a stop
+        </h3>
+      )}
+      <ul className={clsx("space-y-3", swap ? "mt-3" : "mt-6")}>
         {sorted.map((rp) => (
           <RainCard
             key={rp.day_index}

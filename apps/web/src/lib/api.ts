@@ -1,5 +1,9 @@
 import type {
   ChecklistItem,
+  Comparison,
+  DaySwap,
+  LearnedFactor,
+  TripReview,
   LeaveBy,
   RainPlan,
   Fix,
@@ -165,7 +169,11 @@ export const api = {
   plan: (id: string) => request<PlanRow>(`/api/plans/${id}`),
   plans: (ids: string[]) =>
     request<
-      (PlanRow & { latest_rehearsal: { id: string; score: number } | null })[]
+      (Pick<PlanRow, "id" | "title" | "destination" | "status" | "version"> & {
+        start_date: string | null;
+        updated_at: string;
+        latest_rehearsal: { id: string; score: number } | null;
+      })[]
     >(`/api/plans?ids=${ids.join(",")}`),
   patchPlan: (
     id: string,
@@ -237,6 +245,25 @@ export const api = {
   rainPlans: (planId: string) =>
     request<{ plan_version: number; places_ready: boolean; plans: RainPlan[] }>(
       `/api/plans/${planId}/rain-plans`,
+    ),
+  daySwaps: (planId: string) =>
+    request<{ plan_version: number; forecast: boolean; swaps: DaySwap[] }>(
+      `/api/plans/${planId}/day-swaps`,
+    ),
+  compare: (a: string, b: string) =>
+    request<Comparison>(`/api/compare?a=${a}&b=${b}`),
+  review: (planId: string) =>
+    request<TripReview>(`/api/plans/${planId}/review`, { planId }),
+  learn: (planId: string) =>
+    post<{ shared: number; learned: Record<string, LearnedFactor> }>(
+      `/api/plans/${planId}/learn`,
+      {},
+      planId,
+    ),
+  unlearn: (planId: string) =>
+    request<{ shared: number; learned: Record<string, LearnedFactor> }>(
+      `/api/plans/${planId}/learn`,
+      { method: "DELETE", planId },
     ),
   whatIf: (planId: string, body: WhatIfChanges) =>
     post<{ rehearsal: Rehearsal; doc: PlanDoc }>(

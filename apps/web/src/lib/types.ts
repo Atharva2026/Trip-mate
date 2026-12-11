@@ -229,6 +229,7 @@ export interface Sample {
   score: number;
   counts: Record<Severity, number>;
   text: string | null;
+  photo: { image: string; thumb: string; page: string; of: string } | null;
 }
 
 export interface Badge {
@@ -325,4 +326,90 @@ export interface RainPlan {
   score_after: number;
   new_problems: { title: string; severity: "red" | "amber"; message: string }[];
   doc: PlanDoc;
+}
+
+export interface DaySwap {
+  kind: "move" | "trade" | "days";
+  title: string;
+  why: string | null;
+  wet_before_h: number;
+  wet_after_h: number;
+  score_before: number;
+  score_after: number;
+  new_problems: { title: string; severity: Severity; message: string }[];
+  doc: PlanDoc;
+}
+
+export interface CompareSide {
+  id: string;
+  title: string;
+  destination: string;
+  score: number;
+  confidence: number;
+  red: number;
+  amber: number;
+  problems: {
+    severity: Severity;
+    title: string;
+    message: string;
+    day_index: number;
+    stop_name: string | null;
+    rule_id: string;
+  }[];
+  days: {
+    index: number;
+    date: string;
+    stops: string[];
+    starts: string | null;
+    ends: string | null;
+    awake_h: number;
+    walk_km: number;
+    red: number;
+    amber: number;
+  }[];
+  places: string[];
+}
+
+export type Comparison =
+  | { ready: false; status: Record<string, string> }
+  | {
+      ready: true;
+      a: CompareSide;
+      b: CompareSide;
+      shared: string[];
+      only_a: string[];
+      only_b: string[];
+      verdict: string[];
+    };
+
+export interface LearnedFactor {
+  factor: number;
+  legs: number;
+  trips: number;
+}
+
+export interface TripReview {
+  checkins: number;
+  stops: {
+    stop_id: string;
+    name: string;
+    day_index: number;
+    planned: string | null;
+    rehearsed: string;
+    actual: string;
+    vs_plan_min: number | null;
+    vs_rehearsal_min: number;
+  }[];
+  legs: {
+    from: string;
+    to: string;
+    day_index: number;
+    mode: string;
+    bucket: string;
+    actual_min: number;
+    rehearsed_min: number;
+    factor: number;
+  }[];
+  shared: number;
+  learned: Record<string, LearnedFactor>;
 }

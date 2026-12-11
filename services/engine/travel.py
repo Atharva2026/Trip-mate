@@ -62,13 +62,32 @@ def fallback_route(a: Place, b: Place, mode: str) -> RouteInfo:
     )
 
 
+ROAD_MODES = ("cab", "car", "bike", "bus")
+
+
+def bucket(leg: Leg, dest: Place) -> str | None:
+    """Which learned multiplier a leg uses: its road type, "local" for an unmarked road, or "walk"."""
+    if leg.mode == "walk":
+        return "walk"
+    if leg.mode in ROAD_MODES:
+        return leg.road_type or dest.road_type or "local"
+    return None
+
+
 def road_factor(leg: Leg, dest: Place, world: World, depart: dt.datetime) -> tuple[float, str]:
     road = leg.road_type or dest.road_type
-    factors = {**ROAD_FACTORS, **world.road_factors}
+    key = bucket(leg, dest)
+    learned = world.learned.get(key) if key and key not in world.road_factors else None
+    factors = {**ROAD_FACTORS, **{k: v.factor for k, v in world.learned.items()}, **world.road_factors}
     f, why = 1.0, ""
-    if leg.mode in ("cab", "car", "bike", "bus") and road:
-        f = factors.get(road, 1.0)
-        why = f"{road} road x{f:g}"
+    if leg.mode in ROAD_MODES and (road or learned):
+        f = factors.get(key, 1.0)
+        why = f"{road} road x{f:g}" if road else f"local roads x{f:g}"
+    elif leg.mode == "walk" and learned:
+        f = learned.factor
+        why = f"walking x{f:g}"
+    if learned:
+        why += f" (measured on {learned.trips} real trip{'s' if learned.trips != 1 else ''})"
     if leg.mode in ("cab", "car", "bike", "bus") and road == "city" and (8 <= depart.hour < 10 or 17 <= depart.hour < 20):
         f *= PEAK_CITY_FACTOR
         why = f"city peak hours x{f:.2f}"

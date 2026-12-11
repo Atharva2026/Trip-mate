@@ -1,13 +1,20 @@
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { ChevronLeft, Loader2, Wrench } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Wrench,
+} from "lucide-react";
 import clsx from "clsx";
 import { api, canEdit } from "../lib/api";
 import type { Breakpoint, Fix, PlaceMedia, Rehearsal } from "../lib/types";
 import { PhotoDialog } from "./Photo";
 import { fmtClock, fmtDate } from "../lib/format";
-import { SEVERITY, SeverityMark } from "./Severity";
+import { SEVERITY } from "./Severity";
 import { DiffView } from "./DiffView";
+import { SeverityBadge } from "./ui";
 
 export function BreakpointList({
   r,
@@ -43,7 +50,7 @@ export function BreakpointList({
                 <span className="text-sm text-ink-3">{fmtDate(date)}</span>
               )}
             </h3>
-            <ul>
+            <ul className="space-y-1.5">
               {r.breakpoints
                 .filter((b) => b.day_index === d)
                 .map((b) => {
@@ -55,42 +62,49 @@ export function BreakpointList({
                         onClick={() => onPick(b)}
                         aria-current={on || undefined}
                         className={clsx(
-                          "relative grid w-full grid-cols-[4.25rem_1.25rem_minmax(0,1fr)] items-start gap-x-2 rounded-lg py-2.5 pl-2 pr-2 text-left text-sm transition-colors",
+                          "group relative flex w-full items-start gap-3 overflow-hidden rounded-[var(--radius-tile)] py-3 pl-4 pr-3 text-left text-sm transition-[background-color,box-shadow,transform] duration-200",
                           on
-                            ? SEVERITY[b.severity].wash
-                            : "hover:bg-paper-2/60",
+                            ? clsx(
+                                SEVERITY[b.severity].wash,
+                                "shadow-[var(--shadow-soft)]",
+                              )
+                            : "bg-paper/60 hover:-translate-y-px hover:bg-card hover:shadow-[var(--shadow-card)]",
                         )}
                       >
                         <span
                           aria-hidden
                           className={clsx(
-                            "absolute inset-y-2 left-0 w-[3px] rounded-full",
-                            on
-                              ? b.severity === "red"
-                                ? "bg-red"
-                                : b.severity === "amber"
-                                  ? "bg-amber"
-                                  : "bg-tip"
-                              : "bg-transparent",
+                            "absolute inset-y-0 left-0 w-1",
+                            b.severity === "red"
+                              ? "bg-red"
+                              : b.severity === "amber"
+                                ? "bg-amber"
+                                : "bg-tip/50",
                           )}
                         />
-                        <span className="tabular pt-px text-xs text-ink-3">
-                          {fmtClock(b.sim_time)}
-                        </span>
-                        <SeverityMark severity={b.severity} className="pt-px" />
-                        <span className="min-w-0">
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-2">
+                            <SeverityBadge severity={b.severity} />
+                            <span className="tabular text-xs text-ink-3">
+                              {fmtClock(b.sim_time)}
+                            </span>
+                          </span>
                           <span
                             className={clsx(
-                              "block font-medium leading-snug",
+                              "mt-1.5 block font-semibold leading-snug",
                               b.severity === "tip" ? "text-ink-2" : "text-ink",
                             )}
                           >
                             {b.title}
                           </span>
-                          <span className="block truncate text-ink-3">
+                          <span className="mt-0.5 block truncate text-ink-3">
                             {b.stop_name ?? b.message}
                           </span>
                         </span>
+                        <ChevronRight
+                          aria-hidden
+                          className="mt-1 size-4 shrink-0 text-ink-3 transition-transform group-hover:translate-x-0.5"
+                        />
                       </button>
                     </li>
                   );
@@ -147,7 +161,7 @@ export function BreakpointDetail({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1 text-sm text-ink-2 hover:text-ink"
+        className="btn btn-sm btn-ghost -ml-2"
       >
         <ChevronLeft className="size-4" /> All problems
       </button>
@@ -178,9 +192,15 @@ export function BreakpointDetail({
           onClose={() => setBig(false)}
         />
       )}
-      <div className={clsx("rounded-2xl border p-4", s.wash, s.ring)}>
+      <div
+        className={clsx(
+          "pop-in rounded-[var(--radius-card)] border p-4",
+          s.wash,
+          s.ring,
+        )}
+      >
         <div className="flex items-center justify-between">
-          <SeverityMark severity={b.severity} withLabel />
+          <SeverityBadge severity={b.severity} className="bg-card/80" />
           <span className="tabular text-xs text-ink-3">
             Day {b.day_index + 1}, {fmtClock(b.sim_time)}
           </span>
@@ -218,7 +238,7 @@ export function BreakpointDetail({
               type="button"
               disabled={find.isPending || stale}
               onClick={() => find.mutate()}
-              className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-ink-2 disabled:opacity-50"
+              className="btn btn-dark w-full"
             >
               {find.isPending ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -236,14 +256,13 @@ export function BreakpointDetail({
           )}
           {note && <p className="text-sm text-ink-2">{note}</p>}
           {fixes?.map((f) => (
-            <div
-              key={f.id}
-              className="space-y-3 rounded-2xl border border-line bg-card p-4 shadow-[0_8px_24px_-16px_rgb(19_32_42/0.3)]"
-            >
+            <div key={f.id} className="card pop-in space-y-3 p-4">
               <div className="flex items-start justify-between gap-3">
                 <p className="font-medium">{f.summary}</p>
-                <span className="tabular shrink-0 text-sm text-route">
-                  {f.score_before} to {f.score_after}
+                <span className="badge badge-route shrink-0 tabular-nums">
+                  {f.score_before}
+                  <ArrowRight className="size-3" aria-label="to" />
+                  {f.score_after}
                 </span>
               </div>
               <DiffView diff={f.diff} />
@@ -252,7 +271,7 @@ export function BreakpointDetail({
                   type="button"
                   disabled={apply.isPending}
                   onClick={() => apply.mutate(f)}
-                  className="rounded-lg bg-route px-4 py-2 text-sm font-medium text-white hover:bg-route/90 disabled:opacity-50"
+                  className="btn btn-sm btn-teal"
                 >
                   {apply.isPending ? "Applying" : "Apply this fix"}
                 </button>

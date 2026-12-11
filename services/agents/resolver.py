@@ -144,7 +144,9 @@ def resolve_places(plan: Plan, dest: dict | None, emit: Emit = _noop) -> Plan:
 def snapshot_world(plan: Plan, dest: dict | None, old: World | None = None, emit: Emit = _noop) -> World:
     from services.tools.osrm import PUBLIC_DEMO, osrm_base
 
-    world = World(snapshot_at=now_iso())
+    from services.agents import learning
+
+    world = World(snapshot_at=now_iso(), learned=learning.current())
     public = osrm_base() == PUBLIC_DEMO
     for day in plan.days:
         for i, leg in enumerate(day.legs):

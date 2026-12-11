@@ -10,11 +10,14 @@ import { Theater } from "./pages/Theater";
 import { Squad } from "./pages/Squad";
 import { SharedTheater } from "./pages/SharedTheater";
 import { Live } from "./pages/Live";
+import { Compare } from "./pages/Compare";
 import { Trips } from "./pages/Trips";
 import { Account } from "./pages/Account";
 import { How } from "./pages/How";
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
+});
 
 const router = createBrowserRouter([
   {
@@ -25,6 +28,7 @@ const router = createBrowserRouter([
       { path: "/p/:id/live", element: <Live /> },
       { path: "/s/:token", element: <Squad /> },
       { path: "/trips", element: <Trips /> },
+      { path: "/compare", element: <Compare /> },
       { path: "/account", element: <Account /> },
       { path: "/how", element: <How /> },
     ],
@@ -42,5 +46,7 @@ createRoot(document.getElementById("root")!).render(
 );
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => undefined));
+  window.addEventListener("load", () =>
+    navigator.serviceWorker.register("/sw.js").catch(() => undefined),
+  );
 }

@@ -12,6 +12,7 @@ import type {
 } from "../lib/types";
 import { clockFromT, fmtClock, minutesOfDay, tFromClock } from "../lib/format";
 import { skyAt } from "../lib/sky";
+import { Maximize2 } from "lucide-react";
 import { SEVERITY } from "./Severity";
 
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
@@ -118,6 +119,21 @@ export function TheaterMap({
     if (loaded) fit();
   }, [loaded, day, fit]);
 
+  // Glide to a problem when it's picked from the list, the timeline or the map.
+  useEffect(() => {
+    const b = dayBps.find((x) => x.id === selected);
+    const map = ref.current;
+    if (!loaded || !b || !map) return;
+    map.easeTo({
+      center: [b.lon!, b.lat!],
+      zoom: Math.max(map.getZoom(), 13),
+      padding: sidePad(map),
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : 800,
+    });
+  }, [selected, loaded, dayBps]);
+
   const here = positionAt(r, t);
   // Label only where you are or where you're heading, so names never pile up.
   const focus =
@@ -136,12 +152,24 @@ export function TheaterMap({
       .map((s) => s.stop_id),
   );
 
+  const pick = dayBps.find((b) => b.id === selected && b.severity !== "tip");
   const layers: Layer[] = [
+    // A white casing under the route keeps it readable over roads and water.
+    new PathLayer<PathSegment>({
+      id: "route-casing",
+      data: daySegs,
+      getPath: (d) => d.points.map((p) => [p[0], p[1]] as [number, number]),
+      getColor: [255, 255, 255, 230],
+      getWidth: 10,
+      widthUnits: "pixels",
+      capRounded: true,
+      jointRounded: true,
+    }),
     new PathLayer<PathSegment>({
       id: "route-ahead",
       data: daySegs,
       getPath: (d) => d.points.map((p) => [p[0], p[1]] as [number, number]),
-      getColor: [...TEAL, 60],
+      getColor: [...TEAL, 90],
       getWidth: 5,
       widthUnits: "pixels",
       capRounded: true,
@@ -195,18 +223,34 @@ export function TheaterMap({
       id: "stop-names",
       data: focus ? [focus] : [],
       getPosition: (s) => [s.lon!, s.lat!],
-      getText: (s) => `${s.name.length > 30 ? `${s.name.slice(0, 28).trimEnd()}…` : s.name}  ${fmtClock(s.start)}`,
+      getText: (s) =>
+        `${s.name.length > 30 ? `${s.name.slice(0, 28).trimEnd()}…` : s.name}  ${fmtClock(s.start)}`,
       getSize: 13,
       getColor: [19, 32, 42],
       getPixelOffset: [0, -26],
       fontFamily: "Inter Variable, sans-serif",
       fontWeight: 600,
       background: true,
-      getBackgroundColor: [251, 252, 252, 240],
-      backgroundPadding: [8, 5, 8, 5],
+      getBackgroundColor: [255, 255, 255, 245],
+      backgroundPadding: [10, 6, 10, 6],
+      backgroundBorderRadius: 8,
       getBorderColor: [211, 220, 220],
       getBorderWidth: 1,
       characterSet: "auto",
+    }),
+    new ScatterplotLayer<Breakpoint>({
+      id: "breakpoint-selected",
+      data: pick ? [pick] : [],
+      getPosition: (b) => [b.lon!, b.lat!],
+      getRadius: 26,
+      radiusUnits: "pixels",
+      getFillColor: (b) =>
+        [...SEVERITY[b.severity].hex, 45] as [number, number, number, number],
+      getLineColor: (b) =>
+        [...SEVERITY[b.severity].hex, 200] as [number, number, number, number],
+      lineWidthUnits: "pixels",
+      getLineWidth: 2,
+      stroked: true,
     }),
     new ScatterplotLayer<Breakpoint>({
       id: "breakpoints",
@@ -226,6 +270,8 @@ export function TheaterMap({
       getLineWidth: 2,
       stroked: true,
       pickable: true,
+      autoHighlight: true,
+      highlightColor: [255, 255, 255, 70],
       onClick: (info) => info.object && onSelect(info.object as Breakpoint),
       updateTriggers: { getFillColor: [Math.round(t)], getRadius: [selected] },
     }),
@@ -268,9 +314,17 @@ export function TheaterMap({
   );
   return (
     <div
-      className="night-map h-full w-full"
+      className="night-map relative h-full w-full"
       style={{ ["--night" as string]: night.toFixed(3) }}
     >
+      <button
+        type="button"
+        onClick={fit}
+        className="btn btn-sm absolute right-3 top-3 z-10 bg-card/95 text-ink-2 shadow-[var(--shadow-card)] backdrop-blur hover:text-ink"
+        title="Show the whole day"
+      >
+        <Maximize2 className="size-3.5" /> Whole day
+      </button>
       <Map
         ref={ref}
         initialViewState={{

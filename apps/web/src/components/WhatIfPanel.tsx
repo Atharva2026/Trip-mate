@@ -9,7 +9,9 @@ import { scoreTone } from "./ScoreBreakdown";
 export const NO_CHANGES: WhatIfChanges = { skip: [], shift: {}, extend: {} };
 
 export const hasChanges = (w: WhatIfChanges) =>
-  w.skip.length > 0 || Object.values(w.shift).some(Boolean) || Object.values(w.extend).some(Boolean);
+  w.skip.length > 0 ||
+  Object.values(w.shift).some(Boolean) ||
+  Object.values(w.extend).some(Boolean);
 
 const SHIFTS = [
   { v: -60, label: "1 h earlier" },
@@ -46,7 +48,8 @@ export function WhatIfPanel({
   if (!d) return null;
   const worst = new Map<string, Severity>();
   for (const b of shown.breakpoints) {
-    if (!b.stop_id || b.day_index !== d.index || b.rule_id === "backtracking") continue;
+    if (!b.stop_id || b.day_index !== d.index || b.rule_id === "backtracking")
+      continue;
     const cur = worst.get(b.stop_id);
     if (!cur || RANK[b.severity] < RANK[cur]) worst.set(b.stop_id, b.severity);
   }
@@ -59,10 +62,17 @@ export function WhatIfPanel({
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="display text-xl font-medium">What if</h2>
-          <p className="mt-1 text-sm leading-relaxed text-ink-2">Change the day and it plays out again as you click. Nothing is saved until you choose.</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink-2">
+            Change the day and it plays out again as you click. Nothing is saved
+            until you choose.
+          </p>
         </div>
         {dirty && (
-          <button type="button" onClick={() => onChange(NO_CHANGES)} className="mt-1 inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-sm text-ink-2 hover:bg-paper-2 hover:text-ink">
+          <button
+            type="button"
+            onClick={() => onChange(NO_CHANGES)}
+            className="mt-1 inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-sm text-ink-2 hover:bg-paper-2 hover:text-ink"
+          >
             <RotateCcw className="size-3.5" /> Reset
           </button>
         )}
@@ -71,7 +81,9 @@ export function WhatIfPanel({
       <div>
         <p className="flex items-baseline gap-2">
           <span className="display text-lg font-medium">Day {d.index + 1}</span>
-          <span className="text-sm text-ink-3">{fmtDate(d.date)}, the day on the playback bar</span>
+          <span className="text-sm text-ink-3">
+            {fmtDate(d.date)}, the day on the playback bar
+          </span>
         </p>
         <fieldset className="mt-3">
           <legend className="text-sm text-ink-2">Start the day</legend>
@@ -84,7 +96,9 @@ export function WhatIfPanel({
                 onClick={() => set({ shift: { ...w.shift, [d.index]: s.v } })}
                 className={clsx(
                   "rounded-lg px-1 py-1.5 text-xs font-medium leading-tight transition-colors",
-                  shift === s.v ? "bg-card text-ink shadow-sm" : "text-ink-2 hover:text-ink",
+                  shift === s.v
+                    ? "bg-card text-ink shadow-sm"
+                    : "text-ink-2 hover:text-ink",
                 )}
               >
                 {s.label}
@@ -94,7 +108,10 @@ export function WhatIfPanel({
         </fieldset>
       </div>
 
-      <ol className="divide-y divide-line border-y border-line" aria-label={`Stops on day ${d.index + 1}`}>
+      <ol
+        className="divide-y divide-line border-y border-line"
+        aria-label={`Stops on day ${d.index + 1}`}
+      >
         {d.stops.map((s) => {
           const skipped = w.skip.includes(s.id);
           const ext = w.extend[s.id] ?? 0;
@@ -103,11 +120,22 @@ export function WhatIfPanel({
           const sev = worst.get(s.id);
           return (
             <li key={s.id} className="flex items-center gap-2 py-2.5">
-              <span className="flex w-4 shrink-0 justify-center">{sev && !skipped && <SeverityMark severity={sev} />}</span>
+              <span className="flex w-4 shrink-0 justify-center">
+                {sev && !skipped && <SeverityMark severity={sev} />}
+              </span>
               <div className={clsx("min-w-0 flex-1", skipped && "opacity-50")}>
-                <p className={clsx("truncate text-sm font-medium", skipped && "line-through")}>{s.name}</p>
+                <p
+                  className={clsx(
+                    "truncate text-sm font-medium",
+                    skipped && "line-through",
+                  )}
+                >
+                  {s.name}
+                </p>
                 <p className="tabular text-xs text-ink-3">
-                  {skipped ? "Skipped" : `${tm ? `${fmtClock(tm.start)}, ` : ""}${dur} min`}
+                  {skipped
+                    ? "Skipped"
+                    : `${tm ? `${fmtClock(tm.start)}, ` : ""}${dur} min`}
                   {!skipped && ext !== 0 && (
                     <span className="text-ink-2">
                       {" "}
@@ -123,7 +151,9 @@ export function WhatIfPanel({
                     type="button"
                     aria-label={`15 minutes less at ${s.name}`}
                     disabled={dur <= 15}
-                    onClick={() => set({ extend: { ...w.extend, [s.id]: ext - 15 } })}
+                    onClick={() =>
+                      set({ extend: { ...w.extend, [s.id]: ext - 15 } })
+                    }
                     className="rounded-l-lg p-1.5 text-ink-2 hover:bg-paper-2 hover:text-ink disabled:opacity-30"
                   >
                     <Minus className="size-3.5" />
@@ -131,7 +161,9 @@ export function WhatIfPanel({
                   <button
                     type="button"
                     aria-label={`15 minutes more at ${s.name}`}
-                    onClick={() => set({ extend: { ...w.extend, [s.id]: ext + 15 } })}
+                    onClick={() =>
+                      set({ extend: { ...w.extend, [s.id]: ext + 15 } })
+                    }
                     className="rounded-r-lg border-l border-line p-1.5 text-ink-2 hover:bg-paper-2 hover:text-ink"
                   >
                     <Plus className="size-3.5" />
@@ -142,10 +174,18 @@ export function WhatIfPanel({
                 type="button"
                 aria-pressed={skipped}
                 aria-label={skipped ? `Put ${s.name} back` : `Skip ${s.name}`}
-                onClick={() => set({ skip: skipped ? w.skip.filter((x) => x !== s.id) : [...w.skip, s.id] })}
+                onClick={() =>
+                  set({
+                    skip: skipped
+                      ? w.skip.filter((x) => x !== s.id)
+                      : [...w.skip, s.id],
+                  })
+                }
                 className={clsx(
                   "w-14 shrink-0 rounded-lg py-1 text-xs font-medium",
-                  skipped ? "bg-ink text-white hover:bg-ink-2" : "text-ink-2 ring-1 ring-line hover:bg-paper-2 hover:text-ink",
+                  skipped
+                    ? "bg-ink text-white hover:bg-ink-2"
+                    : "text-ink-2 ring-1 ring-line hover:bg-paper-2 hover:text-ink",
                 )}
               >
                 {skipped ? "Put back" : "Skip"}
@@ -156,16 +196,39 @@ export function WhatIfPanel({
       </ol>
 
       {dirty && (
-        <div className="sticky -bottom-4 -mx-4 -mb-4 border-t border-line bg-card/95 px-4 py-3 backdrop-blur sm:-bottom-5 sm:-mx-5 sm:-mb-5 sm:px-5" aria-live="polite">
+        <div
+          className="sticky -bottom-4 -mx-4 -mb-4 border-t border-line bg-card/95 px-4 py-3 backdrop-blur sm:-bottom-5 sm:-mx-5 sm:-mb-5 sm:px-5"
+          aria-live="polite"
+        >
           <p className="flex items-center gap-2 text-sm">
             <span>
-              Score <span className={clsx("tabular font-semibold", scoreTone(base.score))}>{base.score}</span> becomes{" "}
-              <span className={clsx("tabular font-semibold", scoreTone(shown.score))}>{shown.score}</span>
+              Score{" "}
+              <span
+                className={clsx("tabular font-semibold", scoreTone(base.score))}
+              >
+                {base.score}
+              </span>{" "}
+              becomes{" "}
+              <span
+                className={clsx(
+                  "tabular font-semibold",
+                  scoreTone(shown.score),
+                )}
+              >
+                {shown.score}
+              </span>
             </span>
-            {pending && <Loader2 aria-label="Rehearsing" className="size-3.5 animate-spin text-ink-3" />}
+            {pending && (
+              <Loader2
+                aria-label="Rehearsing"
+                className="size-3.5 animate-spin text-ink-3"
+              />
+            )}
           </p>
           <p className="mt-0.5 text-xs text-ink-3">
-            {shown.counts.red} {shown.counts.red === 1 ? "thing breaks" : "things break"}, {shown.counts.amber} tight, before it was {base.counts.red} and{" "}
+            {shown.counts.red}{" "}
+            {shown.counts.red === 1 ? "thing breaks" : "things break"},{" "}
+            {shown.counts.amber} tight, before it was {base.counts.red} and{" "}
             {base.counts.amber}.
           </p>
           {editable ? (
@@ -178,7 +241,10 @@ export function WhatIfPanel({
               {saving ? "Saving" : "Make this the plan"}
             </button>
           ) : (
-            <p className="mt-2 text-xs text-ink-2">Only the person who made this plan can save changes. Tell them what you found.</p>
+            <p className="mt-2 text-xs text-ink-2">
+              Only the person who made this plan can save changes. Tell them
+              what you found.
+            </p>
           )}
         </div>
       )}

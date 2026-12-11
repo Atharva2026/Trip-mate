@@ -5,9 +5,11 @@ import {
   CalendarPlus,
   Check,
   Clock,
+  Columns2,
   Image as ImageIcon,
   Loader2,
   MapPinned,
+  Pencil,
   Play,
   Printer,
   Users,
@@ -27,11 +29,13 @@ import { usePlaces } from "../lib/places";
 import { PhotoThumb } from "../components/Photo";
 import { NearbyPlaces } from "../components/NearbyPlaces";
 import { Checklist } from "../components/Checklist";
+import { TripReview } from "../components/TripReview";
 import { RainPlans } from "../components/RainPlans";
 import { downloadIcs } from "../lib/ics";
 import { PostcardDialog } from "../components/Postcard";
 import { fmtClock, fmtDate, fmtHHMM, inr, minutesOfDay } from "../lib/format";
-import { ScoreDial, SEVERITY, SeverityMark } from "../components/Severity";
+import { ScoreStamp, SEVERITY, SeverityMark } from "../components/Severity";
+import { GrowBar, SeverityBadge, Skeleton } from "../components/ui";
 import { ShareButton } from "./Squad";
 
 function Progress({ plan, onDone }: { plan: PlanRow; onDone: () => void }) {
@@ -175,7 +179,7 @@ function DayEditor({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-ink px-4 py-2 font-medium text-white disabled:opacity-60"
+          className="rounded-full bg-ink px-4 py-2 font-medium text-white disabled:opacity-60"
         >
           {saving ? "Saving and rehearsing" : "Save and rehearse again"}
         </button>
@@ -235,9 +239,9 @@ function DayList({
         <section key={d.index} aria-labelledby={`day-${d.index}`}>
           <h2
             id={`day-${d.index}`}
-            className="flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2"
+            className="flex flex-wrap items-baseline gap-x-3 border-b-2 border-dashed border-route/30 pb-2"
           >
-            <span className="display text-2xl font-medium">
+            <span className="display text-3xl font-semibold">
               Day {d.index + 1}
             </span>
             <span className="text-ink-2">{fmtDate(d.date)}</span>
@@ -341,38 +345,51 @@ function DayList({
                         </p>
                       )}
                       {!edit && tm && Math.abs(drift) >= 10 && (
-                        <p
-                          className={clsx(
-                            "mt-0.5 text-sm",
-                            drift > 0 ? "text-amber" : "text-ink-2",
-                          )}
-                        >
+                        <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-ink-2">
+                          <span
+                            className={clsx(
+                              "badge",
+                              drift > 0 ? "badge-amber" : "badge-quiet",
+                            )}
+                          >
+                            {Math.abs(Math.round(drift))} min{" "}
+                            {drift > 0 ? "late" : "early"}
+                          </span>
                           Plays out at{" "}
                           <span className="tabular-nums">
                             {fmtClock(tm.start)}
                           </span>
-                          , {Math.abs(Math.round(drift))} min{" "}
-                          {drift > 0 ? "late" : "early"}
                         </p>
                       )}
                       {!edit &&
                         bps.map((b) => (
-                          <p
+                          <div
                             key={b.id}
                             className={clsx(
-                              "mt-1 flex items-start gap-1.5 text-sm",
-                              SEVERITY[b.severity].text,
+                              "alert mt-2",
+                              b.severity === "red"
+                                ? "alert-red"
+                                : b.severity === "amber"
+                                  ? "alert-amber"
+                                  : "",
                             )}
                           >
-                            <SeverityMark
-                              severity={b.severity}
-                              className="mt-0.5"
-                            />
-                            <span>
-                              <span className="font-medium">{b.title}.</span>{" "}
-                              <span className="text-ink-2">{b.message}</span>
-                            </span>
-                          </p>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <SeverityBadge
+                                severity={b.severity}
+                                className="bg-card/70"
+                              />
+                              <span
+                                className={clsx(
+                                  "font-semibold",
+                                  SEVERITY[b.severity].text,
+                                )}
+                              >
+                                {b.title}
+                              </span>
+                            </div>
+                            <p className="mt-1 text-ink-2">{b.message}</p>
+                          </div>
                         ))}
                       {!edit && leave?.[s.id] && (
                         <LeaveByLine
@@ -448,6 +465,11 @@ export function PlanPage() {
     enabled: ready,
   });
   const [rainNote, setRainNote] = useState<string | null>(null);
+  const swaps = useQuery({
+    queryKey: ["day-swaps", id, plan.data?.version],
+    queryFn: () => api.daySwaps(id),
+    enabled: ready,
+  });
   const rain = useQuery({
     queryKey: [
       "rain",
@@ -467,7 +489,20 @@ export function PlanPage() {
       setEditing(false);
     },
   });
-  if (plan.isLoading) return <p className="p-8 text-ink-3">Loading</p>;
+  if (plan.isLoading)
+    return (
+      <div
+        className="mx-auto max-w-3xl space-y-4 px-4 pt-8 sm:px-8"
+        aria-busy="true"
+        aria-label="Loading the plan"
+      >
+        <Skeleton className="h-44 rounded-[var(--radius-card)]" />
+        <Skeleton className="h-10 w-2/3" />
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-16" />
+        ))}
+      </div>
+    );
   if (plan.isError || !plan.data)
     return (
       <p className="p-8 text-red">
@@ -486,32 +521,59 @@ export function PlanPage() {
   const mine = canEdit(id);
   return (
     <div className="mx-auto max-w-3xl px-4 pb-24 pt-8 sm:px-8">
-      <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
-        <div className="min-w-0 flex-1">
-          <h1 className="display text-4xl font-medium leading-[1.05] sm:text-5xl">
-            {p.doc.title}
-          </h1>
+      <div className="card flex flex-wrap items-start gap-x-8 gap-y-5 p-6 sm:p-8">
+        <div className="min-w-0 flex-1 basis-80">
+          <h1 className="h-page">{p.doc.title}</h1>
           <p className="mt-4 max-w-xl leading-relaxed text-ink-2">
             {p.summary}
           </p>
+          {reh.data && (
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              {reh.data.counts.red > 0 && (
+                <span className="badge badge-red">
+                  <SeverityMark severity="red" className="[&_svg]:size-3.5" />
+                  {reh.data.counts.red} will break
+                </span>
+              )}
+              {reh.data.counts.amber > 0 && (
+                <span className="badge badge-amber">
+                  <SeverityMark severity="amber" className="[&_svg]:size-3.5" />
+                  {reh.data.counts.amber} tight
+                </span>
+              )}
+              {reh.data.counts.tip > 0 && (
+                <span className="badge badge-tip">
+                  <SeverityMark severity="tip" className="[&_svg]:size-3.5" />
+                  {reh.data.counts.tip}{" "}
+                  {reh.data.counts.tip === 1 ? "tip" : "tips"}
+                </span>
+              )}
+              {!reh.data.counts.red && !reh.data.counts.amber && (
+                <span className="badge badge-route">Nothing breaks</span>
+              )}
+            </div>
+          )}
         </div>
         {p.score !== null && (
-          <div className="text-right">
-            <ScoreDial score={p.score} size="lg" />
-            <div className="mt-1 text-sm text-ink-2">Reality Score</div>
+          <div className="flex w-32 flex-col items-center gap-2 text-center">
+            <ScoreStamp score={p.score} size="lg" tilt={3} />
             {reh.data && (
-              <div className="text-xs text-ink-3">
-                {Math.round(reh.data.confidence * 100)}% of facts verified
+              <div className="w-full">
+                <GrowBar
+                  value={reh.data.confidence * 100}
+                  barClass="bg-route"
+                  className="h-1.5"
+                />
+                <div className="mt-1 text-xs text-ink-3">
+                  {Math.round(reh.data.confidence * 100)}% of facts verified
+                </div>
               </div>
             )}
           </div>
         )}
       </div>
-      <div className="mt-7 flex flex-wrap gap-2 print:hidden">
-        <Link
-          to={`/p/${id}/rehearsal`}
-          className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 font-medium text-white hover:bg-ink-2"
-        >
+      <div className="mt-5 flex flex-wrap items-center gap-1.5 print:hidden">
+        <Link to={`/p/${id}/rehearsal`} className="btn btn-primary mr-2">
           <Play className="size-4" fill="currentColor" /> Watch the rehearsal
         </Link>
         {mine && (
@@ -519,15 +581,17 @@ export function PlanPage() {
             <button
               type="button"
               onClick={() => setEditing((e) => !e)}
-              className="rounded-xl px-4 py-2.5 text-ink-2 hover:bg-paper-2"
+              aria-pressed={editing}
+              className={clsx(
+                "btn btn-ghost",
+                editing && "bg-paper-2 text-ink",
+              )}
             >
+              <Pencil className="size-4" />
               {editing ? "Stop editing" : "Edit times"}
             </button>
             <ShareButton planId={id} icon={<Users className="size-4" />} />
-            <Link
-              to={`/p/${id}/live`}
-              className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-ink-2 hover:bg-paper-2"
-            >
+            <Link to={`/p/${id}/live`} className="btn btn-ghost">
               <MapPinned className="size-4" /> Live mode
             </Link>
           </>
@@ -536,7 +600,7 @@ export function PlanPage() {
           <button
             type="button"
             onClick={() => downloadIcs(p.doc!, reh.data!)}
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-ink-2 hover:bg-paper-2"
+            className="btn btn-ghost"
           >
             <CalendarPlus className="size-4" /> Add to calendar
           </button>
@@ -545,21 +609,24 @@ export function PlanPage() {
           <button
             type="button"
             onClick={() => setCard(true)}
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-ink-2 hover:bg-paper-2"
+            className="btn btn-ghost"
           >
             <ImageIcon className="size-4" /> Postcard
           </button>
         )}
+        <Link to={`/compare?a=${id}`} className="btn btn-ghost">
+          <Columns2 className="size-4" /> Compare
+        </Link>
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-ink-2 hover:bg-paper-2"
+          className="btn btn-ghost"
         >
           <Printer className="size-4" /> Print
         </button>
       </div>
       {p.doc.notes.length > 0 && (
-        <ul className="mt-6 space-y-1 border-l-2 border-amber/50 pl-4 text-sm text-ink-2">
+        <ul className="alert alert-amber mt-6 space-y-1 text-ink-2">
           {p.doc.notes.map((n, i) => (
             <li key={i}>{n}</li>
           ))}
@@ -588,12 +655,16 @@ export function PlanPage() {
           />
         )}
       </div>
+      {mine && <TripReview planId={id} />}
       {prep.data?.plan_version === p.version && (
         <Checklist planId={id} items={prep.data.items} />
       )}
-      {rain.data && (
+      {Boolean(rainNote || rain.data || swaps.data?.swaps.length) && (
         <RainPlans
-          plans={rain.data.plan_version === p.version ? rain.data.plans : []}
+          swap={
+            swaps.data?.plan_version === p.version ? swaps.data.swaps[0] : null
+          }
+          plans={rain.data?.plan_version === p.version ? rain.data.plans : []}
           note={rainNote}
           onSwitched={setRainNote}
           doc={p.doc}

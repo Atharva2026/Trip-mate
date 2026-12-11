@@ -1,5 +1,6 @@
 """API flow tests: offline, SQLite, no LLM."""
 
+import datetime as dt
 import time
 
 import pytest
@@ -177,3 +178,33 @@ def test_leave_by_checklist_and_rain_plan_routes(client):
     assert items and {"book", "pack", "day"} >= {i["group"] for i in items}
     rain = client.get(f"/api/plans/{pid}/rain-plans").json()
     assert rain["places_ready"] is False and isinstance(rain["plans"], list)
+
+
+def test_compare_review_learn_and_day_swap_routes(client):
+    a = client.post("/api/plans", json={"type": "sample", "sample": "hampi"}).json()
+    b = client.post("/api/plans", json={"type": "sample", "sample": "gokarna"}).json()
+    cmp = client.get(f"/api/compare?a={a['id']}&b={b['id']}").json()
+    assert cmp["ready"] and cmp["a"]["score"] > cmp["b"]["score"] and cmp["verdict"]
+    assert client.get(f"/api/compare?a={a['id']}&b={a['id']}").status_code == 400
+
+    pid, hdr = a["id"], {"X-Edit-Token": a["edit_token"]}
+    assert client.get(f"/api/plans/{pid}/review").status_code == 403  # where you were is private
+    assert client.get(f"/api/plans/{pid}/review", headers=hdr).json()["checkins"] == 0
+    reh = client.get(f"/api/rehearsals/{a['rehearsal_id']}").json()
+    doc = client.get(f"/api/plans/{pid}").json()["doc"]
+    places = {s["id"]: s["place"] for s in doc["days"][0]["stops"]}
+    for t in reh["stops"][:5]:
+        at = (dt.datetime.fromisoformat(t["arrive"]) + dt.timedelta(minutes=15)).isoformat()
+        client.post(f"/api/plans/{pid}/live/checkin", headers=hdr,
+                    json={"lat": places[t["stop_id"]]["lat"], "lon": places[t["stop_id"]]["lon"], "at": at})
+    rv = client.get(f"/api/plans/{pid}/review", headers=hdr).json()
+    assert rv["checkins"] == 5 and len(rv["stops"]) == 5 and rv["shared"] == 0
+    assert client.post(f"/api/plans/{pid}/learn").status_code == 403
+    if rv["legs"]:
+        out = client.post(f"/api/plans/{pid}/learn", headers=hdr).json()
+        assert out["shared"] == len(rv["legs"])
+        assert client.post(f"/api/plans/{pid}/learn", headers=hdr).json()["shared"] == out["shared"]  # replaces, never doubles
+    assert client.delete(f"/api/plans/{pid}/learn", headers=hdr).json()["shared"] == 0
+
+    sw = client.get(f"/api/plans/{pid}/day-swaps").json()
+    assert sw["plan_version"] == 1 and isinstance(sw["swaps"], list) and "forecast" in sw
