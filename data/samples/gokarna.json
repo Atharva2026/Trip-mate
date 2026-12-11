@@ -1,0 +1,3045 @@
+{
+ "plan": {
+  "id": "sample-gokarna",
+  "title": "Gokarna beach trek weekend",
+  "destination": "Gokarna",
+  "origin": "Pune",
+  "start_date": "2026-12-12",
+  "tz_offset_min": 330,
+  "party_size": 5,
+  "budget_pp": 6000.0,
+  "travellers": [],
+  "days": [
+   {
+    "index": 0,
+    "date": "2026-12-12",
+    "wake_time": "06:00",
+    "stops": [
+     {
+      "id": "d1s1",
+      "name": "Gokarna Bus Stand (overnight bus from Pune)",
+      "category": "transit",
+      "place": {
+       "name": "Gokarna Bus Stand",
+       "lat": 14.5462,
+       "lon": 74.3192,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Gokarna Bus Stand (14.5462, 74.3192), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "booking",
+         "label": "Friday-night sleeper buses from Pune sell out; book ahead (verify on the operator's site)",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "06:30",
+      "duration_min": 30,
+      "cost_pp": 900.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": true,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d1s2",
+      "name": "Breakfast at the homestay",
+      "category": "meal",
+      "place": {
+       "name": "Homestay near Kudle Beach",
+       "lat": 14.5306,
+       "lon": 74.3172,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Homestay near Kudle Beach (14.5306, 74.3172), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "07:30",
+      "duration_min": 45,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d1s3",
+      "name": "Gokarna Main Beach",
+      "category": "beach",
+      "place": {
+       "name": "Gokarna Main Beach",
+       "lat": 14.5519,
+       "lon": 74.3109,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Gokarna Main Beach (14.5519, 74.3109), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "09:00",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d1s4",
+      "name": "Kudle Beach",
+      "category": "beach",
+      "place": {
+       "name": "Kudle Beach",
+       "lat": 14.5284,
+       "lon": 74.3159,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Kudle Beach (14.5284, 74.3159), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "10:30",
+      "duration_min": 120,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d1s5",
+      "name": "Lunch at a Kudle Beach shack",
+      "category": "meal",
+      "place": {
+       "name": "Kudle Beach shack",
+       "lat": 14.529,
+       "lon": 74.315,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Kudle Beach shack (14.5290, 74.3150), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "13:00",
+      "duration_min": 60,
+      "cost_pp": 250.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d1s6",
+      "name": "Mahabaleshwar Temple",
+      "category": "temple",
+      "place": {
+       "name": "Mahabaleshwar Temple",
+       "lat": 14.5433,
+       "lon": 74.3175,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 06:00-12:30,17:00-20:00",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Mahabaleshwar Temple (14.5433, 74.3175), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 06:00-12:30,17:00-20:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "15:10",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d1s7",
+      "name": "Dinner at Prema Restaurant",
+      "category": "meal",
+      "place": {
+       "name": "Prema Restaurant",
+       "lat": 14.544,
+       "lon": 74.3168,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 07:30-22:00",
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Prema Restaurant (14.5440, 74.3168), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 07:30-22:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "18:45",
+      "duration_min": 60,
+      "cost_pp": 300.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 600.0,
+    "note": null
+   },
+   {
+    "index": 1,
+    "date": "2026-12-13",
+    "wake_time": "06:30",
+    "stops": [
+     {
+      "id": "d2s1",
+      "name": "Breakfast at the homestay",
+      "category": "meal",
+      "place": {
+       "name": "Homestay near Kudle Beach",
+       "lat": 14.5306,
+       "lon": 74.3172,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Homestay near Kudle Beach (14.5306, 74.3172), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "07:00",
+      "duration_min": 40,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d2s2",
+      "name": "Yana Caves",
+      "category": "trek",
+      "place": {
+       "name": "Yana Caves",
+       "lat": 14.5896,
+       "lon": 74.567,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 06:00-18:00",
+       "entry_fee": 0.0,
+       "road_type": "ghat",
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Yana Caves (14.5896, 74.5670), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 06:00-18:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "08:50",
+      "duration_min": 120,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d2s3",
+      "name": "Vibhooti Falls",
+      "category": "trek",
+      "place": {
+       "name": "Vibhooti Falls",
+       "lat": 14.5984,
+       "lon": 74.5514,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:00-17:30",
+       "entry_fee": 30.0,
+       "road_type": "ghat",
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Vibhooti Falls (14.5984, 74.5514), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:00-17:30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "11:30",
+      "duration_min": 90,
+      "cost_pp": 30.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d2s4",
+      "name": "Lunch at a dhaba near Vibhooti Falls",
+      "category": "meal",
+      "place": {
+       "name": "Dhaba near Vibhooti Falls",
+       "lat": 14.599,
+       "lon": 74.55,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Dhaba near Vibhooti Falls (14.5990, 74.5500), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "13:15",
+      "duration_min": 60,
+      "cost_pp": 250.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d2s5",
+      "name": "Mirjan Fort",
+      "category": "fort",
+      "place": {
+       "name": "Mirjan Fort",
+       "lat": 14.4891,
+       "lon": 74.4175,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:00-17:30",
+       "entry_fee": 0.0,
+       "road_type": "highway",
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Mirjan Fort (14.4891, 74.4175), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:00-17:30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "15:30",
+      "duration_min": 75,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d2s6",
+      "name": "Sunset at Om Beach",
+      "category": "beach",
+      "place": {
+       "name": "Om Beach",
+       "lat": 14.5191,
+       "lon": 74.3254,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Om Beach (14.5191, 74.3254), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "17:40",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": "sunset",
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d2s7",
+      "name": "Dinner at Namaste Cafe",
+      "category": "meal",
+      "place": {
+       "name": "Namaste Cafe",
+       "lat": 14.5197,
+       "lon": 74.3184,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:00-23:00",
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Namaste Cafe (14.5197, 74.3184), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:00-23:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "19:30",
+      "duration_min": 90,
+      "cost_pp": 350.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": 50,
+      "cost_pp": 600.0,
+      "road_type": "ghat",
+      "service": null,
+      "source_ref": "Yana Caves — a 50 minute drive by cab"
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": "ghat",
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 600.0,
+    "note": null
+   },
+   {
+    "index": 2,
+    "date": "2026-12-14",
+    "wake_time": "07:30",
+    "stops": [
+     {
+      "id": "d3s1",
+      "name": "Breakfast at the homestay",
+      "category": "meal",
+      "place": {
+       "name": "Homestay near Kudle Beach",
+       "lat": 14.5306,
+       "lon": 74.3172,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Homestay near Kudle Beach (14.5306, 74.3172), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "08:30",
+      "duration_min": 40,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d3s2",
+      "name": "Half Moon Beach",
+      "category": "trek",
+      "place": {
+       "name": "Half Moon Beach",
+       "lat": 14.518,
+       "lon": 74.3309,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Half Moon Beach (14.5180, 74.3309), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "09:45",
+      "duration_min": 90,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d3s3",
+      "name": "Paradise Beach",
+      "category": "beach",
+      "place": {
+       "name": "Paradise Beach",
+       "lat": 14.5181,
+       "lon": 74.3376,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Paradise Beach (14.5181, 74.3376), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "11:30",
+      "duration_min": 120,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d3s4",
+      "name": "Lunch at Namaste Cafe",
+      "category": "meal",
+      "place": {
+       "name": "Namaste Cafe",
+       "lat": 14.5197,
+       "lon": 74.3184,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:00-23:00",
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Namaste Cafe (14.5197, 74.3184), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:00-23:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "14:00",
+      "duration_min": 60,
+      "cost_pp": 300.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "d3s5",
+      "name": "Gokarna Bus Stand (7:00 pm bus to Pune)",
+      "category": "transit",
+      "place": {
+       "name": "Gokarna Bus Stand",
+       "lat": 14.5462,
+       "lon": 74.3192,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Gokarna Bus Stand (14.5462, 74.3192), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "18:30",
+      "duration_min": 30,
+      "cost_pp": 900.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 0.0,
+    "note": null
+   }
+  ],
+  "version": 1,
+  "source_type": "sample",
+  "notes": [
+   "Generated by a general AI assistant; coordinates approximate."
+  ]
+ },
+ "world": {
+  "routes": {
+   "14.5462,74.3192>14.5306,74.3172:road": {
+    "minutes": 10.5,
+    "km": 6.52,
+    "geometry": [
+     [
+      74.318888,
+      14.546234
+     ],
+     [
+      74.319041,
+      14.548737
+     ],
+     [
+      74.318465,
+      14.550625
+     ],
+     [
+      74.319825,
+      14.550396
+     ],
+     [
+      74.320364,
+      14.550665
+     ],
+     [
+      74.320728,
+      14.551487
+     ],
+     [
+      74.321367,
+      14.551964
+     ],
+     [
+      74.322297,
+      14.552011
+     ],
+     [
+      74.323789,
+      14.550153
+     ],
+     [
+      74.32457,
+      14.549523
+     ],
+     [
+      74.32519,
+      14.549594
+     ],
+     [
+      74.325364,
+      14.548911
+     ],
+     [
+      74.32583,
+      14.548464
+     ],
+     [
+      74.325861,
+      14.548108
+     ],
+     [
+      74.326472,
+      14.548031
+     ],
+     [
+      74.326829,
+      14.548349
+     ],
+     [
+      74.327155,
+      14.548241
+     ],
+     [
+      74.327258,
+      14.547493
+     ],
+     [
+      74.327699,
+      14.546941
+     ],
+     [
+      74.328724,
+      14.546412
+     ],
+     [
+      74.330281,
+      14.544667
+     ],
+     [
+      74.330684,
+      14.542555
+     ],
+     [
+      74.331652,
+      14.542328
+     ],
+     [
+      74.331864,
+      14.542569
+     ],
+     [
+      74.332738,
+      14.54287
+     ],
+     [
+      74.333732,
+      14.542936
+     ],
+     [
+      74.335807,
+      14.542131
+     ],
+     [
+      74.335904,
+      14.541923
+     ],
+     [
+      74.335278,
+      14.540587
+     ],
+     [
+      74.335765,
+      14.540175
+     ],
+     [
+      74.335494,
+      14.539079
+     ],
+     [
+      74.335159,
+      14.538457
+     ],
+     [
+      74.334571,
+      14.53804
+     ],
+     [
+      74.332417,
+      14.537533
+     ],
+     [
+      74.331491,
+      14.536258
+     ],
+     [
+      74.329356,
+      14.534825
+     ],
+     [
+      74.32852,
+      14.534642
+     ],
+     [
+      74.327327,
+      14.534053
+     ],
+     [
+      74.326182,
+      14.532917
+     ],
+     [
+      74.326031,
+      14.532343
+     ],
+     [
+      74.326413,
+      14.531653
+     ],
+     [
+      74.325555,
+      14.530504
+     ],
+     [
+      74.32522,
+      14.53046
+     ],
+     [
+      74.324053,
+      14.531136
+     ],
+     [
+      74.323026,
+      14.531381
+     ],
+     [
+      74.322607,
+      14.531238
+     ],
+     [
+      74.322509,
+      14.53006
+     ],
+     [
+      74.323201,
+      14.529649
+     ],
+     [
+      74.323308,
+      14.529325
+     ],
+     [
+      74.322744,
+      14.528608
+     ],
+     [
+      74.321724,
+      14.527862
+     ],
+     [
+      74.32066,
+      14.5277
+     ],
+     [
+      74.320451,
+      14.527147
+     ],
+     [
+      74.319985,
+      14.528047
+     ],
+     [
+      74.318846,
+      14.528256
+     ],
+     [
+      74.318702,
+      14.528709
+     ],
+     [
+      74.318787,
+      14.529077
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:37:45+00:00"
+   },
+   "14.5306,74.3172>14.5519,74.3109:road": {
+    "minutes": 11.6,
+    "km": 5.27,
+    "geometry": [
+     [
+      74.318787,
+      14.529077
+     ],
+     [
+      74.318702,
+      14.528709
+     ],
+     [
+      74.318846,
+      14.528256
+     ],
+     [
+      74.319985,
+      14.528047
+     ],
+     [
+      74.320451,
+      14.527147
+     ],
+     [
+      74.32066,
+      14.5277
+     ],
+     [
+      74.321724,
+      14.527862
+     ],
+     [
+      74.322744,
+      14.528608
+     ],
+     [
+      74.323308,
+      14.529325
+     ],
+     [
+      74.323201,
+      14.529649
+     ],
+     [
+      74.322509,
+      14.53006
+     ],
+     [
+      74.322607,
+      14.531238
+     ],
+     [
+      74.323026,
+      14.531381
+     ],
+     [
+      74.324053,
+      14.531136
+     ],
+     [
+      74.32522,
+      14.53046
+     ],
+     [
+      74.325555,
+      14.530504
+     ],
+     [
+      74.326413,
+      14.531653
+     ],
+     [
+      74.326031,
+      14.532343
+     ],
+     [
+      74.326182,
+      14.532917
+     ],
+     [
+      74.326478,
+      14.533335
+     ],
+     [
+      74.327605,
+      14.53419
+     ],
+     [
+      74.326801,
+      14.534445
+     ],
+     [
+      74.325595,
+      14.535763
+     ],
+     [
+      74.323567,
+      14.537501
+     ],
+     [
+      74.323193,
+      14.538172
+     ],
+     [
+      74.323026,
+      14.53901
+     ],
+     [
+      74.32324,
+      14.539816
+     ],
+     [
+      74.323149,
+      14.540381
+     ],
+     [
+      74.322904,
+      14.540621
+     ],
+     [
+      74.32166,
+      14.54088
+     ],
+     [
+      74.321398,
+      14.541096
+     ],
+     [
+      74.321559,
+      14.541332
+     ],
+     [
+      74.321506,
+      14.541896
+     ],
+     [
+      74.320107,
+      14.542133
+     ],
+     [
+      74.320413,
+      14.543467
+     ],
+     [
+      74.318558,
+      14.543628
+     ],
+     [
+      74.316187,
+      14.54323
+     ],
+     [
+      74.316141,
+      14.543478
+     ],
+     [
+      74.314818,
+      14.543528
+     ],
+     [
+      74.314945,
+      14.544116
+     ],
+     [
+      74.314636,
+      14.547115
+     ],
+     [
+      74.314925,
+      14.547411
+     ],
+     [
+      74.314881,
+      14.54825
+     ],
+     [
+      74.314006,
+      14.551142
+     ],
+     [
+      74.313111,
+      14.552866
+     ],
+     [
+      74.31273,
+      14.552694
+     ],
+     [
+      74.31265,
+      14.552377
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:37:46+00:00"
+   },
+   "14.5290,74.3150>14.5433,74.3175:road": {
+    "minutes": 8.8,
+    "km": 3.74,
+    "geometry": [
+     [
+      74.318702,
+      14.528709
+     ],
+     [
+      74.318846,
+      14.528256
+     ],
+     [
+      74.320116,
+      14.527954
+     ],
+     [
+      74.320451,
+      14.527147
+     ],
+     [
+      74.32066,
+      14.5277
+     ],
+     [
+      74.321724,
+      14.527862
+     ],
+     [
+      74.322744,
+      14.528608
+     ],
+     [
+      74.323308,
+      14.529325
+     ],
+     [
+      74.323201,
+      14.529649
+     ],
+     [
+      74.322509,
+      14.53006
+     ],
+     [
+      74.322607,
+      14.531238
+     ],
+     [
+      74.323026,
+      14.531381
+     ],
+     [
+      74.324053,
+      14.531136
+     ],
+     [
+      74.32522,
+      14.53046
+     ],
+     [
+      74.325555,
+      14.530504
+     ],
+     [
+      74.326413,
+      14.531653
+     ],
+     [
+      74.326031,
+      14.532343
+     ],
+     [
+      74.326182,
+      14.532917
+     ],
+     [
+      74.326478,
+      14.533335
+     ],
+     [
+      74.327605,
+      14.53419
+     ],
+     [
+      74.326801,
+      14.534445
+     ],
+     [
+      74.325595,
+      14.535763
+     ],
+     [
+      74.323567,
+      14.537501
+     ],
+     [
+      74.323193,
+      14.538172
+     ],
+     [
+      74.323026,
+      14.53901
+     ],
+     [
+      74.32324,
+      14.539816
+     ],
+     [
+      74.323149,
+      14.540381
+     ],
+     [
+      74.322904,
+      14.540621
+     ],
+     [
+      74.32166,
+      14.54088
+     ],
+     [
+      74.321398,
+      14.541096
+     ],
+     [
+      74.321559,
+      14.541332
+     ],
+     [
+      74.321506,
+      14.541896
+     ],
+     [
+      74.320107,
+      14.542133
+     ],
+     [
+      74.320413,
+      14.543467
+     ],
+     [
+      74.318558,
+      14.543628
+     ],
+     [
+      74.317479,
+      14.543408
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:37:48+00:00"
+   },
+   "14.5306,74.3172>14.5896,74.5670:road": {
+    "minutes": 75.3,
+    "km": 47.84,
+    "geometry": [
+     [
+      74.318787,
+      14.529077
+     ],
+     [
+      74.320451,
+      14.527147
+     ],
+     [
+      74.321724,
+      14.527862
+     ],
+     [
+      74.323308,
+      14.529325
+     ],
+     [
+      74.322607,
+      14.531238
+     ],
+     [
+      74.325555,
+      14.530504
+     ],
+     [
+      74.326478,
+      14.533335
+     ],
+     [
+      74.335494,
+      14.539079
+     ],
+     [
+      74.335807,
+      14.542131
+     ],
+     [
+      74.330577,
+      14.542647
+     ],
+     [
+      74.328595,
+      14.546472
+     ],
+     [
+      74.329043,
+      14.550318
+     ],
+     [
+      74.331558,
+      14.55053
+     ],
+     [
+      74.335501,
+      14.548199
+     ],
+     [
+      74.338202,
+      14.549139
+     ],
+     [
+      74.344209,
+      14.546016
+     ],
+     [
+      74.348973,
+      14.548822
+     ],
+     [
+      74.347444,
+      14.555309
+     ],
+     [
+      74.353309,
+      14.559163
+     ],
+     [
+      74.354749,
+      14.566053
+     ],
+     [
+      74.360026,
+      14.571581
+     ],
+     [
+      74.366039,
+      14.572178
+     ],
+     [
+      74.370111,
+      14.576194
+     ],
+     [
+      74.380447,
+      14.579042
+     ],
+     [
+      74.38401,
+      14.575458
+     ],
+     [
+      74.385457,
+      14.577067
+     ],
+     [
+      74.387345,
+      14.576619
+     ],
+     [
+      74.388332,
+      14.579968
+     ],
+     [
+      74.390108,
+      14.580508
+     ],
+     [
+      74.391694,
+      14.584169
+     ],
+     [
+      74.393777,
+      14.585591
+     ],
+     [
+      74.396604,
+      14.593323
+     ],
+     [
+      74.401795,
+      14.598681
+     ],
+     [
+      74.405309,
+      14.605268
+     ],
+     [
+      74.418027,
+      14.610776
+     ],
+     [
+      74.418395,
+      14.617366
+     ],
+     [
+      74.421804,
+      14.620637
+     ],
+     [
+      74.422212,
+      14.623891
+     ],
+     [
+      74.424363,
+      14.62495
+     ],
+     [
+      74.423854,
+      14.626804
+     ],
+     [
+      74.429205,
+      14.629478
+     ],
+     [
+      74.430531,
+      14.631751
+     ],
+     [
+      74.429774,
+      14.634396
+     ],
+     [
+      74.432334,
+      14.64167
+     ],
+     [
+      74.431701,
+      14.644592
+     ],
+     [
+      74.433557,
+      14.647978
+     ],
+     [
+      74.438022,
+      14.648753
+     ],
+     [
+      74.442456,
+      14.652164
+     ],
+     [
+      74.450532,
+      14.650241
+     ],
+     [
+      74.464421,
+      14.660166
+     ],
+     [
+      74.467448,
+      14.660124
+     ],
+     [
+      74.486681,
+      14.666259
+     ],
+     [
+      74.490222,
+      14.669577
+     ],
+     [
+      74.494033,
+      14.676154
+     ],
+     [
+      74.502213,
+      14.675863
+     ],
+     [
+      74.51012,
+      14.671681
+     ],
+     [
+      74.515587,
+      14.672272
+     ],
+     [
+      74.527047,
+      14.665556
+     ],
+     [
+      74.532174,
+      14.649006
+     ],
+     [
+      74.531959,
+      14.637022
+     ],
+     [
+      74.535443,
+      14.632299
+     ],
+     [
+      74.536092,
+      14.626283
+     ],
+     [
+      74.53901,
+      14.621804
+     ],
+     [
+      74.538984,
+      14.619535
+     ],
+     [
+      74.545509,
+      14.614496
+     ],
+     [
+      74.545096,
+      14.608958
+     ],
+     [
+      74.547129,
+      14.603019
+     ],
+     [
+      74.551501,
+      14.599541
+     ],
+     [
+      74.553556,
+      14.594698
+     ],
+     [
+      74.556072,
+      14.595347
+     ],
+     [
+      74.558968,
+      14.593628
+     ],
+     [
+      74.560749,
+      14.593976
+     ],
+     [
+      74.564864,
+      14.589465
+     ],
+     [
+      74.566465,
+      14.589787
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:37:50+00:00"
+   },
+   "14.5896,74.5670>14.5984,74.5514:road": {
+    "minutes": 25.4,
+    "km": 2.43,
+    "geometry": [
+     [
+      74.566465,
+      14.589787
+     ],
+     [
+      74.566232,
+      14.589444
+     ],
+     [
+      74.566261,
+      14.589195
+     ],
+     [
+      74.565839,
+      14.589044
+     ],
+     [
+      74.565496,
+      14.589072
+     ],
+     [
+      74.564864,
+      14.589465
+     ],
+     [
+      74.564354,
+      14.590051
+     ],
+     [
+      74.563938,
+      14.59084
+     ],
+     [
+      74.563488,
+      14.591248
+     ],
+     [
+      74.563461,
+      14.59145
+     ],
+     [
+      74.56322,
+      14.591816
+     ],
+     [
+      74.563316,
+      14.591889
+     ],
+     [
+      74.563544,
+      14.591705
+     ],
+     [
+      74.563292,
+      14.592439
+     ],
+     [
+      74.562892,
+      14.592356
+     ],
+     [
+      74.562391,
+      14.59246
+     ],
+     [
+      74.562198,
+      14.59259
+     ],
+     [
+      74.56179,
+      14.593197
+     ],
+     [
+      74.561404,
+      14.593431
+     ],
+     [
+      74.561162,
+      14.593473
+     ],
+     [
+      74.560985,
+      14.593836
+     ],
+     [
+      74.560749,
+      14.593976
+     ],
+     [
+      74.560073,
+      14.593971
+     ],
+     [
+      74.559859,
+      14.593924
+     ],
+     [
+      74.559483,
+      14.593618
+     ],
+     [
+      74.558968,
+      14.593628
+     ],
+     [
+      74.558475,
+      14.593826
+     ],
+     [
+      74.557386,
+      14.594469
+     ],
+     [
+      74.556747,
+      14.595014
+     ],
+     [
+      74.556072,
+      14.595347
+     ],
+     [
+      74.555321,
+      14.595362
+     ],
+     [
+      74.554763,
+      14.595274
+     ],
+     [
+      74.553851,
+      14.594635
+     ],
+     [
+      74.553556,
+      14.594698
+     ],
+     [
+      74.553244,
+      14.595113
+     ],
+     [
+      74.552713,
+      14.595539
+     ],
+     [
+      74.552493,
+      14.595881
+     ],
+     [
+      74.552333,
+      14.59597
+     ],
+     [
+      74.552241,
+      14.596297
+     ],
+     [
+      74.55229,
+      14.596717
+     ],
+     [
+      74.551716,
+      14.597501
+     ],
+     [
+      74.551533,
+      14.598441
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:37:52+00:00"
+   },
+   "14.5990,74.5500>14.4891,74.4175:road": {
+    "minutes": 42.4,
+    "km": 42.93,
+    "geometry": [
+     [
+      74.550171,
+      14.600247
+     ],
+     [
+      74.547129,
+      14.603019
+     ],
+     [
+      74.545155,
+      14.608771
+     ],
+     [
+      74.545509,
+      14.614496
+     ],
+     [
+      74.538984,
+      14.619535
+     ],
+     [
+      74.53901,
+      14.621804
+     ],
+     [
+      74.536092,
+      14.626283
+     ],
+     [
+      74.535443,
+      14.632299
+     ],
+     [
+      74.531959,
+      14.637022
+     ],
+     [
+      74.532174,
+      14.649006
+     ],
+     [
+      74.527979,
+      14.663932
+     ],
+     [
+      74.522051,
+      14.669075
+     ],
+     [
+      74.515587,
+      14.672272
+     ],
+     [
+      74.51012,
+      14.671681
+     ],
+     [
+      74.502213,
+      14.675863
+     ],
+     [
+      74.494033,
+      14.676154
+     ],
+     [
+      74.490222,
+      14.669577
+     ],
+     [
+      74.486681,
+      14.666259
+     ],
+     [
+      74.467448,
+      14.660124
+     ],
+     [
+      74.464421,
+      14.660166
+     ],
+     [
+      74.450532,
+      14.650241
+     ],
+     [
+      74.442456,
+      14.652164
+     ],
+     [
+      74.438022,
+      14.648753
+     ],
+     [
+      74.433557,
+      14.647978
+     ],
+     [
+      74.431701,
+      14.644592
+     ],
+     [
+      74.432334,
+      14.64167
+     ],
+     [
+      74.429774,
+      14.634396
+     ],
+     [
+      74.430531,
+      14.631751
+     ],
+     [
+      74.429205,
+      14.629478
+     ],
+     [
+      74.423854,
+      14.626804
+     ],
+     [
+      74.424363,
+      14.62495
+     ],
+     [
+      74.422212,
+      14.623891
+     ],
+     [
+      74.421804,
+      14.620637
+     ],
+     [
+      74.418395,
+      14.617366
+     ],
+     [
+      74.418027,
+      14.610776
+     ],
+     [
+      74.405309,
+      14.605268
+     ],
+     [
+      74.401795,
+      14.598681
+     ],
+     [
+      74.396604,
+      14.593323
+     ],
+     [
+      74.393777,
+      14.585591
+     ],
+     [
+      74.391694,
+      14.584169
+     ],
+     [
+      74.390108,
+      14.580508
+     ],
+     [
+      74.388332,
+      14.579968
+     ],
+     [
+      74.387412,
+      14.576691
+     ],
+     [
+      74.385457,
+      14.577067
+     ],
+     [
+      74.383526,
+      14.57561
+     ],
+     [
+      74.391546,
+      14.556074
+     ],
+     [
+      74.394003,
+      14.545042
+     ],
+     [
+      74.40514,
+      14.5289
+     ],
+     [
+      74.409311,
+      14.520997
+     ],
+     [
+      74.412723,
+      14.510273
+     ],
+     [
+      74.419161,
+      14.505347
+     ],
+     [
+      74.422186,
+      14.499692
+     ],
+     [
+      74.424506,
+      14.492824
+     ],
+     [
+      74.420343,
+      14.492316
+     ],
+     [
+      74.418583,
+      14.489277
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:37:53+00:00"
+   },
+   "14.4891,74.4175>14.5191,74.3254:road": {
+    "minutes": 31.1,
+    "km": 25.65,
+    "geometry": [
+     [
+      74.418583,
+      14.489277
+     ],
+     [
+      74.420343,
+      14.492316
+     ],
+     [
+      74.424422,
+      14.492789
+     ],
+     [
+      74.422079,
+      14.499692
+     ],
+     [
+      74.418898,
+      14.505455
+     ],
+     [
+      74.416004,
+      14.506662
+     ],
+     [
+      74.412501,
+      14.510378
+     ],
+     [
+      74.409706,
+      14.516612
+     ],
+     [
+      74.409271,
+      14.520762
+     ],
+     [
+      74.406231,
+      14.525597
+     ],
+     [
+      74.405221,
+      14.528439
+     ],
+     [
+      74.394141,
+      14.544519
+     ],
+     [
+      74.391461,
+      14.556035
+     ],
+     [
+      74.388027,
+      14.562342
+     ],
+     [
+      74.387024,
+      14.56829
+     ],
+     [
+      74.385442,
+      14.571887
+     ],
+     [
+      74.383391,
+      14.574074
+     ],
+     [
+      74.383443,
+      14.575953
+     ],
+     [
+      74.380624,
+      14.578999
+     ],
+     [
+      74.370111,
+      14.576194
+     ],
+     [
+      74.366039,
+      14.572178
+     ],
+     [
+      74.361302,
+      14.572245
+     ],
+     [
+      74.356387,
+      14.568355
+     ],
+     [
+      74.354749,
+      14.566053
+     ],
+     [
+      74.353309,
+      14.559163
+     ],
+     [
+      74.351288,
+      14.55733
+     ],
+     [
+      74.347444,
+      14.555309
+     ],
+     [
+      74.348973,
+      14.548822
+     ],
+     [
+      74.344209,
+      14.546016
+     ],
+     [
+      74.338202,
+      14.549139
+     ],
+     [
+      74.335501,
+      14.548199
+     ],
+     [
+      74.331558,
+      14.55053
+     ],
+     [
+      74.329043,
+      14.550318
+     ],
+     [
+      74.328595,
+      14.546472
+     ],
+     [
+      74.330363,
+      14.544531
+     ],
+     [
+      74.330577,
+      14.542647
+     ],
+     [
+      74.331652,
+      14.542328
+     ],
+     [
+      74.333732,
+      14.542936
+     ],
+     [
+      74.335807,
+      14.542131
+     ],
+     [
+      74.335278,
+      14.540587
+     ],
+     [
+      74.335765,
+      14.540175
+     ],
+     [
+      74.335159,
+      14.538457
+     ],
+     [
+      74.332417,
+      14.537533
+     ],
+     [
+      74.331491,
+      14.536258
+     ],
+     [
+      74.326478,
+      14.533335
+     ],
+     [
+      74.326413,
+      14.531653
+     ],
+     [
+      74.325555,
+      14.530504
+     ],
+     [
+      74.322607,
+      14.531238
+     ],
+     [
+      74.322509,
+      14.53006
+     ],
+     [
+      74.323324,
+      14.529481
+     ],
+     [
+      74.322981,
+      14.526791
+     ],
+     [
+      74.319645,
+      14.521994
+     ],
+     [
+      74.321708,
+      14.522657
+     ],
+     [
+      74.323625,
+      14.520317
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:37:55+00:00"
+   },
+   "14.5197,74.3184>14.5462,74.3192:road": {
+    "minutes": 9.4,
+    "km": 4.53,
+    "geometry": [
+     [
+      74.318032,
+      14.51964
+     ],
+     [
+      74.318163,
+      14.52134
+     ],
+     [
+      74.320042,
+      14.52238
+     ],
+     [
+      74.321104,
+      14.523967
+     ],
+     [
+      74.321238,
+      14.524768
+     ],
+     [
+      74.322918,
+      14.526596
+     ],
+     [
+      74.322762,
+      14.527263
+     ],
+     [
+      74.323081,
+      14.527805
+     ],
+     [
+      74.322817,
+      14.528415
+     ],
+     [
+      74.323324,
+      14.529481
+     ],
+     [
+      74.322509,
+      14.53006
+     ],
+     [
+      74.322607,
+      14.531238
+     ],
+     [
+      74.324053,
+      14.531136
+     ],
+     [
+      74.325555,
+      14.530504
+     ],
+     [
+      74.326413,
+      14.531653
+     ],
+     [
+      74.326031,
+      14.532343
+     ],
+     [
+      74.326182,
+      14.532917
+     ],
+     [
+      74.327605,
+      14.53419
+     ],
+     [
+      74.326801,
+      14.534445
+     ],
+     [
+      74.323567,
+      14.537501
+     ],
+     [
+      74.323026,
+      14.53901
+     ],
+     [
+      74.323149,
+      14.540381
+     ],
+     [
+      74.321398,
+      14.541096
+     ],
+     [
+      74.321506,
+      14.541896
+     ],
+     [
+      74.320107,
+      14.542133
+     ],
+     [
+      74.320413,
+      14.543467
+     ],
+     [
+      74.318761,
+      14.543629
+     ],
+     [
+      74.318888,
+      14.546234
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:37:58+00:00"
+   }
+  },
+  "weather": [
+   {
+    "lat": 14.5391,
+    "lon": 74.3161,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T14:37:49+00:00",
+    "hours": {
+     "2026-12-12T00:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.7
+     },
+     "2026-12-12T01:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.8
+     },
+     "2026-12-12T02:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.0
+     },
+     "2026-12-12T03:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.0
+     },
+     "2026-12-12T04:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.7
+     },
+     "2026-12-12T05:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.1
+     },
+     "2026-12-12T06:00": {
+      "precip_prob": 0.0,
+      "temp_c": 19.9
+     },
+     "2026-12-12T07:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.5
+     },
+     "2026-12-12T08:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.1
+     },
+     "2026-12-12T09:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.7
+     },
+     "2026-12-12T10:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.6
+     },
+     "2026-12-12T11:00": {
+      "precip_prob": 0.0,
+      "temp_c": 31.5
+     },
+     "2026-12-12T12:00": {
+      "precip_prob": 0.0,
+      "temp_c": 31.5
+     },
+     "2026-12-12T13:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.5
+     },
+     "2026-12-12T14:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.8
+     },
+     "2026-12-12T15:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.3
+     },
+     "2026-12-12T16:00": {
+      "precip_prob": 0.0,
+      "temp_c": 28.8
+     },
+     "2026-12-12T17:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.7
+     },
+     "2026-12-12T18:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.9
+     },
+     "2026-12-12T19:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.5
+     },
+     "2026-12-12T20:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.0
+     },
+     "2026-12-12T21:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.8
+     },
+     "2026-12-12T22:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.6
+     },
+     "2026-12-12T23:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.0
+     }
+    }
+   },
+   {
+    "lat": 14.5494,
+    "lon": 74.4353,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T14:37:56+00:00",
+    "hours": {
+     "2026-12-13T00:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.9
+     },
+     "2026-12-13T01:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.7
+     },
+     "2026-12-13T02:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.4
+     },
+     "2026-12-13T03:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.0
+     },
+     "2026-12-13T04:00": {
+      "precip_prob": 0.0,
+      "temp_c": 19.5
+     },
+     "2026-12-13T05:00": {
+      "precip_prob": 0.0,
+      "temp_c": 18.9
+     },
+     "2026-12-13T06:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.1
+     },
+     "2026-12-13T07:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.1
+     },
+     "2026-12-13T08:00": {
+      "precip_prob": 0.0,
+      "temp_c": 24.1
+     },
+     "2026-12-13T09:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.3
+     },
+     "2026-12-13T10:00": {
+      "precip_prob": 0.0,
+      "temp_c": 28.5
+     },
+     "2026-12-13T11:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.1
+     },
+     "2026-12-13T12:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.7
+     },
+     "2026-12-13T13:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.6
+     },
+     "2026-12-13T14:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.1
+     },
+     "2026-12-13T15:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.1
+     },
+     "2026-12-13T16:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.6
+     },
+     "2026-12-13T17:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.2
+     },
+     "2026-12-13T18:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.0
+     },
+     "2026-12-13T19:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.8
+     },
+     "2026-12-13T20:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.8
+     },
+     "2026-12-13T21:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.0
+     },
+     "2026-12-13T22:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.5
+     },
+     "2026-12-13T23:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.0
+     }
+    }
+   },
+   {
+    "lat": 14.5265,
+    "lon": 74.3247,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T14:37:59+00:00",
+    "hours": {
+     "2026-12-14T00:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.2
+     },
+     "2026-12-14T01:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.7
+     },
+     "2026-12-14T02:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.4
+     },
+     "2026-12-14T03:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.0
+     },
+     "2026-12-14T04:00": {
+      "precip_prob": 0.0,
+      "temp_c": 19.8
+     },
+     "2026-12-14T05:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.1
+     },
+     "2026-12-14T06:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.1
+     },
+     "2026-12-14T07:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.6
+     },
+     "2026-12-14T08:00": {
+      "precip_prob": 0.0,
+      "temp_c": 24.2
+     },
+     "2026-12-14T09:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.9
+     },
+     "2026-12-14T10:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.8
+     },
+     "2026-12-14T11:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.0
+     },
+     "2026-12-14T12:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.4
+     },
+     "2026-12-14T13:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.1
+     },
+     "2026-12-14T14:00": {
+      "precip_prob": 0.0,
+      "temp_c": 28.7
+     },
+     "2026-12-14T15:00": {
+      "precip_prob": 0.0,
+      "temp_c": 28.2
+     },
+     "2026-12-14T16:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.6
+     },
+     "2026-12-14T17:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.9
+     },
+     "2026-12-14T18:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.2
+     },
+     "2026-12-14T19:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.4
+     },
+     "2026-12-14T20:00": {
+      "precip_prob": 0.0,
+      "temp_c": 24.6
+     },
+     "2026-12-14T21:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.7
+     },
+     "2026-12-14T22:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.9
+     },
+     "2026-12-14T23:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.0
+     }
+    }
+   }
+  ],
+  "alternatives": [],
+  "road_factors": {},
+  "snapshot_at": "2026-12-09T14:37:44+00:00"
+ },
+ "labels": [
+  {
+   "rule_id": "closed_on_arrival",
+   "stop_id": "d1s6",
+   "why": "Temple closes 12:30-17:00"
+  },
+  {
+   "rule_id": "impossible_leg",
+   "stop_id": "d2s2",
+   "why": "Gokarna to Yana is a ghat road, about 2 h"
+  },
+  {
+   "rule_id": "missed_sun",
+   "stop_id": "d2s6",
+   "why": "Delay from Yana pushes Om Beach past sunset"
+  },
+  {
+   "rule_id": "meal_gap",
+   "stop_id": null,
+   "day_index": 1,
+   "why": "The delay pushes lunch past 5 h after breakfast"
+  },
+  {
+   "rule_id": "booking_needed",
+   "stop_id": "d1s1",
+   "why": "Friday overnight bus"
+  }
+ ]
+}

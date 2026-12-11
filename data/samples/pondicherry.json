@@ -1,0 +1,1132 @@
+{
+ "plan": {
+  "id": "sample-pondicherry",
+  "title": "Pondicherry and Auroville",
+  "destination": "Pondicherry",
+  "origin": "Chennai",
+  "start_date": "2026-12-26",
+  "tz_offset_min": 330,
+  "party_size": 2,
+  "budget_pp": 5000.0,
+  "travellers": [],
+  "days": [
+   {
+    "index": 0,
+    "date": "2026-12-26",
+    "wake_time": "05:30",
+    "stops": [
+     {
+      "id": "p1s1",
+      "name": "Puducherry bus stand (bus from Chennai)",
+      "category": "transit",
+      "place": {
+       "name": "Puducherry bus stand",
+       "lat": 11.9337,
+       "lon": 79.8183,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Puducherry bus stand (11.9337, 79.8183), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "09:00",
+      "duration_min": 20,
+      "cost_pp": 300.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p1s2",
+      "name": "Sri Aurobindo Ashram",
+      "category": "sight",
+      "place": {
+       "name": "Sri Aurobindo Ashram",
+       "lat": 11.9365,
+       "lon": 79.8355,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:00-12:00,14:00-18:00",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Sri Aurobindo Ashram (11.9365, 79.8355), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:00-12:00,14:00-18:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "10:00",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p1s3",
+      "name": "Promenade Beach",
+      "category": "beach",
+      "place": {
+       "name": "Promenade Beach",
+       "lat": 11.933,
+       "lon": 79.836,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Promenade Beach (11.9330, 79.8360), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "11:30",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p1s4",
+      "name": "Lunch in White Town",
+      "category": "meal",
+      "place": {
+       "name": "Cafe in White Town",
+       "lat": 11.934,
+       "lon": 79.834,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe in White Town (11.9340, 79.8340), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "13:00",
+      "duration_min": 60,
+      "cost_pp": 400.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p1s5",
+      "name": "Auroville Visitors Centre",
+      "category": "sight",
+      "place": {
+       "name": "Auroville Visitors Centre",
+       "lat": 12.0068,
+       "lon": 79.812,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 09:00-17:00",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Auroville Visitors Centre (12.0068, 79.8120), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 09:00-17:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "14:10",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p1s6",
+      "name": "Matrimandir viewing",
+      "category": "sight",
+      "place": {
+       "name": "Matrimandir",
+       "lat": 12.0072,
+       "lon": 79.8106,
+       "osm_id": null,
+       "opening_hours": "Mo-Sa 09:00-12:00,14:00-16:00",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Matrimandir (12.0072, 79.8106), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Sa 09:00-12:00,14:00-16:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "booking",
+         "label": "Inner chamber visits need a pass booked in advance at the Auroville Visitors Centre",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "15:30",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": true,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p1s7",
+      "name": "Dinner in White Town",
+      "category": "meal",
+      "place": {
+       "name": "Cafe in White Town",
+       "lat": 11.934,
+       "lon": 79.834,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe in White Town (11.9340, 79.8340), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "19:30",
+      "duration_min": 75,
+      "cost_pp": 500.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": 10,
+      "cost_pp": 200.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": "a 10 minute drive to Auroville"
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 200.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 1000.0,
+    "note": null
+   },
+   {
+    "index": 1,
+    "date": "2026-12-27",
+    "wake_time": "07:30",
+    "stops": [
+     {
+      "id": "p2s1",
+      "name": "Breakfast in White Town",
+      "category": "meal",
+      "place": {
+       "name": "Cafe in White Town",
+       "lat": 11.934,
+       "lon": 79.834,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe in White Town (11.9340, 79.8340), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "08:00",
+      "duration_min": 45,
+      "cost_pp": 200.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p2s2",
+      "name": "Paradise Beach via Chunnambar Boat House",
+      "category": "activity",
+      "place": {
+       "name": "Chunnambar Boat House",
+       "lat": 11.8785,
+       "lon": 79.808,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 09:00-17:00",
+       "entry_fee": 300.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Chunnambar Boat House (11.8785, 79.8080), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 09:00-17:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹300",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "09:30",
+      "duration_min": 180,
+      "cost_pp": 300.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p2s3",
+      "name": "Lunch in White Town",
+      "category": "meal",
+      "place": {
+       "name": "Cafe in White Town",
+       "lat": 11.934,
+       "lon": 79.834,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe in White Town (11.9340, 79.8340), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "13:30",
+      "duration_min": 60,
+      "cost_pp": 400.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "p2s4",
+      "name": "Puducherry bus stand (bus to Chennai)",
+      "category": "transit",
+      "place": {
+       "name": "Puducherry bus stand",
+       "lat": 11.9337,
+       "lon": 79.8183,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Puducherry bus stand (11.9337, 79.8183), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "15:00",
+      "duration_min": 20,
+      "cost_pp": 300.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 150.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 150.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 0.0,
+    "note": null
+   }
+  ],
+  "version": 1,
+  "source_type": "sample",
+  "notes": []
+ },
+ "world": {
+  "routes": {
+   "11.9337,79.8183>11.9365,79.8355:road": {
+    "minutes": 6.9,
+    "km": 2.64,
+    "geometry": [
+     [
+      79.818252,
+      11.933665
+     ],
+     [
+      79.81793,
+      11.934504
+     ],
+     [
+      79.817433,
+      11.934624
+     ],
+     [
+      79.817434,
+      11.935263
+     ],
+     [
+      79.817046,
+      11.935299
+     ],
+     [
+      79.816986,
+      11.936137
+     ],
+     [
+      79.816848,
+      11.936534
+     ],
+     [
+      79.818642,
+      11.937302
+     ],
+     [
+      79.819475,
+      11.937529
+     ],
+     [
+      79.821869,
+      11.9373
+     ],
+     [
+      79.822852,
+      11.937279
+     ],
+     [
+      79.824097,
+      11.937073
+     ],
+     [
+      79.824998,
+      11.938354
+     ],
+     [
+      79.825709,
+      11.938103
+     ],
+     [
+      79.825921,
+      11.938572
+     ],
+     [
+      79.835517,
+      11.93681
+     ],
+     [
+      79.835435,
+      11.936518
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:34:58+00:00"
+   },
+   "11.9340,79.8340>12.0068,79.8120:road": {
+    "minutes": 23.4,
+    "km": 12.4,
+    "geometry": [
+     [
+      79.833874,
+      11.934149
+     ],
+     [
+      79.832502,
+      11.934548
+     ],
+     [
+      79.833505,
+      11.940505
+     ],
+     [
+      79.832958,
+      11.940809
+     ],
+     [
+      79.837202,
+      11.958023
+     ],
+     [
+      79.834241,
+      11.958486
+     ],
+     [
+      79.836414,
+      11.962752
+     ],
+     [
+      79.83951,
+      11.971997
+     ],
+     [
+      79.845806,
+      11.984503
+     ],
+     [
+      79.834611,
+      11.987858
+     ],
+     [
+      79.835024,
+      11.989652
+     ],
+     [
+      79.834032,
+      11.990549
+     ],
+     [
+      79.821557,
+      11.991413
+     ],
+     [
+      79.8148,
+      11.992908
+     ],
+     [
+      79.811958,
+      12.001471
+     ],
+     [
+      79.814991,
+      12.003627
+     ],
+     [
+      79.816243,
+      12.006844
+     ],
+     [
+      79.813199,
+      12.007383
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:34:59+00:00"
+   },
+   "12.0072,79.8106>11.9340,79.8340:road": {
+    "minutes": 26.4,
+    "km": 15.8,
+    "geometry": [
+     [
+      79.809807,
+      12.008214
+     ],
+     [
+      79.809285,
+      12.008646
+     ],
+     [
+      79.810077,
+      12.009126
+     ],
+     [
+      79.8103,
+      12.010562
+     ],
+     [
+      79.809277,
+      12.012112
+     ],
+     [
+      79.80571,
+      12.013168
+     ],
+     [
+      79.804211,
+      12.014615
+     ],
+     [
+      79.798376,
+      12.015553
+     ],
+     [
+      79.79765,
+      12.012742
+     ],
+     [
+      79.794836,
+      12.010924
+     ],
+     [
+      79.789422,
+      12.01166
+     ],
+     [
+      79.788839,
+      12.008506
+     ],
+     [
+      79.787812,
+      12.008453
+     ],
+     [
+      79.787366,
+      12.004685
+     ],
+     [
+      79.786211,
+      12.002998
+     ],
+     [
+      79.789065,
+      11.978412
+     ],
+     [
+      79.796043,
+      11.957531
+     ],
+     [
+      79.796372,
+      11.951541
+     ],
+     [
+      79.797243,
+      11.948561
+     ],
+     [
+      79.800926,
+      11.94485
+     ],
+     [
+      79.807805,
+      11.941686
+     ],
+     [
+      79.81232,
+      11.941054
+     ],
+     [
+      79.815668,
+      11.939597
+     ],
+     [
+      79.816832,
+      11.942628
+     ],
+     [
+      79.825834,
+      11.941141
+     ],
+     [
+      79.826871,
+      11.940109
+     ],
+     [
+      79.835111,
+      11.93862
+     ],
+     [
+      79.833874,
+      11.934149
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:01+00:00"
+   },
+   "11.9340,79.8340>11.8785,79.8080:road": {
+    "minutes": 17.4,
+    "km": 9.79,
+    "geometry": [
+     [
+      79.833874,
+      11.934149
+     ],
+     [
+      79.833251,
+      11.932562
+     ],
+     [
+      79.831716,
+      11.932778
+     ],
+     [
+      79.830711,
+      11.928952
+     ],
+     [
+      79.824738,
+      11.930174
+     ],
+     [
+      79.823709,
+      11.924906
+     ],
+     [
+      79.822295,
+      11.924966
+     ],
+     [
+      79.821135,
+      11.921232
+     ],
+     [
+      79.815189,
+      11.921007
+     ],
+     [
+      79.810997,
+      11.914516
+     ],
+     [
+      79.80559,
+      11.900642
+     ],
+     [
+      79.803132,
+      11.898431
+     ],
+     [
+      79.801708,
+      11.889792
+     ],
+     [
+      79.797945,
+      11.878363
+     ],
+     [
+      79.798741,
+      11.879923
+     ],
+     [
+      79.808442,
+      11.879352
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:03+00:00"
+   },
+   "11.8785,79.8080>11.9340,79.8340:road": {
+    "minutes": 21.5,
+    "km": 11.06,
+    "geometry": [
+     [
+      79.808442,
+      11.879352
+     ],
+     [
+      79.798673,
+      11.879912
+     ],
+     [
+      79.795586,
+      11.87207
+     ],
+     [
+      79.801567,
+      11.889613
+     ],
+     [
+      79.803015,
+      11.898452
+     ],
+     [
+      79.80543,
+      11.900623
+     ],
+     [
+      79.812379,
+      11.917137
+     ],
+     [
+      79.815189,
+      11.921007
+     ],
+     [
+      79.827101,
+      11.92156
+     ],
+     [
+      79.830715,
+      11.924863
+     ],
+     [
+      79.83219,
+      11.932715
+     ],
+     [
+      79.833251,
+      11.932562
+     ],
+     [
+      79.833874,
+      11.934149
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:04+00:00"
+   },
+   "11.9340,79.8340>11.9337,79.8183:road": {
+    "minutes": 6.5,
+    "km": 2.5,
+    "geometry": [
+     [
+      79.833874,
+      11.934149
+     ],
+     [
+      79.833478,
+      11.933828
+     ],
+     [
+      79.833584,
+      11.934308
+     ],
+     [
+      79.83348,
+      11.93436
+     ],
+     [
+      79.824944,
+      11.935888
+     ],
+     [
+      79.825033,
+      11.93676
+     ],
+     [
+      79.824959,
+      11.936886
+     ],
+     [
+      79.824445,
+      11.93701
+     ],
+     [
+      79.822852,
+      11.937279
+     ],
+     [
+      79.820873,
+      11.937279
+     ],
+     [
+      79.819475,
+      11.937529
+     ],
+     [
+      79.818732,
+      11.937298
+     ],
+     [
+      79.816893,
+      11.936457
+     ],
+     [
+      79.817046,
+      11.935299
+     ],
+     [
+      79.817434,
+      11.935263
+     ],
+     [
+      79.817433,
+      11.934624
+     ],
+     [
+      79.81793,
+      11.934504
+     ],
+     [
+      79.818252,
+      11.933665
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:06+00:00"
+   }
+  },
+  "weather": [
+   {
+    "lat": 11.955,
+    "lon": 79.8258,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T14:35:02+00:00",
+    "hours": {}
+   },
+   {
+    "lat": 11.92,
+    "lon": 79.8236,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T14:35:07+00:00",
+    "hours": {}
+   }
+  ],
+  "alternatives": [],
+  "road_factors": {},
+  "snapshot_at": "2026-12-09T14:34:57+00:00"
+ },
+ "labels": [
+  {
+   "rule_id": "impossible_leg",
+   "stop_id": "p1s5",
+   "why": "White Town to Auroville is ~30 min, not 10"
+  },
+  {
+   "rule_id": "closing_soon",
+   "stop_id": "p1s6",
+   "why": "Matrimandir viewing closes 16:00"
+  },
+  {
+   "rule_id": "booking_needed",
+   "stop_id": "p1s6",
+   "why": "Matrimandir pass"
+  },
+  {
+   "rule_id": "meal_gap",
+   "stop_id": null,
+   "day_index": 0,
+   "why": "Up at 5:30 with no breakfast until 13:00"
+  },
+  {
+   "rule_id": "meal_gap",
+   "stop_id": null,
+   "day_index": 0,
+   "why": "Lunch ends 14:00, dinner 19:30"
+  }
+ ]
+}

@@ -1,0 +1,3049 @@
+{
+ "plan": {
+  "id": "sample-rishikesh",
+  "title": "Rishikesh rafting weekend",
+  "destination": "Rishikesh",
+  "origin": "Delhi",
+  "start_date": "2026-12-26",
+  "tz_offset_min": 330,
+  "party_size": 3,
+  "budget_pp": 4500.0,
+  "travellers": [],
+  "days": [
+   {
+    "index": 0,
+    "date": "2026-12-26",
+    "wake_time": "05:30",
+    "stops": [
+     {
+      "id": "r1s1",
+      "name": "Rishikesh ISBT (overnight Volvo from Delhi)",
+      "category": "transit",
+      "place": {
+       "name": "Rishikesh ISBT",
+       "lat": 30.1086,
+       "lon": 78.2952,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Rishikesh ISBT (30.1086, 78.2952), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "06:00",
+      "duration_min": 20,
+      "cost_pp": 700.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r1s2",
+      "name": "Breakfast near Laxman Jhula",
+      "category": "meal",
+      "place": {
+       "name": "Cafe near Laxman Jhula",
+       "lat": 30.124,
+       "lon": 78.329,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe near Laxman Jhula (30.1240, 78.3290), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "07:00",
+      "duration_min": 45,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r1s3",
+      "name": "River rafting at Shivpuri",
+      "category": "activity",
+      "place": {
+       "name": "Shivpuri Rafting Point",
+       "lat": 30.1407,
+       "lon": 78.388,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:00-16:00",
+       "entry_fee": 600.0,
+       "road_type": "hill",
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Shivpuri Rafting Point (30.1407, 78.3880), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:00-16:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹600",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "booking",
+         "label": "Rafting slots sell out on weekends; book with a licensed operator",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "08:30",
+      "duration_min": 180,
+      "cost_pp": 600.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": true,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r1s4",
+      "name": "Lunch near Laxman Jhula",
+      "category": "meal",
+      "place": {
+       "name": "Cafe near Laxman Jhula",
+       "lat": 30.124,
+       "lon": 78.329,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe near Laxman Jhula (30.1240, 78.3290), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "12:30",
+      "duration_min": 60,
+      "cost_pp": 250.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r1s5",
+      "name": "Neer Garh Waterfall",
+      "category": "trek",
+      "place": {
+       "name": "Neer Garh Waterfall",
+       "lat": 30.1405,
+       "lon": 78.335,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:00-17:00",
+       "entry_fee": 30.0,
+       "road_type": "hill",
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Neer Garh Waterfall (30.1405, 78.3350), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:00-17:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "14:00",
+      "duration_min": 90,
+      "cost_pp": 30.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r1s6",
+      "name": "Beatles Ashram",
+      "category": "sight",
+      "place": {
+       "name": "Beatles Ashram",
+       "lat": 30.1158,
+       "lon": 78.315,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 10:00-16:00",
+       "entry_fee": 150.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Beatles Ashram (30.1158, 78.3150), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 10:00-16:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹150",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "16:30",
+      "duration_min": 60,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r1s7",
+      "name": "Ganga Aarti at Triveni Ghat",
+      "category": "event",
+      "place": {
+       "name": "Triveni Ghat",
+       "lat": 30.1036,
+       "lon": 78.2963,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Triveni Ghat (30.1036, 78.2963), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "18:00",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r1s8",
+      "name": "Dinner near Laxman Jhula",
+      "category": "meal",
+      "place": {
+       "name": "Cafe near Laxman Jhula",
+       "lat": 30.124,
+       "lon": 78.329,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe near Laxman Jhula (30.1240, 78.3290), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "20:00",
+      "duration_min": 60,
+      "cost_pp": 300.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 100.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 150.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 150.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 600.0,
+    "note": null
+   },
+   {
+    "index": 1,
+    "date": "2026-12-27",
+    "wake_time": "07:30",
+    "stops": [
+     {
+      "id": "r2s1",
+      "name": "Breakfast near Laxman Jhula",
+      "category": "meal",
+      "place": {
+       "name": "Cafe near Laxman Jhula",
+       "lat": 30.124,
+       "lon": 78.329,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe near Laxman Jhula (30.1240, 78.3290), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "08:00",
+      "duration_min": 45,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r2s2",
+      "name": "Laxman Jhula",
+      "category": "sight",
+      "place": {
+       "name": "Laxman Jhula",
+       "lat": 30.1255,
+       "lon": 78.3301,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Laxman Jhula (30.1255, 78.3301), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "09:30",
+      "duration_min": 120,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r2s3",
+      "name": "Lunch near Laxman Jhula",
+      "category": "meal",
+      "place": {
+       "name": "Cafe near Laxman Jhula",
+       "lat": 30.124,
+       "lon": 78.329,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Cafe near Laxman Jhula (30.1240, 78.3290), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "12:00",
+      "duration_min": 60,
+      "cost_pp": 250.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r2s4",
+      "name": "Beatles Ashram",
+      "category": "sight",
+      "place": {
+       "name": "Beatles Ashram",
+       "lat": 30.1158,
+       "lon": 78.315,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 10:00-16:00",
+       "entry_fee": 150.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Beatles Ashram (30.1158, 78.3150), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 10:00-16:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹150",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "13:30",
+      "duration_min": 90,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r2s5",
+      "name": "Triveni Ghat",
+      "category": "sight",
+      "place": {
+       "name": "Triveni Ghat",
+       "lat": 30.1036,
+       "lon": 78.2963,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Triveni Ghat (30.1036, 78.2963), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "16:00",
+      "duration_min": 120,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r2s6",
+      "name": "Rishikesh ISBT",
+      "category": "transit",
+      "place": {
+       "name": "Rishikesh ISBT",
+       "lat": 30.1086,
+       "lon": 78.2952,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Rishikesh ISBT (30.1086, 78.2952), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "18:15",
+      "duration_min": 10,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     },
+     {
+      "id": "r2s7",
+      "name": "Delhi Kashmere Gate ISBT",
+      "category": "transit",
+      "place": {
+       "name": "Delhi Kashmere Gate ISBT",
+       "lat": 28.6676,
+       "lon": 77.228,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Delhi Kashmere Gate ISBT (28.6676, 77.2280), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": null,
+      "duration_min": 0,
+      "cost_pp": 700.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 60.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "bus",
+      "fixed_departure": "18:15",
+      "departures": [
+       "16:30",
+       "18:15"
+      ],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": "Volvo to Delhi",
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 0.0,
+    "note": null
+   }
+  ],
+  "version": 1,
+  "source_type": "sample",
+  "notes": []
+ },
+ "world": {
+  "routes": {
+   "30.1086,78.2952>30.1240,78.3290:road": {
+    "minutes": 22.6,
+    "km": 12.64,
+    "geometry": [
+     [
+      78.295159,
+      30.10856
+     ],
+     [
+      78.295798,
+      30.108073
+     ],
+     [
+      78.296719,
+      30.10873
+     ],
+     [
+      78.298646,
+      30.10682
+     ],
+     [
+      78.299951,
+      30.107731
+     ],
+     [
+      78.300846,
+      30.107979
+     ],
+     [
+      78.30275,
+      30.109859
+     ],
+     [
+      78.302837,
+      30.113717
+     ],
+     [
+      78.303284,
+      30.116081
+     ],
+     [
+      78.305099,
+      30.118382
+     ],
+     [
+      78.307516,
+      30.120718
+     ],
+     [
+      78.311155,
+      30.123366
+     ],
+     [
+      78.314175,
+      30.124806
+     ],
+     [
+      78.31543,
+      30.12593
+     ],
+     [
+      78.318275,
+      30.126584
+     ],
+     [
+      78.320146,
+      30.127978
+     ],
+     [
+      78.320665,
+      30.127576
+     ],
+     [
+      78.323708,
+      30.12851
+     ],
+     [
+      78.324346,
+      30.129667
+     ],
+     [
+      78.323884,
+      30.131159
+     ],
+     [
+      78.324743,
+      30.131601
+     ],
+     [
+      78.324795,
+      30.13265
+     ],
+     [
+      78.325986,
+      30.133223
+     ],
+     [
+      78.327189,
+      30.132604
+     ],
+     [
+      78.328321,
+      30.133049
+     ],
+     [
+      78.3285,
+      30.133638
+     ],
+     [
+      78.330662,
+      30.134515
+     ],
+     [
+      78.331271,
+      30.136301
+     ],
+     [
+      78.332274,
+      30.135629
+     ],
+     [
+      78.333527,
+      30.135804
+     ],
+     [
+      78.338037,
+      30.137072
+     ],
+     [
+      78.338599,
+      30.138136
+     ],
+     [
+      78.339814,
+      30.138037
+     ],
+     [
+      78.340392,
+      30.137146
+     ],
+     [
+      78.341733,
+      30.136062
+     ],
+     [
+      78.342922,
+      30.135632
+     ],
+     [
+      78.347362,
+      30.132181
+     ],
+     [
+      78.348587,
+      30.132235
+     ],
+     [
+      78.349677,
+      30.131586
+     ],
+     [
+      78.351042,
+      30.13022
+     ],
+     [
+      78.350052,
+      30.130422
+     ],
+     [
+      78.350263,
+      30.129694
+     ],
+     [
+      78.354036,
+      30.128254
+     ],
+     [
+      78.353172,
+      30.125689
+     ],
+     [
+      78.352455,
+      30.125745
+     ],
+     [
+      78.350984,
+      30.126599
+     ],
+     [
+      78.350406,
+      30.126541
+     ],
+     [
+      78.350335,
+      30.127217
+     ],
+     [
+      78.349111,
+      30.127422
+     ],
+     [
+      78.346563,
+      30.129247
+     ],
+     [
+      78.344161,
+      30.132172
+     ],
+     [
+      78.340861,
+      30.133719
+     ],
+     [
+      78.339498,
+      30.134067
+     ],
+     [
+      78.333288,
+      30.132621
+     ],
+     [
+      78.332156,
+      30.13202
+     ],
+     [
+      78.331773,
+      30.131261
+     ],
+     [
+      78.33169,
+      30.128385
+     ],
+     [
+      78.331309,
+      30.126822
+     ],
+     [
+      78.33062,
+      30.124996
+     ],
+     [
+      78.330152,
+      30.124777
+     ],
+     [
+      78.330418,
+      30.124564
+     ],
+     [
+      78.330165,
+      30.124143
+     ],
+     [
+      78.32915,
+      30.123637
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:11:56+00:00"
+   },
+   "30.1240,78.3290>30.1407,78.3880:road": {
+    "minutes": 23.8,
+    "km": 12.35,
+    "geometry": [
+     [
+      78.32915,
+      30.123637
+     ],
+     [
+      78.330165,
+      30.124143
+     ],
+     [
+      78.330418,
+      30.124564
+     ],
+     [
+      78.330152,
+      30.124777
+     ],
+     [
+      78.33062,
+      30.124996
+     ],
+     [
+      78.331309,
+      30.126822
+     ],
+     [
+      78.33169,
+      30.128385
+     ],
+     [
+      78.331773,
+      30.131261
+     ],
+     [
+      78.332156,
+      30.13202
+     ],
+     [
+      78.333288,
+      30.132621
+     ],
+     [
+      78.339498,
+      30.134067
+     ],
+     [
+      78.340861,
+      30.133719
+     ],
+     [
+      78.344161,
+      30.132172
+     ],
+     [
+      78.346563,
+      30.129247
+     ],
+     [
+      78.349111,
+      30.127422
+     ],
+     [
+      78.350335,
+      30.127217
+     ],
+     [
+      78.350406,
+      30.126541
+     ],
+     [
+      78.350984,
+      30.126599
+     ],
+     [
+      78.352455,
+      30.125745
+     ],
+     [
+      78.353172,
+      30.125689
+     ],
+     [
+      78.354042,
+      30.128211
+     ],
+     [
+      78.350263,
+      30.129694
+     ],
+     [
+      78.350096,
+      30.130438
+     ],
+     [
+      78.354226,
+      30.128896
+     ],
+     [
+      78.356,
+      30.128647
+     ],
+     [
+      78.356108,
+      30.127809
+     ],
+     [
+      78.357559,
+      30.126727
+     ],
+     [
+      78.359718,
+      30.125734
+     ],
+     [
+      78.359902,
+      30.125252
+     ],
+     [
+      78.360756,
+      30.125091
+     ],
+     [
+      78.36321,
+      30.122603
+     ],
+     [
+      78.367889,
+      30.119711
+     ],
+     [
+      78.371495,
+      30.118304
+     ],
+     [
+      78.37343,
+      30.118167
+     ],
+     [
+      78.374378,
+      30.119131
+     ],
+     [
+      78.376154,
+      30.118794
+     ],
+     [
+      78.376793,
+      30.119713
+     ],
+     [
+      78.3764,
+      30.120266
+     ],
+     [
+      78.377166,
+      30.120326
+     ],
+     [
+      78.379253,
+      30.121595
+     ],
+     [
+      78.379988,
+      30.12238
+     ],
+     [
+      78.380344,
+      30.123387
+     ],
+     [
+      78.381808,
+      30.122721
+     ],
+     [
+      78.387313,
+      30.123581
+     ],
+     [
+      78.387893,
+      30.123121
+     ],
+     [
+      78.389333,
+      30.122802
+     ],
+     [
+      78.389918,
+      30.123243
+     ],
+     [
+      78.390544,
+      30.125454
+     ],
+     [
+      78.38995,
+      30.126345
+     ],
+     [
+      78.390751,
+      30.128386
+     ],
+     [
+      78.389181,
+      30.128123
+     ],
+     [
+      78.386331,
+      30.129896
+     ],
+     [
+      78.38563,
+      30.130748
+     ],
+     [
+      78.385808,
+      30.132807
+     ],
+     [
+      78.387944,
+      30.134752
+     ],
+     [
+      78.387807,
+      30.135059
+     ],
+     [
+      78.387256,
+      30.13449
+     ],
+     [
+      78.386918,
+      30.134553
+     ],
+     [
+      78.387697,
+      30.135775
+     ],
+     [
+      78.387566,
+      30.136552
+     ],
+     [
+      78.389164,
+      30.137857
+     ],
+     [
+      78.389994,
+      30.137578
+     ],
+     [
+      78.389545,
+      30.136775
+     ],
+     [
+      78.388627,
+      30.13725
+     ],
+     [
+      78.387117,
+      30.140075
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:11:58+00:00"
+   },
+   "30.1407,78.3880>30.1240,78.3290:road": {
+    "minutes": 23.8,
+    "km": 12.35,
+    "geometry": [
+     [
+      78.387117,
+      30.140075
+     ],
+     [
+      78.388627,
+      30.13725
+     ],
+     [
+      78.389545,
+      30.136775
+     ],
+     [
+      78.389994,
+      30.137578
+     ],
+     [
+      78.389164,
+      30.137857
+     ],
+     [
+      78.387566,
+      30.136552
+     ],
+     [
+      78.387697,
+      30.135775
+     ],
+     [
+      78.386918,
+      30.134553
+     ],
+     [
+      78.387256,
+      30.13449
+     ],
+     [
+      78.387807,
+      30.135059
+     ],
+     [
+      78.387944,
+      30.134752
+     ],
+     [
+      78.385808,
+      30.132807
+     ],
+     [
+      78.38563,
+      30.130748
+     ],
+     [
+      78.386331,
+      30.129896
+     ],
+     [
+      78.389181,
+      30.128123
+     ],
+     [
+      78.390751,
+      30.128386
+     ],
+     [
+      78.38995,
+      30.126345
+     ],
+     [
+      78.390544,
+      30.125454
+     ],
+     [
+      78.389918,
+      30.123243
+     ],
+     [
+      78.389333,
+      30.122802
+     ],
+     [
+      78.387893,
+      30.123121
+     ],
+     [
+      78.387313,
+      30.123581
+     ],
+     [
+      78.38209,
+      30.122717
+     ],
+     [
+      78.380344,
+      30.123387
+     ],
+     [
+      78.379988,
+      30.12238
+     ],
+     [
+      78.379253,
+      30.121595
+     ],
+     [
+      78.377166,
+      30.120326
+     ],
+     [
+      78.3764,
+      30.120266
+     ],
+     [
+      78.376793,
+      30.119713
+     ],
+     [
+      78.376154,
+      30.118794
+     ],
+     [
+      78.374378,
+      30.119131
+     ],
+     [
+      78.37343,
+      30.118167
+     ],
+     [
+      78.371495,
+      30.118304
+     ],
+     [
+      78.367889,
+      30.119711
+     ],
+     [
+      78.36321,
+      30.122603
+     ],
+     [
+      78.360756,
+      30.125091
+     ],
+     [
+      78.359902,
+      30.125252
+     ],
+     [
+      78.359718,
+      30.125734
+     ],
+     [
+      78.357973,
+      30.126489
+     ],
+     [
+      78.356108,
+      30.127809
+     ],
+     [
+      78.356,
+      30.128647
+     ],
+     [
+      78.354226,
+      30.128896
+     ],
+     [
+      78.350096,
+      30.130438
+     ],
+     [
+      78.350263,
+      30.129694
+     ],
+     [
+      78.354042,
+      30.128211
+     ],
+     [
+      78.353172,
+      30.125689
+     ],
+     [
+      78.352455,
+      30.125745
+     ],
+     [
+      78.350984,
+      30.126599
+     ],
+     [
+      78.350406,
+      30.126541
+     ],
+     [
+      78.350335,
+      30.127217
+     ],
+     [
+      78.349111,
+      30.127422
+     ],
+     [
+      78.346563,
+      30.129247
+     ],
+     [
+      78.344161,
+      30.132172
+     ],
+     [
+      78.340861,
+      30.133719
+     ],
+     [
+      78.339498,
+      30.134067
+     ],
+     [
+      78.333288,
+      30.132621
+     ],
+     [
+      78.332156,
+      30.13202
+     ],
+     [
+      78.331773,
+      30.131261
+     ],
+     [
+      78.33169,
+      30.128385
+     ],
+     [
+      78.331309,
+      30.126822
+     ],
+     [
+      78.33062,
+      30.124996
+     ],
+     [
+      78.330152,
+      30.124777
+     ],
+     [
+      78.330418,
+      30.124564
+     ],
+     [
+      78.330165,
+      30.124143
+     ],
+     [
+      78.32915,
+      30.123637
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:12:00+00:00"
+   },
+   "30.1240,78.3290>30.1405,78.3350:road": {
+    "minutes": 15.7,
+    "km": 7.11,
+    "geometry": [
+     [
+      78.32915,
+      30.123637
+     ],
+     [
+      78.329614,
+      30.123755
+     ],
+     [
+      78.330165,
+      30.124143
+     ],
+     [
+      78.330418,
+      30.124564
+     ],
+     [
+      78.330152,
+      30.124777
+     ],
+     [
+      78.330358,
+      30.12507
+     ],
+     [
+      78.33062,
+      30.124996
+     ],
+     [
+      78.330704,
+      30.125524
+     ],
+     [
+      78.331309,
+      30.126822
+     ],
+     [
+      78.33169,
+      30.128385
+     ],
+     [
+      78.331773,
+      30.131261
+     ],
+     [
+      78.332156,
+      30.13202
+     ],
+     [
+      78.333288,
+      30.132621
+     ],
+     [
+      78.334853,
+      30.132842
+     ],
+     [
+      78.335915,
+      30.133334
+     ],
+     [
+      78.336462,
+      30.133348
+     ],
+     [
+      78.339498,
+      30.134067
+     ],
+     [
+      78.340861,
+      30.133719
+     ],
+     [
+      78.344161,
+      30.132172
+     ],
+     [
+      78.344193,
+      30.131889
+     ],
+     [
+      78.344813,
+      30.131518
+     ],
+     [
+      78.345073,
+      30.131011
+     ],
+     [
+      78.346812,
+      30.129046
+     ],
+     [
+      78.347893,
+      30.12841
+     ],
+     [
+      78.349111,
+      30.127422
+     ],
+     [
+      78.350335,
+      30.127217
+     ],
+     [
+      78.350532,
+      30.126891
+     ],
+     [
+      78.350406,
+      30.126541
+     ],
+     [
+      78.350984,
+      30.126599
+     ],
+     [
+      78.352455,
+      30.125745
+     ],
+     [
+      78.353172,
+      30.125689
+     ],
+     [
+      78.354037,
+      30.12815
+     ],
+     [
+      78.353976,
+      30.128331
+     ],
+     [
+      78.350263,
+      30.129694
+     ],
+     [
+      78.350016,
+      30.129987
+     ],
+     [
+      78.350052,
+      30.130422
+     ],
+     [
+      78.350733,
+      30.130148
+     ],
+     [
+      78.351042,
+      30.13022
+     ],
+     [
+      78.350464,
+      30.130569
+     ],
+     [
+      78.349856,
+      30.131443
+     ],
+     [
+      78.348709,
+      30.1322
+     ],
+     [
+      78.347784,
+      30.132026
+     ],
+     [
+      78.347362,
+      30.132181
+     ],
+     [
+      78.346223,
+      30.133177
+     ],
+     [
+      78.345389,
+      30.133674
+     ],
+     [
+      78.344874,
+      30.134274
+     ],
+     [
+      78.34372,
+      30.134913
+     ],
+     [
+      78.342922,
+      30.135632
+     ],
+     [
+      78.341733,
+      30.136062
+     ],
+     [
+      78.341492,
+      30.136397
+     ],
+     [
+      78.340392,
+      30.137146
+     ],
+     [
+      78.339857,
+      30.138013
+     ],
+     [
+      78.339145,
+      30.137945
+     ],
+     [
+      78.338702,
+      30.138163
+     ],
+     [
+      78.338438,
+      30.137816
+     ],
+     [
+      78.337952,
+      30.138637
+     ],
+     [
+      78.338747,
+      30.138568
+     ],
+     [
+      78.33915,
+      30.138821
+     ],
+     [
+      78.339163,
+      30.139083
+     ],
+     [
+      78.339868,
+      30.139491
+     ],
+     [
+      78.339898,
+      30.13986
+     ],
+     [
+      78.341071,
+      30.140972
+     ],
+     [
+      78.341128,
+      30.141672
+     ],
+     [
+      78.340959,
+      30.141615
+     ],
+     [
+      78.340778,
+      30.141098
+     ],
+     [
+      78.339652,
+      30.140364
+     ],
+     [
+      78.33927,
+      30.139894
+     ],
+     [
+      78.33904,
+      30.139828
+     ],
+     [
+      78.338455,
+      30.140021
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:12:02+00:00"
+   },
+   "30.1405,78.3350>30.1158,78.3150:road": {
+    "minutes": 19.4,
+    "km": 9.33,
+    "geometry": [
+     [
+      78.338455,
+      30.140021
+     ],
+     [
+      78.33927,
+      30.139894
+     ],
+     [
+      78.341128,
+      30.141672
+     ],
+     [
+      78.341071,
+      30.140972
+     ],
+     [
+      78.339898,
+      30.13986
+     ],
+     [
+      78.339868,
+      30.139491
+     ],
+     [
+      78.338747,
+      30.138568
+     ],
+     [
+      78.337952,
+      30.138637
+     ],
+     [
+      78.338438,
+      30.137816
+     ],
+     [
+      78.338662,
+      30.138158
+     ],
+     [
+      78.339857,
+      30.138013
+     ],
+     [
+      78.340392,
+      30.137146
+     ],
+     [
+      78.341733,
+      30.136062
+     ],
+     [
+      78.342922,
+      30.135632
+     ],
+     [
+      78.347362,
+      30.132181
+     ],
+     [
+      78.348709,
+      30.1322
+     ],
+     [
+      78.349856,
+      30.131443
+     ],
+     [
+      78.351042,
+      30.13022
+     ],
+     [
+      78.350052,
+      30.130422
+     ],
+     [
+      78.350263,
+      30.129694
+     ],
+     [
+      78.353976,
+      30.128331
+     ],
+     [
+      78.353172,
+      30.125689
+     ],
+     [
+      78.352455,
+      30.125745
+     ],
+     [
+      78.350984,
+      30.126599
+     ],
+     [
+      78.350406,
+      30.126541
+     ],
+     [
+      78.350335,
+      30.127217
+     ],
+     [
+      78.349111,
+      30.127422
+     ],
+     [
+      78.346563,
+      30.129247
+     ],
+     [
+      78.344161,
+      30.132172
+     ],
+     [
+      78.34258,
+      30.13298
+     ],
+     [
+      78.339498,
+      30.134067
+     ],
+     [
+      78.335915,
+      30.133334
+     ],
+     [
+      78.333442,
+      30.13242
+     ],
+     [
+      78.332434,
+      30.131664
+     ],
+     [
+      78.332116,
+      30.131044
+     ],
+     [
+      78.332198,
+      30.126025
+     ],
+     [
+      78.331578,
+      30.123958
+     ],
+     [
+      78.330053,
+      30.122418
+     ],
+     [
+      78.329383,
+      30.12198
+     ],
+     [
+      78.328666,
+      30.122114
+     ],
+     [
+      78.328214,
+      30.123276
+     ],
+     [
+      78.327983,
+      30.123258
+     ],
+     [
+      78.327701,
+      30.122992
+     ],
+     [
+      78.325176,
+      30.122742
+     ],
+     [
+      78.322853,
+      30.12215
+     ],
+     [
+      78.316866,
+      30.121348
+     ],
+     [
+      78.316311,
+      30.120994
+     ],
+     [
+      78.317078,
+      30.11925
+     ],
+     [
+      78.317046,
+      30.118458
+     ],
+     [
+      78.315165,
+      30.117076
+     ],
+     [
+      78.314817,
+      30.115805
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:12:04+00:00"
+   },
+   "30.1158,78.3150>30.1036,78.2963:road": {
+    "minutes": 18.2,
+    "km": 13.11,
+    "geometry": [
+     [
+      78.314817,
+      30.115805
+     ],
+     [
+      78.31493,
+      30.114895
+     ],
+     [
+      78.314455,
+      30.113826
+     ],
+     [
+      78.31501,
+      30.112388
+     ],
+     [
+      78.315587,
+      30.111797
+     ],
+     [
+      78.315968,
+      30.109645
+     ],
+     [
+      78.315382,
+      30.109597
+     ],
+     [
+      78.314313,
+      30.10879
+     ],
+     [
+      78.31353,
+      30.105509
+     ],
+     [
+      78.314265,
+      30.103401
+     ],
+     [
+      78.313879,
+      30.103288
+     ],
+     [
+      78.313119,
+      30.103806
+     ],
+     [
+      78.313391,
+      30.101118
+     ],
+     [
+      78.313788,
+      30.100385
+     ],
+     [
+      78.314647,
+      30.100267
+     ],
+     [
+      78.31322,
+      30.09979
+     ],
+     [
+      78.312558,
+      30.098966
+     ],
+     [
+      78.312265,
+      30.099095
+     ],
+     [
+      78.310749,
+      30.09783
+     ],
+     [
+      78.310651,
+      30.096987
+     ],
+     [
+      78.309757,
+      30.096939
+     ],
+     [
+      78.31001,
+      30.096571
+     ],
+     [
+      78.30986,
+      30.095656
+     ],
+     [
+      78.308425,
+      30.096163
+     ],
+     [
+      78.307566,
+      30.095497
+     ],
+     [
+      78.307534,
+      30.094984
+     ],
+     [
+      78.307055,
+      30.094761
+     ],
+     [
+      78.307733,
+      30.094479
+     ],
+     [
+      78.306684,
+      30.093186
+     ],
+     [
+      78.307365,
+      30.09213
+     ],
+     [
+      78.304201,
+      30.091872
+     ],
+     [
+      78.303773,
+      30.091714
+     ],
+     [
+      78.303748,
+      30.091153
+     ],
+     [
+      78.300648,
+      30.090689
+     ],
+     [
+      78.30102,
+      30.08989
+     ],
+     [
+      78.301619,
+      30.089937
+     ],
+     [
+      78.302412,
+      30.089501
+     ],
+     [
+      78.301064,
+      30.089261
+     ],
+     [
+      78.300856,
+      30.08852
+     ],
+     [
+      78.301178,
+      30.08792
+     ],
+     [
+      78.302834,
+      30.087304
+     ],
+     [
+      78.3003,
+      30.08707
+     ],
+     [
+      78.29981,
+      30.0873
+     ],
+     [
+      78.29925,
+      30.08672
+     ],
+     [
+      78.29883,
+      30.08678
+     ],
+     [
+      78.29831,
+      30.08598
+     ],
+     [
+      78.296895,
+      30.085595
+     ],
+     [
+      78.297788,
+      30.084884
+     ],
+     [
+      78.299225,
+      30.08447
+     ],
+     [
+      78.299937,
+      30.084933
+     ],
+     [
+      78.299974,
+      30.084584
+     ],
+     [
+      78.299228,
+      30.083827
+     ],
+     [
+      78.298061,
+      30.084006
+     ],
+     [
+      78.29753,
+      30.08294
+     ],
+     [
+      78.295735,
+      30.083309
+     ],
+     [
+      78.295426,
+      30.083118
+     ],
+     [
+      78.295054,
+      30.078964
+     ],
+     [
+      78.295495,
+      30.076767
+     ],
+     [
+      78.294968,
+      30.076774
+     ],
+     [
+      78.293935,
+      30.077824
+     ],
+     [
+      78.292941,
+      30.07661
+     ],
+     [
+      78.293477,
+      30.076122
+     ],
+     [
+      78.293051,
+      30.07598
+     ],
+     [
+      78.29202,
+      30.07633
+     ],
+     [
+      78.289824,
+      30.073591
+     ],
+     [
+      78.2859,
+      30.075249
+     ],
+     [
+      78.28867,
+      30.080726
+     ],
+     [
+      78.288817,
+      30.084198
+     ],
+     [
+      78.288234,
+      30.094388
+     ],
+     [
+      78.287861,
+      30.095144
+     ],
+     [
+      78.286255,
+      30.096373
+     ],
+     [
+      78.289498,
+      30.100721
+     ],
+     [
+      78.295569,
+      30.103249
+     ],
+     [
+      78.296944,
+      30.104156
+     ],
+     [
+      78.296274,
+      30.10363
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:12:28+00:00"
+   },
+   "30.1036,78.2963>30.1240,78.3290:road": {
+    "minutes": 22.2,
+    "km": 12.65,
+    "geometry": [
+     [
+      78.296274,
+      30.10363
+     ],
+     [
+      78.296003,
+      30.103495
+     ],
+     [
+      78.29686,
+      30.104224
+     ],
+     [
+      78.298294,
+      30.106524
+     ],
+     [
+      78.299951,
+      30.107731
+     ],
+     [
+      78.300846,
+      30.107979
+     ],
+     [
+      78.302657,
+      30.109694
+     ],
+     [
+      78.303284,
+      30.116081
+     ],
+     [
+      78.305099,
+      30.118382
+     ],
+     [
+      78.307516,
+      30.120718
+     ],
+     [
+      78.311155,
+      30.123366
+     ],
+     [
+      78.314175,
+      30.124806
+     ],
+     [
+      78.31543,
+      30.12593
+     ],
+     [
+      78.318275,
+      30.126584
+     ],
+     [
+      78.320146,
+      30.127978
+     ],
+     [
+      78.320665,
+      30.127576
+     ],
+     [
+      78.323708,
+      30.12851
+     ],
+     [
+      78.324346,
+      30.129667
+     ],
+     [
+      78.323884,
+      30.131159
+     ],
+     [
+      78.324743,
+      30.131601
+     ],
+     [
+      78.324795,
+      30.13265
+     ],
+     [
+      78.325986,
+      30.133223
+     ],
+     [
+      78.327189,
+      30.132604
+     ],
+     [
+      78.328321,
+      30.133049
+     ],
+     [
+      78.3285,
+      30.133638
+     ],
+     [
+      78.330662,
+      30.134515
+     ],
+     [
+      78.331271,
+      30.136301
+     ],
+     [
+      78.332274,
+      30.135629
+     ],
+     [
+      78.333527,
+      30.135804
+     ],
+     [
+      78.338037,
+      30.137072
+     ],
+     [
+      78.338599,
+      30.138136
+     ],
+     [
+      78.339814,
+      30.138037
+     ],
+     [
+      78.340392,
+      30.137146
+     ],
+     [
+      78.341733,
+      30.136062
+     ],
+     [
+      78.342922,
+      30.135632
+     ],
+     [
+      78.347362,
+      30.132181
+     ],
+     [
+      78.348587,
+      30.132235
+     ],
+     [
+      78.349677,
+      30.131586
+     ],
+     [
+      78.351042,
+      30.13022
+     ],
+     [
+      78.350052,
+      30.130422
+     ],
+     [
+      78.350263,
+      30.129694
+     ],
+     [
+      78.354036,
+      30.128254
+     ],
+     [
+      78.353172,
+      30.125689
+     ],
+     [
+      78.352455,
+      30.125745
+     ],
+     [
+      78.350984,
+      30.126599
+     ],
+     [
+      78.350406,
+      30.126541
+     ],
+     [
+      78.350335,
+      30.127217
+     ],
+     [
+      78.349111,
+      30.127422
+     ],
+     [
+      78.346563,
+      30.129247
+     ],
+     [
+      78.344161,
+      30.132172
+     ],
+     [
+      78.340861,
+      30.133719
+     ],
+     [
+      78.339498,
+      30.134067
+     ],
+     [
+      78.333288,
+      30.132621
+     ],
+     [
+      78.332156,
+      30.13202
+     ],
+     [
+      78.331773,
+      30.131261
+     ],
+     [
+      78.33169,
+      30.128385
+     ],
+     [
+      78.331309,
+      30.126822
+     ],
+     [
+      78.33062,
+      30.124996
+     ],
+     [
+      78.330152,
+      30.124777
+     ],
+     [
+      78.330418,
+      30.124564
+     ],
+     [
+      78.330165,
+      30.124143
+     ],
+     [
+      78.32915,
+      30.123637
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:12:07+00:00"
+   },
+   "30.1240,78.3290>30.1158,78.3150:road": {
+    "minutes": 5.8,
+    "km": 1.98,
+    "geometry": [
+     [
+      78.32915,
+      30.123637
+     ],
+     [
+      78.328214,
+      30.123276
+     ],
+     [
+      78.327857,
+      30.123214
+     ],
+     [
+      78.327701,
+      30.122992
+     ],
+     [
+      78.327426,
+      30.123095
+     ],
+     [
+      78.326631,
+      30.122979
+     ],
+     [
+      78.325176,
+      30.122742
+     ],
+     [
+      78.322853,
+      30.12215
+     ],
+     [
+      78.319445,
+      30.121834
+     ],
+     [
+      78.316866,
+      30.121348
+     ],
+     [
+      78.316661,
+      30.121247
+     ],
+     [
+      78.316311,
+      30.120994
+     ],
+     [
+      78.316498,
+      30.120173
+     ],
+     [
+      78.317078,
+      30.11925
+     ],
+     [
+      78.317155,
+      30.118914
+     ],
+     [
+      78.317046,
+      30.118458
+     ],
+     [
+      78.316896,
+      30.118249
+     ],
+     [
+      78.315824,
+      30.117618
+     ],
+     [
+      78.315165,
+      30.117076
+     ],
+     [
+      78.314817,
+      30.115805
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:12:19+00:00"
+   },
+   "30.1036,78.2963>30.1086,78.2952:road": {
+    "minutes": 1.4,
+    "km": 0.97,
+    "geometry": [
+     [
+      78.296274,
+      30.10363
+     ],
+     [
+      78.29608,
+      30.1035
+     ],
+     [
+      78.296003,
+      30.103495
+     ],
+     [
+      78.296047,
+      30.103579
+     ],
+     [
+      78.29655,
+      30.103932
+     ],
+     [
+      78.29686,
+      30.104224
+     ],
+     [
+      78.29726,
+      30.104861
+     ],
+     [
+      78.297577,
+      30.105576
+     ],
+     [
+      78.298187,
+      30.106407
+     ],
+     [
+      78.298294,
+      30.106524
+     ],
+     [
+      78.298446,
+      30.106608
+     ],
+     [
+      78.298646,
+      30.10682
+     ],
+     [
+      78.297783,
+      30.107619
+     ],
+     [
+      78.296719,
+      30.10873
+     ],
+     [
+      78.295798,
+      30.108073
+     ],
+     [
+      78.295159,
+      30.10856
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:12:30+00:00"
+   },
+   "30.1086,78.2952>28.6676,77.2280:road": {
+    "minutes": 188.4,
+    "km": 240.44,
+    "geometry": [
+     [
+      78.295159,
+      30.10856
+     ],
+     [
+      78.285215,
+      30.115725
+     ],
+     [
+      78.242636,
+      30.064753
+     ],
+     [
+      78.214524,
+      30.04792
+     ],
+     [
+      78.171169,
+      29.951363
+     ],
+     [
+      78.099108,
+      29.916869
+     ],
+     [
+      78.090751,
+      29.892627
+     ],
+     [
+      78.023429,
+      29.82902
+     ],
+     [
+      78.053596,
+      29.80463
+     ],
+     [
+      77.990928,
+      29.693588
+     ],
+     [
+      78.007251,
+      29.648149
+     ],
+     [
+      78.001058,
+      29.641012
+     ],
+     [
+      77.942523,
+      29.630347
+     ],
+     [
+      77.900547,
+      29.639008
+     ],
+     [
+      77.872218,
+      29.662237
+     ],
+     [
+      77.843958,
+      29.658145
+     ],
+     [
+      77.732359,
+      29.531535
+     ],
+     [
+      77.680449,
+      29.528254
+     ],
+     [
+      77.650309,
+      29.503562
+     ],
+     [
+      77.63678,
+      29.468429
+     ],
+     [
+      77.59988,
+      29.467547
+     ],
+     [
+      77.572335,
+      29.481737
+     ],
+     [
+      77.410317,
+      29.471613
+     ],
+     [
+      77.416628,
+      29.464145
+     ],
+     [
+      77.402296,
+      29.3961
+     ],
+     [
+      77.378669,
+      29.35354
+     ],
+     [
+      77.272832,
+      29.025061
+     ],
+     [
+      77.254767,
+      29.007568
+     ],
+     [
+      77.260682,
+      28.982278
+     ],
+     [
+      77.246088,
+      28.884604
+     ],
+     [
+      77.281509,
+      28.768806
+     ],
+     [
+      77.261163,
+      28.740638
+     ],
+     [
+      77.256566,
+      28.671559
+     ],
+     [
+      77.227386,
+      28.667486
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:12:32+00:00"
+   }
+  },
+  "weather": [
+   {
+    "lat": 30.1227,
+    "lon": 78.3271,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T13:12:08+00:00",
+    "hours": {}
+   },
+   {
+    "lat": 29.9099,
+    "lon": 78.1604,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T13:12:33+00:00",
+    "hours": {}
+   }
+  ],
+  "alternatives": [],
+  "road_factors": {},
+  "snapshot_at": "2026-12-09T13:11:56+00:00"
+ },
+ "labels": [
+  {
+   "rule_id": "closed_on_arrival",
+   "stop_id": "r1s6",
+   "why": "Beatles Ashram closes 16:00"
+  },
+  {
+   "rule_id": "booking_needed",
+   "stop_id": "r1s3",
+   "why": "Rafting slots"
+  },
+  {
+   "rule_id": "missed_departure",
+   "stop_id": "r2s6",
+   "why": "Last Volvo 18:15; reach ISBT ~18:35"
+  },
+  {
+   "rule_id": "over_budget",
+   "stop_id": null,
+   "day_index": 1,
+   "why": "Cabs and rafting push the total past ₹4,500"
+  },
+  {
+   "rule_id": "meal_gap",
+   "stop_id": null,
+   "day_index": 0,
+   "why": "Lunch ends 13:30, dinner 20:00"
+  },
+  {
+   "rule_id": "meal_gap",
+   "stop_id": null,
+   "day_index": 1,
+   "why": "No dinner before the bus"
+  }
+ ]
+}

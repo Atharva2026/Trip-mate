@@ -1,0 +1,24 @@
+# Render Blueprint: one Docker web service that runs the API and serves the
+# built web app (see Dockerfile). In Render: New > Blueprint > pick this repo.
+# Render asks for the values marked `sync: false` when the Blueprint is created.
+services:
+  - type: web
+    name: tripmate-rehearsal
+    runtime: docker
+    plan: free
+    region: singapore # same region as the Postgres database
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL # Postgres connection string (Render's internal URL if the DB is on Render)
+        sync: false
+      - key: GROQ_API_KEY # optional: without it the app uses its built-in parser
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LANGSMITH_TRACING
+        value: "false"
+      - key: TRIPMATE_USER_AGENT
+        value: TripMateRehearsal/0.2 (open-source trip simulator)

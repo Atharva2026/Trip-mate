@@ -1,0 +1,1838 @@
+{
+ "plan": {
+  "id": "sample-hampi",
+  "title": "Hampi ruins weekend",
+  "destination": "Hampi",
+  "origin": "Bengaluru",
+  "start_date": "2026-12-19",
+  "tz_offset_min": 330,
+  "party_size": 4,
+  "budget_pp": 4000.0,
+  "travellers": [],
+  "days": [
+   {
+    "index": 0,
+    "date": "2026-12-19",
+    "wake_time": "06:00",
+    "stops": [
+     {
+      "id": "h1s1",
+      "name": "Hosapete Junction (overnight train from Bengaluru)",
+      "category": "transit",
+      "place": {
+       "name": "Hosapete Junction",
+       "lat": 15.2689,
+       "lon": 76.3909,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Hosapete Junction (15.2689, 76.3909), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "booking",
+         "label": "Weekend sleeper berths from Bengaluru fill up; check availability on IRCTC",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "06:30",
+      "duration_min": 20,
+      "cost_pp": 500.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": true,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h1s2",
+      "name": "Breakfast at Mango Tree Restaurant",
+      "category": "meal",
+      "place": {
+       "name": "Mango Tree Restaurant",
+       "lat": 15.3345,
+       "lon": 76.459,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 07:30-21:30",
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Mango Tree Restaurant (15.3345, 76.4590), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 07:30-21:30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "07:30",
+      "duration_min": 45,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h1s3",
+      "name": "Hampi Bazaar",
+      "category": "market",
+      "place": {
+       "name": "Hampi Bazaar",
+       "lat": 15.336,
+       "lon": 76.462,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:00-21:00",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Hampi Bazaar (15.3360, 76.4620), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:00-21:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "08:30",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h1s4",
+      "name": "Vittala Temple",
+      "category": "monument",
+      "place": {
+       "name": "Vittala Temple",
+       "lat": 15.3423,
+       "lon": 76.4755,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:30-17:30",
+       "entry_fee": 40.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Vittala Temple (15.3423, 76.4755), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:30-17:30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹40",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "10:00",
+      "duration_min": 120,
+      "cost_pp": 40.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h1s5",
+      "name": "Lunch at Mango Tree Restaurant",
+      "category": "meal",
+      "place": {
+       "name": "Mango Tree Restaurant",
+       "lat": 15.3345,
+       "lon": 76.459,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 07:30-21:30",
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Mango Tree Restaurant (15.3345, 76.4590), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 07:30-21:30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "12:30",
+      "duration_min": 60,
+      "cost_pp": 250.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h1s6",
+      "name": "Virupaksha Temple",
+      "category": "temple",
+      "place": {
+       "name": "Virupaksha Temple",
+       "lat": 15.3352,
+       "lon": 76.4587,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 06:00-13:00,17:00-21:00",
+       "entry_fee": 2.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Virupaksha Temple (15.3352, 76.4587), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 06:00-13:00,17:00-21:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹2",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "14:00",
+      "duration_min": 60,
+      "cost_pp": 2.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h1s7",
+      "name": "Lotus Mahal",
+      "category": "monument",
+      "place": {
+       "name": "Lotus Mahal",
+       "lat": 15.3197,
+       "lon": 76.4697,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 08:30-17:30",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Lotus Mahal (15.3197, 76.4697), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 08:30-17:30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "15:30",
+      "duration_min": 90,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h1s8",
+      "name": "Sunset at Hemakuta Hill",
+      "category": "viewpoint",
+      "place": {
+       "name": "Hemakuta Hill",
+       "lat": 15.3343,
+       "lon": 76.46,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Hemakuta Hill (15.3343, 76.4600), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "17:30",
+      "duration_min": 45,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": "sunset",
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h1s9",
+      "name": "Dinner at Mango Tree Restaurant",
+      "category": "meal",
+      "place": {
+       "name": "Mango Tree Restaurant",
+       "lat": 15.3345,
+       "lon": 76.459,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 07:30-21:30",
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Mango Tree Restaurant (15.3345, 76.4590), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 07:30-21:30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "19:30",
+      "duration_min": 60,
+      "cost_pp": 300.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 100.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 60.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 60.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 60.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 60.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 700.0,
+    "note": null
+   },
+   {
+    "index": 1,
+    "date": "2026-12-20",
+    "wake_time": "05:45",
+    "stops": [
+     {
+      "id": "h2s1",
+      "name": "Sunrise at Matanga Hill",
+      "category": "trek",
+      "place": {
+       "name": "Matanga Hill",
+       "lat": 15.3378,
+       "lon": 76.465,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Matanga Hill (15.3378, 76.4650), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "06:15",
+      "duration_min": 75,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": "sunrise",
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h2s2",
+      "name": "Breakfast at Mango Tree Restaurant",
+      "category": "meal",
+      "place": {
+       "name": "Mango Tree Restaurant",
+       "lat": 15.3345,
+       "lon": 76.459,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 07:30-21:30",
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Mango Tree Restaurant (15.3345, 76.4590), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 07:30-21:30",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "08:30",
+      "duration_min": 45,
+      "cost_pp": 150.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "h2s3",
+      "name": "Hosapete Junction (train to Bengaluru)",
+      "category": "transit",
+      "place": {
+       "name": "Hosapete Junction",
+       "lat": 15.2689,
+       "lon": 76.3909,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Hosapete Junction (15.2689, 76.3909), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "11:00",
+      "duration_min": 30,
+      "cost_pp": 500.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 100.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 0.0,
+    "note": null
+   }
+  ],
+  "version": 1,
+  "source_type": "sample",
+  "notes": []
+ },
+ "world": {
+  "routes": {
+   "15.2689,76.3909>15.3345,76.4590:road": {
+    "minutes": 13.4,
+    "km": 11.97,
+    "geometry": [
+     [
+      76.390895,
+      15.268913
+     ],
+     [
+      76.390898,
+      15.273205
+     ],
+     [
+      76.395401,
+      15.276078
+     ],
+     [
+      76.405498,
+      15.277843
+     ],
+     [
+      76.407445,
+      15.27926
+     ],
+     [
+      76.410339,
+      15.279015
+     ],
+     [
+      76.417154,
+      15.281439
+     ],
+     [
+      76.425692,
+      15.283176
+     ],
+     [
+      76.435431,
+      15.288239
+     ],
+     [
+      76.443426,
+      15.294739
+     ],
+     [
+      76.445724,
+      15.298398
+     ],
+     [
+      76.448865,
+      15.301057
+     ],
+     [
+      76.447738,
+      15.306532
+     ],
+     [
+      76.450947,
+      15.312971
+     ],
+     [
+      76.452253,
+      15.317784
+     ],
+     [
+      76.451362,
+      15.321617
+     ],
+     [
+      76.453143,
+      15.322723
+     ],
+     [
+      76.456557,
+      15.327026
+     ],
+     [
+      76.456791,
+      15.33311
+     ],
+     [
+      76.458842,
+      15.3335
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:11:46+00:00"
+   },
+   "15.3360,76.4620>15.3423,76.4755:road": {
+    "minutes": 24.0,
+    "km": 22.8,
+    "geometry": [
+     [
+      76.462054,
+      15.334574
+     ],
+     [
+      76.460197,
+      15.328798
+     ],
+     [
+      76.459745,
+      15.325588
+     ],
+     [
+      76.460204,
+      15.323289
+     ],
+     [
+      76.461858,
+      15.322309
+     ],
+     [
+      76.464217,
+      15.316063
+     ],
+     [
+      76.467902,
+      15.314194
+     ],
+     [
+      76.473704,
+      15.31279
+     ],
+     [
+      76.474947,
+      15.308206
+     ],
+     [
+      76.4778,
+      15.313579
+     ],
+     [
+      76.482627,
+      15.319396
+     ],
+     [
+      76.486825,
+      15.321639
+     ],
+     [
+      76.492764,
+      15.323576
+     ],
+     [
+      76.495488,
+      15.325682
+     ],
+     [
+      76.500714,
+      15.324704
+     ],
+     [
+      76.501735,
+      15.323614
+     ],
+     [
+      76.503739,
+      15.323582
+     ],
+     [
+      76.506071,
+      15.326107
+     ],
+     [
+      76.512994,
+      15.329334
+     ],
+     [
+      76.515601,
+      15.3313
+     ],
+     [
+      76.517714,
+      15.333123
+     ],
+     [
+      76.519476,
+      15.337138
+     ],
+     [
+      76.525789,
+      15.342822
+     ],
+     [
+      76.526952,
+      15.345758
+     ],
+     [
+      76.531285,
+      15.351406
+     ],
+     [
+      76.531466,
+      15.352443
+     ],
+     [
+      76.529957,
+      15.354279
+     ],
+     [
+      76.525757,
+      15.354826
+     ],
+     [
+      76.524093,
+      15.356399
+     ],
+     [
+      76.519622,
+      15.358334
+     ],
+     [
+      76.517821,
+      15.358066
+     ],
+     [
+      76.516401,
+      15.356939
+     ],
+     [
+      76.514651,
+      15.356967
+     ],
+     [
+      76.512352,
+      15.361277
+     ],
+     [
+      76.51247,
+      15.363689
+     ],
+     [
+      76.509099,
+      15.364237
+     ],
+     [
+      76.501729,
+      15.367862
+     ],
+     [
+      76.498497,
+      15.363384
+     ],
+     [
+      76.496442,
+      15.362105
+     ],
+     [
+      76.491689,
+      15.35425
+     ],
+     [
+      76.480707,
+      15.358614
+     ],
+     [
+      76.476402,
+      15.358462
+     ],
+     [
+      76.473515,
+      15.353512
+     ],
+     [
+      76.469246,
+      15.351878
+     ],
+     [
+      76.468398,
+      15.350053
+     ],
+     [
+      76.466112,
+      15.348485
+     ],
+     [
+      76.466229,
+      15.346719
+     ],
+     [
+      76.46943,
+      15.34568
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:11:47+00:00"
+   },
+   "15.3423,76.4755>15.3345,76.4590:road": {
+    "minutes": 25.7,
+    "km": 23.48,
+    "geometry": [
+     [
+      76.46943,
+      15.34568
+     ],
+     [
+      76.466229,
+      15.346719
+     ],
+     [
+      76.466112,
+      15.348485
+     ],
+     [
+      76.468398,
+      15.350053
+     ],
+     [
+      76.469246,
+      15.351878
+     ],
+     [
+      76.473515,
+      15.353512
+     ],
+     [
+      76.476402,
+      15.358462
+     ],
+     [
+      76.480707,
+      15.358614
+     ],
+     [
+      76.491689,
+      15.35425
+     ],
+     [
+      76.496442,
+      15.362105
+     ],
+     [
+      76.498497,
+      15.363384
+     ],
+     [
+      76.501729,
+      15.367862
+     ],
+     [
+      76.509099,
+      15.364237
+     ],
+     [
+      76.51247,
+      15.363689
+     ],
+     [
+      76.512352,
+      15.361277
+     ],
+     [
+      76.514651,
+      15.356967
+     ],
+     [
+      76.516401,
+      15.356939
+     ],
+     [
+      76.517821,
+      15.358066
+     ],
+     [
+      76.519622,
+      15.358334
+     ],
+     [
+      76.524093,
+      15.356399
+     ],
+     [
+      76.525757,
+      15.354826
+     ],
+     [
+      76.529957,
+      15.354279
+     ],
+     [
+      76.530614,
+      15.352933
+     ],
+     [
+      76.531556,
+      15.35255
+     ],
+     [
+      76.526952,
+      15.345758
+     ],
+     [
+      76.525789,
+      15.342822
+     ],
+     [
+      76.519476,
+      15.337138
+     ],
+     [
+      76.517714,
+      15.333123
+     ],
+     [
+      76.515601,
+      15.3313
+     ],
+     [
+      76.512994,
+      15.329334
+     ],
+     [
+      76.506071,
+      15.326107
+     ],
+     [
+      76.503739,
+      15.323582
+     ],
+     [
+      76.501735,
+      15.323614
+     ],
+     [
+      76.500714,
+      15.324704
+     ],
+     [
+      76.495488,
+      15.325682
+     ],
+     [
+      76.493171,
+      15.323614
+     ],
+     [
+      76.486825,
+      15.321639
+     ],
+     [
+      76.482627,
+      15.319396
+     ],
+     [
+      76.4778,
+      15.313579
+     ],
+     [
+      76.474874,
+      15.308125
+     ],
+     [
+      76.473704,
+      15.31279
+     ],
+     [
+      76.465668,
+      15.315014
+     ],
+     [
+      76.463786,
+      15.316495
+     ],
+     [
+      76.462097,
+      15.321838
+     ],
+     [
+      76.461129,
+      15.323204
+     ],
+     [
+      76.460252,
+      15.323204
+     ],
+     [
+      76.459804,
+      15.324751
+     ],
+     [
+      76.460197,
+      15.328798
+     ],
+     [
+      76.461161,
+      15.330642
+     ],
+     [
+      76.460681,
+      15.331417
+     ],
+     [
+      76.460229,
+      15.330753
+     ],
+     [
+      76.456625,
+      15.330851
+     ],
+     [
+      76.456898,
+      15.333265
+     ],
+     [
+      76.458842,
+      15.3335
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:11:49+00:00"
+   },
+   "15.3352,76.4587>15.3197,76.4697:road": {
+    "minutes": 8.3,
+    "km": 3.59,
+    "geometry": [
+     [
+      76.458736,
+      15.333498
+     ],
+     [
+      76.458377,
+      15.333124
+     ],
+     [
+      76.457634,
+      15.333161
+     ],
+     [
+      76.457259,
+      15.333441
+     ],
+     [
+      76.456898,
+      15.333265
+     ],
+     [
+      76.456568,
+      15.332651
+     ],
+     [
+      76.456453,
+      15.331925
+     ],
+     [
+      76.45666,
+      15.331424
+     ],
+     [
+      76.456625,
+      15.330851
+     ],
+     [
+      76.456704,
+      15.330718
+     ],
+     [
+      76.458399,
+      15.331046
+     ],
+     [
+      76.460229,
+      15.330753
+     ],
+     [
+      76.460681,
+      15.331417
+     ],
+     [
+      76.461036,
+      15.330892
+     ],
+     [
+      76.461171,
+      15.330587
+     ],
+     [
+      76.461009,
+      15.330006
+     ],
+     [
+      76.460478,
+      15.329707
+     ],
+     [
+      76.460197,
+      15.328798
+     ],
+     [
+      76.460061,
+      15.326433
+     ],
+     [
+      76.459745,
+      15.325588
+     ],
+     [
+      76.459804,
+      15.324751
+     ],
+     [
+      76.460252,
+      15.323204
+     ],
+     [
+      76.461129,
+      15.323204
+     ],
+     [
+      76.461858,
+      15.322309
+     ],
+     [
+      76.462524,
+      15.320516
+     ],
+     [
+      76.46261,
+      15.319479
+     ],
+     [
+      76.463105,
+      15.318488
+     ],
+     [
+      76.464978,
+      15.317852
+     ],
+     [
+      76.465285,
+      15.317937
+     ],
+     [
+      76.466265,
+      15.318938
+     ],
+     [
+      76.468163,
+      15.319001
+     ],
+     [
+      76.468722,
+      15.318628
+     ],
+     [
+      76.469647,
+      15.318504
+     ],
+     [
+      76.469863,
+      15.319668
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:11:51+00:00"
+   },
+   "15.3197,76.4697>15.3343,76.4600:road": {
+    "minutes": 8.3,
+    "km": 3.61,
+    "geometry": [
+     [
+      76.469863,
+      15.319668
+     ],
+     [
+      76.469647,
+      15.318504
+     ],
+     [
+      76.468722,
+      15.318628
+     ],
+     [
+      76.468163,
+      15.319001
+     ],
+     [
+      76.466265,
+      15.318938
+     ],
+     [
+      76.465285,
+      15.317937
+     ],
+     [
+      76.464978,
+      15.317852
+     ],
+     [
+      76.463105,
+      15.318488
+     ],
+     [
+      76.46261,
+      15.319479
+     ],
+     [
+      76.462524,
+      15.320516
+     ],
+     [
+      76.461858,
+      15.322309
+     ],
+     [
+      76.461129,
+      15.323204
+     ],
+     [
+      76.460252,
+      15.323204
+     ],
+     [
+      76.459804,
+      15.324751
+     ],
+     [
+      76.459745,
+      15.325588
+     ],
+     [
+      76.460061,
+      15.326433
+     ],
+     [
+      76.460197,
+      15.328798
+     ],
+     [
+      76.460478,
+      15.329707
+     ],
+     [
+      76.461009,
+      15.330006
+     ],
+     [
+      76.461171,
+      15.330587
+     ],
+     [
+      76.461036,
+      15.330892
+     ],
+     [
+      76.460681,
+      15.331417
+     ],
+     [
+      76.460229,
+      15.330753
+     ],
+     [
+      76.458399,
+      15.331046
+     ],
+     [
+      76.456704,
+      15.330718
+     ],
+     [
+      76.456625,
+      15.330851
+     ],
+     [
+      76.45666,
+      15.331424
+     ],
+     [
+      76.456453,
+      15.331925
+     ],
+     [
+      76.456568,
+      15.332651
+     ],
+     [
+      76.456898,
+      15.333265
+     ],
+     [
+      76.457259,
+      15.333441
+     ],
+     [
+      76.457634,
+      15.333161
+     ],
+     [
+      76.458377,
+      15.333124
+     ],
+     [
+      76.458842,
+      15.3335
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:11:52+00:00"
+   },
+   "15.3345,76.4590>15.2689,76.3909:road": {
+    "minutes": 13.4,
+    "km": 11.98,
+    "geometry": [
+     [
+      76.458842,
+      15.3335
+     ],
+     [
+      76.456791,
+      15.33311
+     ],
+     [
+      76.456557,
+      15.327026
+     ],
+     [
+      76.453143,
+      15.322723
+     ],
+     [
+      76.451362,
+      15.321617
+     ],
+     [
+      76.452253,
+      15.317784
+     ],
+     [
+      76.450947,
+      15.312971
+     ],
+     [
+      76.447738,
+      15.306532
+     ],
+     [
+      76.448865,
+      15.301057
+     ],
+     [
+      76.445835,
+      15.298468
+     ],
+     [
+      76.443426,
+      15.294739
+     ],
+     [
+      76.435431,
+      15.288239
+     ],
+     [
+      76.426338,
+      15.283278
+     ],
+     [
+      76.419118,
+      15.281372
+     ],
+     [
+      76.417154,
+      15.281439
+     ],
+     [
+      76.410154,
+      15.278969
+     ],
+     [
+      76.407445,
+      15.27926
+     ],
+     [
+      76.405654,
+      15.277821
+     ],
+     [
+      76.395715,
+      15.276124
+     ],
+     [
+      76.392784,
+      15.274751
+     ],
+     [
+      76.390686,
+      15.272798
+     ],
+     [
+      76.390895,
+      15.268913
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T13:11:55+00:00"
+   }
+  },
+  "weather": [
+   {
+    "lat": 15.3267,
+    "lon": 76.4549,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T13:11:53+00:00",
+    "hours": {
+     "2026-12-19T00:00": {
+      "precip_prob": 0.0,
+      "temp_c": 24.6
+     },
+     "2026-12-19T01:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.6
+     },
+     "2026-12-19T02:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.7
+     },
+     "2026-12-19T03:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.9
+     },
+     "2026-12-19T04:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.5
+     },
+     "2026-12-19T05:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.5
+     },
+     "2026-12-19T06:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.2
+     },
+     "2026-12-19T07:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.5
+     },
+     "2026-12-19T08:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.2
+     },
+     "2026-12-19T09:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.9
+     },
+     "2026-12-19T10:00": {
+      "precip_prob": 0.0,
+      "temp_c": 28.3
+     },
+     "2026-12-19T11:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.4
+     },
+     "2026-12-19T12:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.0
+     },
+     "2026-12-19T13:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.4
+     },
+     "2026-12-19T14:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.6
+     },
+     "2026-12-19T15:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.6
+     },
+     "2026-12-19T16:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.4
+     },
+     "2026-12-19T17:00": {
+      "precip_prob": 0.0,
+      "temp_c": 30.0
+     },
+     "2026-12-19T18:00": {
+      "precip_prob": 0.0,
+      "temp_c": 29.3
+     },
+     "2026-12-19T19:00": {
+      "precip_prob": 0.0,
+      "temp_c": 28.1
+     },
+     "2026-12-19T20:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.8
+     },
+     "2026-12-19T21:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.4
+     },
+     "2026-12-19T22:00": {
+      "precip_prob": 0.0,
+      "temp_c": 24.1
+     },
+     "2026-12-19T23:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.1
+     }
+    }
+   },
+   {
+    "lat": 15.3137,
+    "lon": 76.4383,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T13:11:56+00:00",
+    "hours": {
+     "2026-12-20T00:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.1
+     },
+     "2026-12-20T01:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.4
+     },
+     "2026-12-20T02:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.7
+     },
+     "2026-12-20T03:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.3
+     },
+     "2026-12-20T04:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.1
+     },
+     "2026-12-20T05:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.3
+     },
+     "2026-12-20T06:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.1
+     },
+     "2026-12-20T07:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.4
+     },
+     "2026-12-20T08:00": {
+      "precip_prob": 0.0,
+      "temp_c": 24.0
+     },
+     "2026-12-20T09:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.6
+     },
+     "2026-12-20T10:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.1
+     },
+     "2026-12-20T11:00": {
+      "precip_prob": 0.0,
+      "temp_c": 28.1
+     },
+     "2026-12-20T12:00": {
+      "precip_prob": 0.0,
+      "temp_c": 28.8
+     },
+     "2026-12-20T13:00": {
+      "precip_prob": 1.0,
+      "temp_c": 29.2
+     },
+     "2026-12-20T14:00": {
+      "precip_prob": 1.0,
+      "temp_c": 29.5
+     },
+     "2026-12-20T15:00": {
+      "precip_prob": 1.0,
+      "temp_c": 29.6
+     },
+     "2026-12-20T16:00": {
+      "precip_prob": 2.0,
+      "temp_c": 29.5
+     },
+     "2026-12-20T17:00": {
+      "precip_prob": 2.0,
+      "temp_c": 29.1
+     },
+     "2026-12-20T18:00": {
+      "precip_prob": 2.0,
+      "temp_c": 28.5
+     },
+     "2026-12-20T19:00": {
+      "precip_prob": 1.0,
+      "temp_c": 27.5
+     },
+     "2026-12-20T20:00": {
+      "precip_prob": 1.0,
+      "temp_c": 26.2
+     },
+     "2026-12-20T21:00": {
+      "precip_prob": 1.0,
+      "temp_c": 25.0
+     },
+     "2026-12-20T22:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.8
+     },
+     "2026-12-20T23:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.9
+     }
+    }
+   }
+  ],
+  "alternatives": [],
+  "road_factors": {},
+  "snapshot_at": "2026-12-09T13:11:45+00:00"
+ },
+ "labels": [
+  {
+   "rule_id": "closed_on_arrival",
+   "stop_id": "h1s6",
+   "why": "Virupaksha closes 13:00-17:00"
+  },
+  {
+   "rule_id": "meal_gap",
+   "stop_id": null,
+   "day_index": 0,
+   "why": "Lunch ends 13:30, dinner 19:30"
+  },
+  {
+   "rule_id": "booking_needed",
+   "stop_id": "h1s1",
+   "why": "Overnight train"
+  }
+ ]
+}

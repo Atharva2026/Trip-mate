@@ -1,0 +1,1518 @@
+{
+ "plan": {
+  "id": "sample-lonavala",
+  "title": "Lonavala day trip by local train",
+  "destination": "Lonavala",
+  "origin": "Pune",
+  "start_date": "2026-12-20",
+  "tz_offset_min": 330,
+  "party_size": 4,
+  "budget_pp": 1500.0,
+  "travellers": [],
+  "days": [
+   {
+    "index": 0,
+    "date": "2026-12-20",
+    "wake_time": "06:15",
+    "stops": [
+     {
+      "id": "l1s1",
+      "name": "Pune Junction",
+      "category": "transit",
+      "place": {
+       "name": "Pune Junction",
+       "lat": 18.5287,
+       "lon": 73.8741,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Pune Junction (18.5287, 73.8741), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "06:40",
+      "duration_min": 15,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     },
+     {
+      "id": "l1s2",
+      "name": "Lonavala Station",
+      "category": "transit",
+      "place": {
+       "name": "Lonavala Station",
+       "lat": 18.75,
+       "lon": 73.4078,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Lonavala Station (18.7500, 73.4078), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "08:30",
+      "duration_min": 15,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     },
+     {
+      "id": "l1s3",
+      "name": "Karla Caves",
+      "category": "cave",
+      "place": {
+       "name": "Karla Caves",
+       "lat": 18.7837,
+       "lon": 73.4712,
+       "osm_id": null,
+       "opening_hours": "Mo-Su 09:00-17:00",
+       "entry_fee": 25.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Karla Caves (18.7837, 73.4712), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "Mo-Su 09:00-17:00",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹25",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "09:00",
+      "duration_min": 120,
+      "cost_pp": 25.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "l1s4",
+      "name": "Lunch near Lonavala station",
+      "category": "meal",
+      "place": {
+       "name": "Restaurant near Lonavala station",
+       "lat": 18.752,
+       "lon": 73.409,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Restaurant near Lonavala station (18.7520, 73.4090), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "11:30",
+      "duration_min": 60,
+      "cost_pp": 300.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "l1s5",
+      "name": "Bhushi Dam",
+      "category": "sight",
+      "place": {
+       "name": "Bhushi Dam",
+       "lat": 18.7364,
+       "lon": 73.3988,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Bhushi Dam (18.7364, 73.3988), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "13:30",
+      "duration_min": 60,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "l1s6",
+      "name": "Vada pav and chai at Bhushi Dam",
+      "category": "meal",
+      "place": {
+       "name": "Stalls at Bhushi Dam",
+       "lat": 18.7368,
+       "lon": 73.3992,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Stalls at Bhushi Dam (18.7368, 73.3992), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "15:00",
+      "duration_min": 20,
+      "cost_pp": 60.0,
+      "flags": {
+       "outdoor": true,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "l1s7",
+      "name": "Sunset at Tiger's Point",
+      "category": "viewpoint",
+      "place": {
+       "name": "Tiger's Point",
+       "lat": 18.719,
+       "lon": 73.382,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": "ghat",
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Tiger's Point (18.7190, 73.3820), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "16:30",
+      "duration_min": 120,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": true,
+       "sun": "sunset",
+       "booking_needed": false,
+       "meal": false,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "l1s8",
+      "name": "Dinner near Lonavala station",
+      "category": "meal",
+      "place": {
+       "name": "Restaurant near Lonavala station",
+       "lat": 18.752,
+       "lon": 73.409,
+       "osm_id": null,
+       "opening_hours": null,
+       "entry_fee": null,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Restaurant near Lonavala station (18.7520, 73.4090), approximate",
+         "source": "sample plan",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": "18:50",
+      "duration_min": 40,
+      "cost_pp": 200.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": true,
+       "optional": true
+      },
+      "source_ref": null
+     },
+     {
+      "id": "l1s9",
+      "name": "Pune Junction",
+      "category": "transit",
+      "place": {
+       "name": "Pune Junction",
+       "lat": 18.5287,
+       "lon": 73.8741,
+       "osm_id": null,
+       "opening_hours": "24/7",
+       "entry_fee": 0.0,
+       "road_type": null,
+       "facts": [
+        {
+         "kind": "location",
+         "label": "Pune Junction (18.5287, 73.8741), approximate",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "opening_hours",
+         "label": "24/7",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        },
+        {
+         "kind": "price",
+         "label": "Entry ₹0",
+         "source": "TripMate curated layer (verify)",
+         "fetched_at": null,
+         "url": null
+        }
+       ],
+       "resolved": true
+      },
+      "planned_start": null,
+      "duration_min": 0,
+      "cost_pp": 0.0,
+      "flags": {
+       "outdoor": false,
+       "sun": null,
+       "booking_needed": false,
+       "meal": false,
+       "optional": false
+      },
+      "source_ref": null
+     }
+    ],
+    "legs": [
+     {
+      "mode": "train",
+      "fixed_departure": "07:00",
+      "departures": [
+       "07:00",
+       "08:05"
+      ],
+      "planned_minutes": null,
+      "cost_pp": 30.0,
+      "road_type": null,
+      "service": "Pune–Lonavala local",
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 120.0,
+      "road_type": "highway",
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 120.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 80.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "walk",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 0.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 120.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "cab",
+      "fixed_departure": null,
+      "departures": [],
+      "planned_minutes": null,
+      "cost_pp": 120.0,
+      "road_type": null,
+      "service": null,
+      "source_ref": null
+     },
+     {
+      "mode": "train",
+      "fixed_departure": "19:40",
+      "departures": [
+       "19:40",
+       "20:55"
+      ],
+      "planned_minutes": null,
+      "cost_pp": 30.0,
+      "road_type": null,
+      "service": "Lonavala–Pune local",
+      "source_ref": null
+     }
+    ],
+    "stay_cost_pp": 0.0,
+    "note": null
+   }
+  ],
+  "version": 1,
+  "source_type": "sample",
+  "notes": [
+   "A well-made plan: it should pass with a high score."
+  ]
+ },
+ "world": {
+  "routes": {
+   "18.7500,73.4078>18.7837,73.4712:road": {
+    "minutes": 12.3,
+    "km": 11.52,
+    "geometry": [
+     [
+      73.407821,
+      18.750045
+     ],
+     [
+      73.407268,
+      18.750275
+     ],
+     [
+      73.407152,
+      18.751034
+     ],
+     [
+      73.407869,
+      18.752764
+     ],
+     [
+      73.406628,
+      18.75449
+     ],
+     [
+      73.416596,
+      18.759388
+     ],
+     [
+      73.421201,
+      18.760842
+     ],
+     [
+      73.423666,
+      18.760771
+     ],
+     [
+      73.433428,
+      18.758886
+     ],
+     [
+      73.435144,
+      18.759099
+     ],
+     [
+      73.437226,
+      18.759879
+     ],
+     [
+      73.451761,
+      18.761878
+     ],
+     [
+      73.461376,
+      18.760213
+     ],
+     [
+      73.46515,
+      18.760758
+     ],
+     [
+      73.468497,
+      18.760014
+     ],
+     [
+      73.473524,
+      18.760311
+     ],
+     [
+      73.480246,
+      18.762484
+     ],
+     [
+      73.478392,
+      18.767383
+     ],
+     [
+      73.47674,
+      18.769531
+     ],
+     [
+      73.475361,
+      18.77071
+     ],
+     [
+      73.474999,
+      18.772186
+     ],
+     [
+      73.473912,
+      18.773434
+     ],
+     [
+      73.47266,
+      18.777239
+     ],
+     [
+      73.47098,
+      18.778705
+     ],
+     [
+      73.471258,
+      18.77907
+     ],
+     [
+      73.470767,
+      18.779575
+     ],
+     [
+      73.471929,
+      18.779567
+     ],
+     [
+      73.472404,
+      18.779999
+     ],
+     [
+      73.470333,
+      18.780485
+     ],
+     [
+      73.469454,
+      18.781873
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:08+00:00"
+   },
+   "18.7837,73.4712>18.7520,73.4090:road": {
+    "minutes": 11.9,
+    "km": 11.33,
+    "geometry": [
+     [
+      73.469454,
+      18.781873
+     ],
+     [
+      73.470333,
+      18.780485
+     ],
+     [
+      73.472404,
+      18.779999
+     ],
+     [
+      73.471929,
+      18.779567
+     ],
+     [
+      73.470767,
+      18.779575
+     ],
+     [
+      73.471258,
+      18.77907
+     ],
+     [
+      73.47098,
+      18.778705
+     ],
+     [
+      73.47266,
+      18.777239
+     ],
+     [
+      73.473912,
+      18.773434
+     ],
+     [
+      73.474999,
+      18.772186
+     ],
+     [
+      73.475361,
+      18.77071
+     ],
+     [
+      73.47674,
+      18.769531
+     ],
+     [
+      73.478392,
+      18.767383
+     ],
+     [
+      73.48032,
+      18.762417
+     ],
+     [
+      73.473529,
+      18.760235
+     ],
+     [
+      73.468494,
+      18.759937
+     ],
+     [
+      73.465152,
+      18.760686
+     ],
+     [
+      73.461372,
+      18.760141
+     ],
+     [
+      73.451764,
+      18.761806
+     ],
+     [
+      73.437243,
+      18.759798
+     ],
+     [
+      73.435167,
+      18.759013
+     ],
+     [
+      73.433409,
+      18.758802
+     ],
+     [
+      73.423666,
+      18.760771
+     ],
+     [
+      73.421201,
+      18.760842
+     ],
+     [
+      73.416596,
+      18.759388
+     ],
+     [
+      73.40665,
+      18.75446
+     ],
+     [
+      73.407864,
+      18.752547
+     ],
+     [
+      73.409013,
+      18.752026
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:09+00:00"
+   },
+   "18.7520,73.4090>18.7364,73.3988:road": {
+    "minutes": 33.5,
+    "km": 37.55,
+    "geometry": [
+     [
+      73.409013,
+      18.752026
+     ],
+     [
+      73.407864,
+      18.752547
+     ],
+     [
+      73.40665,
+      18.75446
+     ],
+     [
+      73.404693,
+      18.753976
+     ],
+     [
+      73.401403,
+      18.754318
+     ],
+     [
+      73.391317,
+      18.759653
+     ],
+     [
+      73.387565,
+      18.760276
+     ],
+     [
+      73.383208,
+      18.759679
+     ],
+     [
+      73.380999,
+      18.760205
+     ],
+     [
+      73.377742,
+      18.757569
+     ],
+     [
+      73.375605,
+      18.758284
+     ],
+     [
+      73.371938,
+      18.757389
+     ],
+     [
+      73.368423,
+      18.763037
+     ],
+     [
+      73.367912,
+      18.76765
+     ],
+     [
+      73.366415,
+      18.770697
+     ],
+     [
+      73.365021,
+      18.770487
+     ],
+     [
+      73.364801,
+      18.772819
+     ],
+     [
+      73.359783,
+      18.766157
+     ],
+     [
+      73.356365,
+      18.764319
+     ],
+     [
+      73.35526,
+      18.762506
+     ],
+     [
+      73.354004,
+      18.76211
+     ],
+     [
+      73.352639,
+      18.763051
+     ],
+     [
+      73.352231,
+      18.762235
+     ],
+     [
+      73.3515,
+      18.762281
+     ],
+     [
+      73.351217,
+      18.765053
+     ],
+     [
+      73.351846,
+      18.764372
+     ],
+     [
+      73.352825,
+      18.764898
+     ],
+     [
+      73.352822,
+      18.770562
+     ],
+     [
+      73.353707,
+      18.769901
+     ],
+     [
+      73.35447,
+      18.771295
+     ],
+     [
+      73.353192,
+      18.777801
+     ],
+     [
+      73.352357,
+      18.777958
+     ],
+     [
+      73.35235,
+      18.781655
+     ],
+     [
+      73.349,
+      18.785076
+     ],
+     [
+      73.344818,
+      18.784802
+     ],
+     [
+      73.34073,
+      18.787403
+     ],
+     [
+      73.33945,
+      18.790951
+     ],
+     [
+      73.328798,
+      18.796772
+     ],
+     [
+      73.324275,
+      18.800919
+     ],
+     [
+      73.321006,
+      18.800177
+     ],
+     [
+      73.317401,
+      18.800259
+     ],
+     [
+      73.314226,
+      18.798756
+     ],
+     [
+      73.309505,
+      18.798796
+     ],
+     [
+      73.305907,
+      18.799862
+     ],
+     [
+      73.302625,
+      18.799923
+     ],
+     [
+      73.300947,
+      18.798874
+     ],
+     [
+      73.295228,
+      18.7998
+     ],
+     [
+      73.293318,
+      18.798849
+     ],
+     [
+      73.29229,
+      18.79537
+     ],
+     [
+      73.284613,
+      18.792503
+     ],
+     [
+      73.282752,
+      18.793764
+     ],
+     [
+      73.280426,
+      18.793062
+     ],
+     [
+      73.282743,
+      18.799482
+     ],
+     [
+      73.282349,
+      18.804512
+     ],
+     [
+      73.283787,
+      18.805585
+     ],
+     [
+      73.286274,
+      18.79981
+     ],
+     [
+      73.290265,
+      18.794669
+     ],
+     [
+      73.309783,
+      18.787281
+     ],
+     [
+      73.311503,
+      18.785575
+     ],
+     [
+      73.31453,
+      18.780549
+     ],
+     [
+      73.319716,
+      18.777143
+     ],
+     [
+      73.322412,
+      18.77307
+     ],
+     [
+      73.324727,
+      18.772277
+     ],
+     [
+      73.329843,
+      18.772875
+     ],
+     [
+      73.333163,
+      18.77165
+     ],
+     [
+      73.336579,
+      18.769372
+     ],
+     [
+      73.362007,
+      18.745323
+     ],
+     [
+      73.366839,
+      18.741769
+     ],
+     [
+      73.38368,
+      18.73536
+     ],
+     [
+      73.398803,
+      18.73523
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:13+00:00"
+   },
+   "18.7368,73.3992>18.7190,73.3820:road": {
+    "minutes": 36.1,
+    "km": 31.25,
+    "geometry": [
+     [
+      73.399204,
+      18.735231
+     ],
+     [
+      73.418248,
+      18.734226
+     ],
+     [
+      73.437151,
+      18.735223
+     ],
+     [
+      73.445234,
+      18.73347
+     ],
+     [
+      73.468758,
+      18.741175
+     ],
+     [
+      73.501204,
+      18.747027
+     ],
+     [
+      73.481841,
+      18.743992
+     ],
+     [
+      73.482396,
+      18.7558
+     ],
+     [
+      73.48203,
+      18.757397
+     ],
+     [
+      73.480801,
+      18.75873
+     ],
+     [
+      73.48032,
+      18.762417
+     ],
+     [
+      73.473529,
+      18.760235
+     ],
+     [
+      73.468494,
+      18.759937
+     ],
+     [
+      73.465152,
+      18.760686
+     ],
+     [
+      73.461372,
+      18.760141
+     ],
+     [
+      73.451764,
+      18.761806
+     ],
+     [
+      73.433409,
+      18.758802
+     ],
+     [
+      73.421201,
+      18.760842
+     ],
+     [
+      73.416596,
+      18.759388
+     ],
+     [
+      73.406374,
+      18.754334
+     ],
+     [
+      73.404373,
+      18.753984
+     ],
+     [
+      73.403245,
+      18.75172
+     ],
+     [
+      73.404519,
+      18.751059
+     ],
+     [
+      73.403978,
+      18.74982
+     ],
+     [
+      73.399717,
+      18.748541
+     ],
+     [
+      73.398794,
+      18.747374
+     ],
+     [
+      73.409477,
+      18.737946
+     ],
+     [
+      73.409515,
+      18.736941
+     ],
+     [
+      73.407378,
+      18.733927
+     ],
+     [
+      73.403761,
+      18.732689
+     ],
+     [
+      73.402029,
+      18.733053
+     ],
+     [
+      73.401692,
+      18.73012
+     ],
+     [
+      73.399298,
+      18.729988
+     ],
+     [
+      73.397022,
+      18.728722
+     ],
+     [
+      73.396386,
+      18.725919
+     ],
+     [
+      73.395045,
+      18.724561
+     ],
+     [
+      73.392053,
+      18.725165
+     ],
+     [
+      73.390403,
+      18.724732
+     ],
+     [
+      73.389495,
+      18.723176
+     ],
+     [
+      73.384453,
+      18.723442
+     ],
+     [
+      73.384819,
+      18.720942
+     ],
+     [
+      73.386654,
+      18.719545
+     ],
+     [
+      73.382654,
+      18.717579
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:15+00:00"
+   },
+   "18.7190,73.3820>18.7520,73.4090:road": {
+    "minutes": 13.8,
+    "km": 8.36,
+    "geometry": [
+     [
+      73.382654,
+      18.717579
+     ],
+     [
+      73.383821,
+      18.718053
+     ],
+     [
+      73.384261,
+      18.718622
+     ],
+     [
+      73.384866,
+      18.718635
+     ],
+     [
+      73.386654,
+      18.719545
+     ],
+     [
+      73.384819,
+      18.720942
+     ],
+     [
+      73.384453,
+      18.723442
+     ],
+     [
+      73.387116,
+      18.723071
+     ],
+     [
+      73.389495,
+      18.723176
+     ],
+     [
+      73.390153,
+      18.72359
+     ],
+     [
+      73.390403,
+      18.724732
+     ],
+     [
+      73.392053,
+      18.725165
+     ],
+     [
+      73.393853,
+      18.724517
+     ],
+     [
+      73.395045,
+      18.724561
+     ],
+     [
+      73.396386,
+      18.725919
+     ],
+     [
+      73.39663,
+      18.727974
+     ],
+     [
+      73.397022,
+      18.728722
+     ],
+     [
+      73.398538,
+      18.729114
+     ],
+     [
+      73.399298,
+      18.729988
+     ],
+     [
+      73.400884,
+      18.729869
+     ],
+     [
+      73.401692,
+      18.73012
+     ],
+     [
+      73.402011,
+      18.73071
+     ],
+     [
+      73.402029,
+      18.733053
+     ],
+     [
+      73.403761,
+      18.732689
+     ],
+     [
+      73.405623,
+      18.733107
+     ],
+     [
+      73.407465,
+      18.734012
+     ],
+     [
+      73.408663,
+      18.736358
+     ],
+     [
+      73.409443,
+      18.736846
+     ],
+     [
+      73.409735,
+      18.737695
+     ],
+     [
+      73.405162,
+      18.742128
+     ],
+     [
+      73.40459,
+      18.742324
+     ],
+     [
+      73.400905,
+      18.745874
+     ],
+     [
+      73.398794,
+      18.747374
+     ],
+     [
+      73.399717,
+      18.748541
+     ],
+     [
+      73.403978,
+      18.74982
+     ],
+     [
+      73.404519,
+      18.751059
+     ],
+     [
+      73.403245,
+      18.75172
+     ],
+     [
+      73.404293,
+      18.754016
+     ],
+     [
+      73.406628,
+      18.75449
+     ],
+     [
+      73.407864,
+      18.752547
+     ],
+     [
+      73.409013,
+      18.752026
+     ]
+    ],
+    "source": "OSRM (public demo)",
+    "fetched_at": "2026-12-09T14:35:16+00:00"
+   }
+  },
+  "weather": [
+   {
+    "lat": 18.6986,
+    "lon": 73.5139,
+    "source": "Open-Meteo",
+    "fetched_at": "2026-12-09T14:35:17+00:00",
+    "hours": {
+     "2026-12-20T00:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.8
+     },
+     "2026-12-20T01:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.1
+     },
+     "2026-12-20T02:00": {
+      "precip_prob": 0.0,
+      "temp_c": 19.4
+     },
+     "2026-12-20T03:00": {
+      "precip_prob": 0.0,
+      "temp_c": 18.9
+     },
+     "2026-12-20T04:00": {
+      "precip_prob": 0.0,
+      "temp_c": 18.6
+     },
+     "2026-12-20T05:00": {
+      "precip_prob": 0.0,
+      "temp_c": 18.8
+     },
+     "2026-12-20T06:00": {
+      "precip_prob": 0.0,
+      "temp_c": 19.6
+     },
+     "2026-12-20T07:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.9
+     },
+     "2026-12-20T08:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.5
+     },
+     "2026-12-20T09:00": {
+      "precip_prob": 0.0,
+      "temp_c": 24.2
+     },
+     "2026-12-20T10:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.6
+     },
+     "2026-12-20T11:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.6
+     },
+     "2026-12-20T12:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.1
+     },
+     "2026-12-20T13:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.3
+     },
+     "2026-12-20T14:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.3
+     },
+     "2026-12-20T15:00": {
+      "precip_prob": 0.0,
+      "temp_c": 27.2
+     },
+     "2026-12-20T16:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.9
+     },
+     "2026-12-20T17:00": {
+      "precip_prob": 0.0,
+      "temp_c": 26.4
+     },
+     "2026-12-20T18:00": {
+      "precip_prob": 0.0,
+      "temp_c": 25.8
+     },
+     "2026-12-20T19:00": {
+      "precip_prob": 0.0,
+      "temp_c": 24.8
+     },
+     "2026-12-20T20:00": {
+      "precip_prob": 0.0,
+      "temp_c": 23.7
+     },
+     "2026-12-20T21:00": {
+      "precip_prob": 0.0,
+      "temp_c": 22.6
+     },
+     "2026-12-20T22:00": {
+      "precip_prob": 0.0,
+      "temp_c": 21.5
+     },
+     "2026-12-20T23:00": {
+      "precip_prob": 0.0,
+      "temp_c": 20.7
+     }
+    }
+   }
+  ],
+  "alternatives": [],
+  "road_factors": {},
+  "snapshot_at": "2026-12-09T14:35:07+00:00"
+ },
+ "labels": []
+}

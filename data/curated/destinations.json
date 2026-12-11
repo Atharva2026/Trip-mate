@@ -1,0 +1,108 @@
+{
+  "_about": "TripMate curated layer (seed). Facts here are hand-entered from public sources and marked 'verify'; coordinates are approximate. Extend toward the top 150 student destinations. Fields: road_type is the dominant road type to reach places in the area; ghat_factor overrides the engine's default for that area.",
+  "_version": "2026-12-09",
+  "destinations": [
+    {
+      "id": "gokarna", "name": "Gokarna", "state": "Karnataka", "aliases": ["gokarna", "gokarn", "om beach"],
+      "center": [14.5410, 74.3190], "nearest_rail": "Gokarna Road (GOK)", "road_type": "village",
+      "typical": {"stay_pp": 800, "meal": 300, "cab_pp_per_km": 6},
+      "places": [
+        {"name": "Mahabaleshwar Temple", "aliases": ["mahabaleshwar temple", "mahabaleshwara temple", "atmalinga"], "category": "temple", "lat": 14.5433, "lon": 74.3175, "opening_hours": "Mo-Su 06:00-12:30,17:00-20:00", "entry_fee": 0, "note": "Dress code for the inner sanctum"},
+        {"name": "Gokarna Main Beach", "aliases": ["gokarna beach", "main beach"], "category": "beach", "lat": 14.5519, "lon": 74.3109, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Kudle Beach", "aliases": ["kudle", "kudle beach"], "category": "beach", "lat": 14.5284, "lon": 74.3159, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Om Beach", "aliases": ["om beach"], "category": "beach", "lat": 14.5191, "lon": 74.3254, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Half Moon Beach", "aliases": ["half moon beach"], "category": "beach", "lat": 14.5180, "lon": 74.3309, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Paradise Beach", "aliases": ["paradise beach"], "category": "beach", "lat": 14.5181, "lon": 74.3376, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Yana Caves", "aliases": ["yana", "yana caves", "yana rocks"], "category": "trek", "lat": 14.5896, "lon": 74.5670, "opening_hours": "Mo-Su 06:00-18:00", "entry_fee": 0, "outdoor": true, "road_type": "ghat"},
+        {"name": "Vibhooti Falls", "aliases": ["vibhooti falls", "vibhuti falls"], "category": "trek", "lat": 14.5984, "lon": 74.5514, "opening_hours": "Mo-Su 08:00-17:30", "entry_fee": 30, "outdoor": true, "road_type": "ghat"},
+        {"name": "Mirjan Fort", "aliases": ["mirjan fort", "mirjana fort"], "category": "fort", "lat": 14.4891, "lon": 74.4175, "opening_hours": "Mo-Su 08:00-17:30", "entry_fee": 0, "outdoor": true, "road_type": "highway"},
+        {"name": "Namaste Cafe", "aliases": ["namaste cafe"], "category": "meal", "lat": 14.5197, "lon": 74.3184, "opening_hours": "Mo-Su 08:00-23:00"},
+        {"name": "Prema Restaurant", "aliases": ["prema restaurant", "prema"], "category": "meal", "lat": 14.5440, "lon": 74.3168, "opening_hours": "Mo-Su 07:30-22:00"},
+        {"name": "Gokarna Bus Stand", "aliases": ["gokarna bus stand", "bus stand"], "category": "transit", "lat": 14.5462, "lon": 74.3192, "opening_hours": "24/7", "entry_fee": 0}
+      ],
+      "permits": [], "closures": []
+    },
+    {
+      "id": "hampi", "name": "Hampi", "state": "Karnataka", "aliases": ["hampi", "hospet", "hosapete"],
+      "center": [15.3350, 76.4600], "nearest_rail": "Hosapete Junction (HPT)", "road_type": "village",
+      "typical": {"stay_pp": 700, "meal": 250, "cab_pp_per_km": 8},
+      "places": [
+        {"name": "Virupaksha Temple", "aliases": ["virupaksha", "virupaksha temple"], "category": "temple", "lat": 15.3352, "lon": 76.4587, "opening_hours": "Mo-Su 06:00-13:00,17:00-21:00", "entry_fee": 2},
+        {"name": "Vittala Temple", "aliases": ["vittala temple", "vijaya vittala", "stone chariot"], "category": "monument", "lat": 15.3423, "lon": 76.4755, "opening_hours": "Mo-Su 08:30-17:30", "entry_fee": 40, "outdoor": true, "note": "ASI ticket, also valid for Lotus Mahal the same day"},
+        {"name": "Hemakuta Hill", "aliases": ["hemakuta", "hemakuta hill"], "category": "viewpoint", "lat": 15.3343, "lon": 76.4600, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Matanga Hill", "aliases": ["matanga", "matanga hill"], "category": "trek", "lat": 15.3378, "lon": 76.4650, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Lotus Mahal", "aliases": ["lotus mahal", "zenana enclosure"], "category": "monument", "lat": 15.3197, "lon": 76.4697, "opening_hours": "Mo-Su 08:30-17:30", "entry_fee": 0, "outdoor": true},
+        {"name": "Hampi Bazaar", "aliases": ["hampi bazaar", "hampi bazar"], "category": "market", "lat": 15.3360, "lon": 76.4620, "opening_hours": "Mo-Su 08:00-21:00", "entry_fee": 0},
+        {"name": "Mango Tree Restaurant", "aliases": ["mango tree"], "category": "meal", "lat": 15.3345, "lon": 76.4590, "opening_hours": "Mo-Su 07:30-21:30"},
+        {"name": "Hosapete Junction", "aliases": ["hospet junction", "hosapete junction", "hospet station"], "category": "transit", "lat": 15.2689, "lon": 76.3909, "opening_hours": "24/7", "entry_fee": 0}
+      ],
+      "permits": [], "closures": []
+    },
+    {
+      "id": "rishikesh", "name": "Rishikesh", "state": "Uttarakhand", "aliases": ["rishikesh"],
+      "center": [30.1150, 78.3100], "nearest_rail": "Yog Nagari Rishikesh (YNRK)", "road_type": "hill",
+      "typical": {"stay_pp": 600, "meal": 250, "cab_pp_per_km": 10},
+      "places": [
+        {"name": "Beatles Ashram", "aliases": ["beatles ashram", "chaurasi kutia"], "category": "sight", "lat": 30.1158, "lon": 78.3150, "opening_hours": "Mo-Su 10:00-16:00", "entry_fee": 150, "outdoor": true},
+        {"name": "Triveni Ghat", "aliases": ["triveni ghat", "ganga aarti"], "category": "sight", "lat": 30.1036, "lon": 78.2963, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Laxman Jhula", "aliases": ["laxman jhula", "lakshman jhula"], "category": "sight", "lat": 30.1255, "lon": 78.3301, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Neer Garh Waterfall", "aliases": ["neer garh", "neer waterfall", "neergarh"], "category": "trek", "lat": 30.1405, "lon": 78.3350, "opening_hours": "Mo-Su 08:00-17:00", "entry_fee": 30, "outdoor": true, "road_type": "hill"},
+        {"name": "Shivpuri Rafting Point", "aliases": ["shivpuri", "river rafting", "rafting"], "category": "activity", "lat": 30.1407, "lon": 78.3880, "opening_hours": "Mo-Su 08:00-16:00", "entry_fee": 600, "outdoor": true, "booking": "Rafting slots sell out on weekends; book with a licensed operator", "road_type": "hill"},
+        {"name": "Rishikesh ISBT", "aliases": ["rishikesh isbt", "rishikesh bus stand"], "category": "transit", "lat": 30.1086, "lon": 78.2952, "opening_hours": "24/7", "entry_fee": 0}
+      ],
+      "permits": [], "closures": []
+    },
+    {
+      "id": "pondicherry", "name": "Pondicherry", "state": "Puducherry", "aliases": ["pondicherry", "puducherry", "pondy", "auroville"],
+      "center": [11.9340, 79.8300], "nearest_rail": "Puducherry (PDY)", "road_type": "city",
+      "typical": {"stay_pp": 900, "meal": 350, "cab_pp_per_km": 8},
+      "places": [
+        {"name": "Sri Aurobindo Ashram", "aliases": ["aurobindo ashram", "sri aurobindo ashram"], "category": "sight", "lat": 11.9365, "lon": 79.8355, "opening_hours": "Mo-Su 08:00-12:00,14:00-18:00", "entry_fee": 0},
+        {"name": "Promenade Beach", "aliases": ["promenade beach", "rock beach"], "category": "beach", "lat": 11.9330, "lon": 79.8360, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Matrimandir", "aliases": ["matrimandir"], "category": "sight", "lat": 12.0072, "lon": 79.8106, "opening_hours": "Mo-Sa 09:00-12:00,14:00-16:00", "entry_fee": 0, "booking": "Inner chamber visits need a pass booked in advance at the Auroville Visitors Centre"},
+        {"name": "Auroville Visitors Centre", "aliases": ["auroville visitors centre", "auroville visitor center"], "category": "sight", "lat": 12.0068, "lon": 79.8120, "opening_hours": "Mo-Su 09:00-17:00", "entry_fee": 0},
+        {"name": "Chunnambar Boat House", "aliases": ["chunnambar", "paradise beach pondicherry"], "category": "activity", "lat": 11.8785, "lon": 79.8080, "opening_hours": "Mo-Su 09:00-17:00", "entry_fee": 300, "outdoor": true}
+      ],
+      "permits": [], "closures": []
+    },
+    {
+      "id": "lonavala", "name": "Lonavala", "state": "Maharashtra", "aliases": ["lonavala", "lonavla", "khandala"],
+      "center": [18.7500, 73.4070], "nearest_rail": "Lonavala (LNL)", "road_type": "ghat",
+      "typical": {"stay_pp": 900, "meal": 300, "cab_pp_per_km": 9},
+      "places": [
+        {"name": "Lonavala Station", "aliases": ["lonavala station", "lonavala railway station"], "category": "transit", "lat": 18.7500, "lon": 73.4078, "opening_hours": "24/7", "entry_fee": 0},
+        {"name": "Karla Caves", "aliases": ["karla caves", "karle caves"], "category": "cave", "lat": 18.7837, "lon": 73.4712, "opening_hours": "Mo-Su 09:00-17:00", "entry_fee": 25, "outdoor": true},
+        {"name": "Bhushi Dam", "aliases": ["bhushi dam"], "category": "sight", "lat": 18.7364, "lon": 73.3988, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true},
+        {"name": "Tiger's Point", "aliases": ["tiger point", "tigers point", "tiger's leap"], "category": "viewpoint", "lat": 18.7190, "lon": 73.3820, "opening_hours": "24/7", "entry_fee": 0, "outdoor": true, "road_type": "ghat"},
+        {"name": "Lohagad Fort", "aliases": ["lohagad"], "category": "fort", "lat": 18.7090, "lon": 73.4760, "opening_hours": "Mo-Su 08:00-18:00", "entry_fee": 0, "outdoor": true, "road_type": "ghat"},
+        {"name": "Pune Junction", "aliases": ["pune station", "pune junction", "pune railway station"], "category": "transit", "lat": 18.5287, "lon": 73.8741, "opening_hours": "24/7", "entry_fee": 0}
+      ],
+      "permits": [], "closures": []
+    },
+    {
+      "id": "manali", "name": "Manali", "state": "Himachal Pradesh", "aliases": ["manali", "solang", "rohtang"],
+      "center": [32.2432, 77.1892], "nearest_rail": "Joginder Nagar (JDNX), far; most arrive by overnight bus", "road_type": "hill",
+      "typical": {"stay_pp": 900, "meal": 300, "cab_pp_per_km": 12},
+      "places": [
+        {"name": "Rohtang Pass", "aliases": ["rohtang", "rohtang pass"], "category": "viewpoint", "lat": 32.3716, "lon": 77.2466, "opening_hours": "Mo,We-Su 06:00-17:00; Tu off", "outdoor": true, "road_type": "hill", "booking": "Online vehicle permit required (NGT); limited daily quota; closed on Tuesdays"},
+        {"name": "Hampta Pass Trek", "aliases": ["hampta", "hampta pass"], "category": "trek", "lat": 32.2600, "lon": 77.3600, "outdoor": true, "road_type": "hill", "booking": "Forest permit and a registered guide are required"},
+        {"name": "Hadimba Temple", "aliases": ["hadimba", "hidimba temple"], "category": "temple", "lat": 32.2486, "lon": 77.1806, "opening_hours": "Mo-Su 08:00-18:00", "entry_fee": 0}
+      ],
+      "permits": ["Rohtang Pass vehicle permit (NGT), Tuesday closure", "Hampta Pass forest permit"], "closures": ["Rohtang Pass usually closed from November to May (snow)"]
+    },
+    {"id": "goa", "name": "Goa", "state": "Goa", "aliases": ["goa", "panjim", "anjuna", "baga", "palolem"], "center": [15.4909, 73.8278], "nearest_rail": "Madgaon (MAO), Thivim (THVM)", "road_type": "city", "typical": {"stay_pp": 900, "meal": 400, "cab_pp_per_km": 15}, "places": [], "permits": [], "closures": []},
+    {"id": "mumbai", "name": "Mumbai", "state": "Maharashtra", "aliases": ["mumbai", "bombay"], "center": [19.0760, 72.8777], "nearest_rail": "Mumbai CSMT (CSMT)", "road_type": "city", "typical": {"stay_pp": 1500, "meal": 400, "cab_pp_per_km": 18}, "places": [], "permits": [], "closures": []},
+    {"id": "pune", "name": "Pune", "state": "Maharashtra", "aliases": ["pune", "poona"], "center": [18.5204, 73.8567], "nearest_rail": "Pune Junction (PUNE)", "road_type": "city", "typical": {"stay_pp": 1000, "meal": 300, "cab_pp_per_km": 15}, "places": [], "permits": [], "closures": []},
+    {"id": "udaipur", "name": "Udaipur", "state": "Rajasthan", "aliases": ["udaipur"], "center": [24.5854, 73.7125], "nearest_rail": "Udaipur City (UDZ)", "road_type": "city", "typical": {"stay_pp": 800, "meal": 300, "cab_pp_per_km": 12}, "places": [], "permits": [], "closures": []},
+    {"id": "jaipur", "name": "Jaipur", "state": "Rajasthan", "aliases": ["jaipur"], "center": [26.9124, 75.7873], "nearest_rail": "Jaipur Junction (JP)", "road_type": "city", "typical": {"stay_pp": 800, "meal": 300, "cab_pp_per_km": 12}, "places": [], "permits": [], "closures": []},
+    {"id": "varanasi", "name": "Varanasi", "state": "Uttar Pradesh", "aliases": ["varanasi", "banaras", "kashi"], "center": [25.3176, 82.9739], "nearest_rail": "Varanasi Junction (BSB)", "road_type": "city", "typical": {"stay_pp": 700, "meal": 250, "cab_pp_per_km": 12}, "places": [], "permits": [], "closures": []},
+    {"id": "coorg", "name": "Coorg", "state": "Karnataka", "aliases": ["coorg", "kodagu", "madikeri"], "center": [12.4244, 75.7382], "nearest_rail": "Mysuru Junction (MYS), about 120 km", "road_type": "ghat", "typical": {"stay_pp": 1200, "meal": 350, "cab_pp_per_km": 14}, "places": [], "permits": [], "closures": []},
+    {"id": "ooty", "name": "Ooty", "state": "Tamil Nadu", "aliases": ["ooty", "udhagamandalam"], "center": [11.4102, 76.6950], "nearest_rail": "Udagamandalam (UAM), Nilgiri Mountain Railway", "road_type": "ghat", "typical": {"stay_pp": 1100, "meal": 300, "cab_pp_per_km": 14}, "places": [], "permits": [], "closures": []},
+    {"id": "munnar", "name": "Munnar", "state": "Kerala", "aliases": ["munnar"], "center": [10.0889, 77.0595], "nearest_rail": "Aluva (AWY), about 110 km", "road_type": "ghat", "typical": {"stay_pp": 1100, "meal": 300, "cab_pp_per_km": 14}, "places": [], "permits": [], "closures": []},
+    {"id": "varkala", "name": "Varkala", "state": "Kerala", "aliases": ["varkala"], "center": [8.7379, 76.7163], "nearest_rail": "Varkala Sivagiri (VAK)", "road_type": "village", "typical": {"stay_pp": 900, "meal": 350, "cab_pp_per_km": 12}, "places": [], "permits": [], "closures": []},
+    {"id": "mcleodganj", "name": "McLeod Ganj", "state": "Himachal Pradesh", "aliases": ["mcleodganj", "mcleod ganj", "dharamshala", "triund"], "center": [32.2426, 76.3213], "nearest_rail": "Pathankot (PTK), about 90 km", "road_type": "hill", "typical": {"stay_pp": 700, "meal": 250, "cab_pp_per_km": 14}, "places": [], "permits": [], "closures": []},
+    {"id": "kasol", "name": "Kasol", "state": "Himachal Pradesh", "aliases": ["kasol", "kheerganga", "parvati valley"], "center": [32.0099, 77.3150], "nearest_rail": "None nearby; overnight bus to Bhuntar", "road_type": "hill", "typical": {"stay_pp": 600, "meal": 250, "cab_pp_per_km": 14}, "places": [], "permits": [], "closures": []},
+    {"id": "alibaug", "name": "Alibaug", "state": "Maharashtra", "aliases": ["alibaug", "alibag"], "center": [18.6414, 72.8722], "nearest_rail": "Pen (PEN), about 30 km; ferry from Gateway of India to Mandwa", "road_type": "village", "typical": {"stay_pp": 1200, "meal": 350, "cab_pp_per_km": 14}, "places": [], "permits": [], "closures": []},
+    {"id": "mahabaleshwar", "name": "Mahabaleshwar", "state": "Maharashtra", "aliases": ["mahabaleshwar", "panchgani"], "center": [17.9237, 73.6586], "nearest_rail": "Satara (STR), about 55 km", "road_type": "ghat", "typical": {"stay_pp": 1200, "meal": 300, "cab_pp_per_km": 14}, "places": [], "permits": [], "closures": []}
+  ]
+}

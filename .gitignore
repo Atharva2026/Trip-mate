@@ -219,3 +219,12 @@ __marimo__/
 
 # System Design Study Guide
 systemdesign.md
+
+# TripMate Rehearsal
+data/*.db
+data/*.db-*
+.pytest_cache/
+apps/web/node_modules/
+apps/web/dist/
+!apps/web/src/lib/
+infra/osrm/data/
