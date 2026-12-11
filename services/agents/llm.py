@@ -14,8 +14,12 @@ from typing import Any
 
 logger = logging.getLogger("tripmate.llm")
 
-PRIMARY = os.getenv("TRIPMATE_LLM_MODEL", "llama-3.3-70b-versatile")
-FALLBACK = os.getenv("TRIPMATE_LLM_FALLBACK", "llama-3.1-8b-instant")
+# Groq retired the Llama 3.x models in late 2026; override these if Groq retires these too.
+PRIMARY = os.getenv("TRIPMATE_LLM_MODEL", "openai/gpt-oss-120b")
+FALLBACK = os.getenv("TRIPMATE_LLM_FALLBACK", "openai/gpt-oss-20b")
+# gpt-oss models think before answering; "low" keeps that short so replies stay fast
+# and the thinking does not eat the max_tokens budget.
+REASONING_EFFORT = os.getenv("TRIPMATE_LLM_REASONING", "low")
 
 
 def available() -> bool:
@@ -25,7 +29,8 @@ def available() -> bool:
 def _client(model: str):
     from langchain_groq import ChatGroq
 
-    return ChatGroq(model=model, temperature=0.1, max_retries=1, timeout=45)
+    extra = {"reasoning_effort": REASONING_EFFORT} if "gpt-oss" in model and REASONING_EFFORT else {}
+    return ChatGroq(model=model, temperature=0.1, max_retries=1, timeout=45, **extra)
 
 
 def chat(system: str, user: str, *, max_tokens: int = 4000) -> str | None:
@@ -37,7 +42,9 @@ def chat(system: str, user: str, *, max_tokens: int = 4000) -> str | None:
     for model in (PRIMARY, FALLBACK):
         try:
             msg = _client(model).bind(max_tokens=max_tokens).invoke([SystemMessage(system), HumanMessage(user)])
-            return str(msg.content)
+            if str(msg.content).strip():
+                return str(msg.content)
+            logger.warning("llm %s returned an empty reply", model)
         except Exception as e:  # noqa: BLE001
             logger.warning("llm %s failed: %s", model, e)
     return None

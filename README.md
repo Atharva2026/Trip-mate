@@ -66,7 +66,7 @@ Put these in `.env` (all optional):
 
 | Variable | What it does |
 |---|---|
-| `GROQ_API_KEY` | LLM parsing and drafting (llama-3.3-70b, falling back to llama-3.1-8b). Without it, a heuristic parser is used. |
+| `GROQ_API_KEY` | LLM parsing and drafting (`openai/gpt-oss-120b`, falling back to `openai/gpt-oss-20b`; override with `TRIPMATE_LLM_MODEL` and `TRIPMATE_LLM_FALLBACK`). Without it, a heuristic parser is used. |
 | `JWT_SECRET` | Signs login tokens. Without it, a random secret is made per process and logins don't survive a restart. |
 | `DATABASE_URL` | Postgres. Leave empty for SQLite. |
 | `OSRM_URL` | Your own OSRM server. Defaults to the public demo, throttled to 1 request a second. |
