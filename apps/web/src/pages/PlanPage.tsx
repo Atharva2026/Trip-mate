@@ -37,6 +37,7 @@ import { fmtClock, fmtDate, fmtHHMM, inr, minutesOfDay } from "../lib/format";
 import { ScoreStamp, SEVERITY, SeverityMark } from "../components/Severity";
 import { GrowBar, SeverityBadge, Skeleton } from "../components/ui";
 import { ShareButton } from "./Squad";
+import { LoadFailed } from "./NotFound";
 
 function Progress({ plan, onDone }: { plan: PlanRow; onDone: () => void }) {
   const [steps, setSteps] = useState<[string, string][]>([]);
@@ -503,12 +504,7 @@ export function PlanPage() {
         ))}
       </div>
     );
-  if (plan.isError || !plan.data)
-    return (
-      <p className="p-8 text-red">
-        {(plan.error as Error)?.message ?? "Plan not found."}
-      </p>
-    );
+  if (plan.isError || !plan.data) return <LoadFailed error={plan.error} />;
   const p = plan.data;
   if (p.status === "parsing" || (p.status === "error" && !p.doc))
     return (

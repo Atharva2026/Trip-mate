@@ -17,12 +17,12 @@ export function DiffView({ diff }: { diff: DayDiff[] }) {
           <div className="mb-1.5 text-sm font-medium text-ink-2">
             Day {d.day_index + 1}, {fmtDate(d.date)}
           </div>
-          <div className="grid grid-cols-2 gap-3 text-sm">
+          <div className="grid gap-3 text-sm sm:grid-cols-2">
             {(["before", "after"] as const).map((side) => (
               <ol
                 key={side}
                 className={clsx(
-                  "space-y-1 rounded-lg p-2",
+                  "min-w-0 space-y-1 rounded-lg p-2",
                   side === "before"
                     ? "bg-paper-2/60"
                     : "bg-route/8 ring-1 ring-route/25",

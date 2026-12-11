@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../lib/api";
 import { TheaterView } from "./Theater";
+import { LoadFailed, PageLoading } from "./NotFound";
 
 export function SharedTheater() {
   const { token = "" } = useParams();
@@ -9,10 +10,8 @@ export function SharedTheater() {
     queryKey: ["share", token],
     queryFn: () => api.shared(token),
   });
-  if (q.isError)
-    return <p className="p-8 text-red">{(q.error as Error).message}</p>;
-  if (!q.data?.rehearsal)
-    return <p className="p-8 text-ink-3">Setting the stage</p>;
+  if (q.isError) return <LoadFailed error={q.error} what="shared trip" />;
+  if (!q.data?.rehearsal) return <PageLoading label="Setting the stage" />;
   return (
     <TheaterView
       r={q.data.rehearsal}

@@ -228,3 +228,7 @@ apps/web/node_modules/
 apps/web/dist/
 !apps/web/src/lib/
 infra/osrm/data/
+
+# macOS and build caches
+.DS_Store
+*.tsbuildinfo

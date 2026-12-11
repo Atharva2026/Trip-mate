@@ -1,5 +1,5 @@
 import { usePlaces } from "../lib/places";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -16,7 +16,6 @@ import { api, canEdit, type WhatIfChanges } from "../lib/api";
 import { useClock } from "../lib/clock";
 import type { Breakpoint, FixAll, PlanDoc, Rehearsal } from "../lib/types";
 import { clockFromT } from "../lib/format";
-import { TheaterMap } from "../components/TheaterMap";
 import { SkyClock } from "../components/SkyClock";
 import { Meters } from "../components/Meters";
 import { PlaybackBar } from "../components/PlaybackBar";
@@ -30,6 +29,12 @@ import { ScoreRing, Skeleton } from "../components/ui";
 import { hasChanges, NO_CHANGES, WhatIfPanel } from "../components/WhatIfPanel";
 import { DiffView } from "../components/DiffView";
 import { PostcardDialog } from "../components/Postcard";
+import { LoadFailed } from "./NotFound";
+
+// The map engine is the biggest download in the app; only this page needs it.
+const TheaterMap = lazy(() =>
+  import("../components/TheaterMap").then((m) => ({ default: m.TheaterMap })),
+);
 
 function useAnimationLoop() {
   const playing = useClock((s) => s.playing);
@@ -524,13 +529,15 @@ export function TheaterView({
           </div>
         </aside>
         <div className="order-1 h-[34dvh] min-h-0 sm:h-[45dvh] lg:order-2 lg:h-auto lg:flex-1">
-          <TheaterMap
-            r={shown}
-            t={t}
-            day={day}
-            selected={selected}
-            onSelect={pick}
-          />
+          <Suspense fallback={<Skeleton className="size-full rounded-none" />}>
+            <TheaterMap
+              r={shown}
+              t={t}
+              day={day}
+              selected={selected}
+              onSelect={pick}
+            />
+          </Suspense>
         </div>
       </div>
       <PlaybackBar r={shown} />
@@ -563,8 +570,7 @@ export function Theater() {
     queryFn: () => api.rehearsal(rid!),
     enabled: Boolean(rid),
   });
-  if (plan.isError)
-    return <p className="p-8 text-red">{(plan.error as Error).message}</p>;
+  if (plan.isError) return <LoadFailed error={plan.error} />;
   if (plan.data && plan.data.status === "parsing")
     return (
       <p className="p-8">

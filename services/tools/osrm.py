@@ -72,6 +72,24 @@ def _fetch_route(a: tuple[float, float], b: tuple[float, float], profile: str) -
     )
 
 
+def table_full(points: list[tuple[float, float]], profile: str = "driving") -> tuple[list[list[float | None]], list[list[float | None]]]:
+    """Duration (minutes) and distance (km) matrices between (lat, lon) points, in one request."""
+    coords = ";".join(f"{lon},{lat}" for lat, lon in points)
+    res = requests.get(
+        f"{osrm_base()}/table/v1/{profile}/{coords}",
+        params={"annotations": "duration,distance"},
+        headers={"User-Agent": USER_AGENT},
+        timeout=15,
+    )
+    res.raise_for_status()
+    data = res.json()
+    if data.get("code") != "Ok":
+        raise RuntimeError(f"OSRM table: {data.get('code')}")
+    mins = [[None if d is None else round(d / 60, 1) for d in row] for row in data["durations"]]
+    kms = [[None if d is None else round(d / 1000, 2) for d in row] for row in data["distances"]]
+    return mins, kms
+
+
 def table(points: list[tuple[float, float]], profile: str = "driving") -> list[list[float | None]]:
     """Duration matrix in minutes between (lat, lon) points."""
     coords = ";".join(f"{lon},{lat}" for lat, lon in points)

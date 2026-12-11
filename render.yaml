@@ -6,7 +6,7 @@ services:
     name: tripmate-rehearsal
     runtime: docker
     plan: free
-    region: singapore # same region as the Postgres database
+    region: singapore # pick the region nearest your users; if Postgres is elsewhere, use its External URL
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/health

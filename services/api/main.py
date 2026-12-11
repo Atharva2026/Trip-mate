@@ -37,10 +37,12 @@ from services.agents import graph as agent_graph  # noqa: E402
 from services.agents import learning  # noqa: E402
 from services.agents.live import replan  # noqa: E402
 from services.agents.repair_agent import propose_fixes, repair_graph  # noqa: E402
+from services.agents.resolver import add_pair_routes, upgrade_table_routes  # noqa: E402
 from services.core.rate_limit import RateLimitExceeded, check_rate_limit  # noqa: E402
 from services.engine.cli import load as load_sample  # noqa: E402
 from services.engine.models import Plan, RehearsalResult, Traveller, World  # noqa: E402
 from services.engine.rehearse import rehearse  # noqa: E402
+from services.engine.repair import _diff as repair_diff  # noqa: E402
 from services.engine.repair import fix_all  # noqa: E402
 from services.tools import curated  # noqa: E402
 
@@ -867,6 +869,9 @@ def _load_for_fix(rehearsal_id: str) -> tuple[dict, dict, Plan, World, Rehearsal
         raise HTTPException(409, "The plan changed since this rehearsal. Rehearse again first.")
     plan = _with_squad(_plan_from_row(row))
     world = _world(row)
+    # Score candidate fixes on real roads: a reorder or day move creates legs the plan never had.
+    if add_pair_routes(plan, world):
+        get_store().set_world(row["id"], world.model_dump(mode="json"))
     return reh, row, plan, world, rehearse(plan, world)
 
 
@@ -906,9 +911,8 @@ async def propose_fix_all(rehearsal_id: str, request: Request):
     fid = "fix_all_" + secrets.token_hex(5)
     doc = out.plan.model_dump(mode="json")
     doc["travellers"] = _plan_from_row(row).model_dump(mode="json")["travellers"]
-    diff = []
-    for a in out.applied:
-        diff.extend(a.diff)
+    # One before/after per day, from the plan as it is to the plan after every step.
+    diff = repair_diff(plan, res, out.plan, out.result)
     steps = [{"summary": a.summary, "operator": a.operator, "score_before": a.score_before, "score_after": a.score_after} for a in out.applied]
     get_store().save_fix(fix_id=fid, rehearsal_id=rehearsal_id, breakpoint_id="*", operator="fix_all",
                          summary=" ".join(s["summary"] for s in steps), diff=diff, score_gain=out.result.score - res.score, plan_doc=doc)
@@ -942,6 +946,11 @@ async def apply_fix(fix_id: str, request: Request):
             logger.info("repair thread not resumable (%s); applying stored fix", e)
     store.save_plan_doc(row["id"], {**doc, "id": row["id"]}, reason=f"fix: {fix['summary'][:120]}")
     store.set_fix_status(fix_id, "applied")
+    # New legs were timed from the route table; fetch their road shapes so the map follows the road.
+    fixed = store.get_plan(row["id"])
+    world = _world(fixed)
+    if await asyncio.to_thread(upgrade_table_routes, _plan_from_row(fixed), world):
+        store.set_world(row["id"], world.model_dump(mode="json"))
     _, saved, summary = await asyncio.to_thread(_rehearse_row, store.get_plan(row["id"]))
     return {"plan": _public_plan(store.get_plan(row["id"])), "rehearsal": {**saved, "summary": summary}}
 

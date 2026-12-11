@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { api, type LiveResult } from "../lib/api";
 import { fmtClock, fmtMinutes } from "../lib/format";
 import { SeverityMark } from "../components/Severity";
+import { LoadFailed } from "./NotFound";
 
 export function Live() {
   const { id = "" } = useParams();
@@ -46,6 +47,7 @@ export function Live() {
     );
   };
   const r: LiveResult | undefined = check.data;
+  if (plan.isError) return <LoadFailed error={plan.error} />;
   return (
     <div className="mx-auto flex min-h-[80dvh] max-w-md flex-col px-4 pt-4">
       <Link

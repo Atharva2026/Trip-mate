@@ -7,8 +7,8 @@ you'll be, then shows where it breaks and tests every fix before suggesting it.
 
 ```
 $ tripmate rehearse samples/gokarna.json
-Gokarna beach trek weekend  ·  v1  ·  Reality Score 13  ·  data confidence 100%
-red 3  amber 1  tip 2  ·  rehearsed in 3 ms
+Gokarna beach trek weekend  ·  v1  ·  Reality Score 15  ·  data confidence 100%
+red 3  amber 1  tip 1  ·  rehearsed in 3 ms
 
 Day 1 · Sat 12 Dec
    3:10 pm – 4:10 pm  Mahabaleshwar Temple
@@ -19,7 +19,7 @@ Day 2 · Sun 13 Dec
               takes 2 h 10 min; the plan allows 50 min. You arrive 9:50 am, not 8:50 am.
    ...
 
-$ tripmate rehearse samples/gokarna.json --fix-all     # Reality Score 13 → 90
+$ tripmate rehearse samples/gokarna.json --fix-all     # Reality Score 15 → 90
 ```
 
 ## What it does

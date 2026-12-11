@@ -15,9 +15,9 @@ import logging
 import os
 import re
 import time
-from typing import Callable
+from typing import Any, Callable
 
-from services.engine.models import HOURS_MATTER, Alternative, Evidence, Place, Plan, World, now_iso, route_key
+from services.engine.models import HOURS_MATTER, Alternative, Evidence, Place, Plan, RouteInfo, World, now_iso, route_key
 from services.engine.travel import haversine_km
 from services.tools import curated
 
@@ -141,6 +141,73 @@ def resolve_places(plan: Plan, dest: dict | None, emit: Emit = _noop) -> Plan:
     return plan
 
 
+TABLE_SOURCE = "OSRM table"
+MAX_TABLE_POINTS = 60
+
+
+def add_pair_routes(plan: Plan, world: World) -> int:
+    """Real driving times between every pair of the plan's stops, in one OSRM table request.
+
+    Fixes reorder stops and move them between days, which creates legs the plan never had.
+    Without this they would be scored on straight-line estimates, then fall apart once the
+    plan is re-routed. Legs the plan already has are left alone so its current score holds.
+    Returns how many routes were added (0 when offline or the request fails)."""
+    if offline():
+        return 0
+    current = {route_key(d.stops[i].place, d.stops[i + 1].place, "cab") for d in plan.days for i in range(len(d.stops) - 1)}
+    places: dict[str, Any] = {}
+    for d in plan.days:
+        for s in d.stops:
+            if s.place.lat is not None and s.place.lon is not None:
+                places.setdefault(f"{s.place.lat:.4f},{s.place.lon:.4f}", s.place)
+    pts = list(places.values())[:MAX_TABLE_POINTS]
+    missing = [(i, j) for i, a in enumerate(pts) for j, b in enumerate(pts)
+               if i != j and (k := route_key(a, b, "cab")) not in world.routes and k not in current]
+    if len(pts) < 2 or not missing:
+        return 0
+    try:
+        from services.tools.osrm import table_full
+
+        mins, kms = table_full([(p.lat, p.lon) for p in pts])
+    except Exception as e:  # noqa: BLE001
+        logger.info("route table failed: %s", e)
+        return 0
+    added, at = 0, now_iso()
+    for i, j in missing:
+        if mins[i][j] is None:
+            continue
+        a, b = pts[i], pts[j]
+        world.routes[route_key(a, b, "cab")] = RouteInfo(
+            minutes=mins[i][j], km=kms[i][j] or 0.0, geometry=[[a.lon, a.lat], [b.lon, b.lat]],
+            source=TABLE_SOURCE, fetched_at=at)
+        added += 1
+    return added
+
+
+def upgrade_table_routes(plan: Plan, world: World) -> int:
+    """Swap table-only routes on the plan's actual legs for full routes, so the map draws the road."""
+    if offline():
+        return 0
+    from services.tools.osrm import PUBLIC_DEMO, osrm_base, route
+
+    done = 0
+    for d in plan.days:
+        for i, leg in enumerate(d.legs):
+            a, b = d.stops[i].place, d.stops[i + 1].place
+            key = route_key(a, b, leg.mode)
+            r = world.routes.get(key)
+            if not r or r.source != TABLE_SOURCE or leg.mode not in ROAD_MODES:
+                continue
+            try:
+                world.routes[key] = route((a.lat, a.lon), (b.lat, b.lon), "driving")
+                done += 1
+                if osrm_base() == PUBLIC_DEMO:
+                    time.sleep(1.0)
+            except Exception as e:  # noqa: BLE001
+                logger.info("route %s -> %s failed: %s", a.name, b.name, e)
+    return done
+
+
 def snapshot_world(plan: Plan, dest: dict | None, old: World | None = None, emit: Emit = _noop) -> World:
     from services.tools.osrm import PUBLIC_DEMO, osrm_base
 
@@ -188,6 +255,11 @@ def snapshot_world(plan: Plan, dest: dict | None, old: World | None = None, emit
         elif old:
             world.weather.extend(w for w in old.weather if any(h.startswith(day.date.isoformat()) for h in w.hours))
     world.alternatives = curated_alternatives(plan, dest) + (list(old.alternatives) if old else [])
+    # Keep the stop-to-stop table from earlier snapshots, then fill any gaps in one request.
+    for key, r in (old.routes.items() if old else []):
+        if r.source == TABLE_SOURCE and key not in world.routes:
+            world.routes[key] = r
+    add_pair_routes(plan, world)
     return world
 
 

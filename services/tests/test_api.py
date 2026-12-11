@@ -38,7 +38,7 @@ def test_sample_rehearse_fix_apply(client):
     assert r.status_code == 201
     pid, tok, rid = r.json()["id"], r.json()["edit_token"], r.json()["rehearsal_id"]
     reh = client.get(f"/api/rehearsals/{rid}").json()
-    assert reh["score"] == 13 and reh["counts"]["red"] == 3
+    assert reh["score"] == 15 and reh["counts"]["red"] == 3
     red = next(b for b in reh["breakpoints"] if b["rule_id"] == "closed_on_arrival")
     fixes = client.post(f"/api/rehearsals/{rid}/fixes", json={"breakpoint_id": red["id"]}).json()["fixes"]
     assert fixes and fixes[0]["score_after"] > reh["score"] and fixes[0]["diff"]

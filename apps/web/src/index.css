@@ -281,7 +281,7 @@
   transform: none;
 }
 .page-in {
-  animation: page-in 0.45s var(--ease-soft) both;
+  animation: page-in 0.45s var(--ease-soft) backwards;
 }
 @keyframes page-in {
   from { opacity: 0; transform: translateY(8px); }
@@ -290,7 +290,7 @@
   from { opacity: 0; transform: translateY(6px) scale(0.98); }
 }
 .pop-in {
-  animation: pop-in 0.22s var(--ease-soft) both;
+  animation: pop-in 0.22s var(--ease-soft) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }

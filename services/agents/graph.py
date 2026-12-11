@@ -186,10 +186,15 @@ def summarize(plan: Plan, res: RehearsalResult) -> str:
         if reds:
             parts.append(f"{reds} thing{'s' if reds != 1 else ''} will break")
         if ambers:
-            parts.append(f"{ambers} will be tight")
+            noun = "" if reds else f" thing{'s' if ambers != 1 else ''}"
+            parts.append(f"{ambers}{noun} will be tight")
         first = res.reds()[0] if reds else next(b for b in res.breakpoints if b.severity == "amber")
         where = f" at {first.stop_name}" if first.stop_name and first.stop_name not in first.message else ""
-        body = f"{' and '.join(parts).capitalize()}. First, on Day {first.day_index + 1}{where}: {first.message}"
+        msg = first.message.strip()
+        msg = (msg[0].lower() + msg[1:]) if msg[:1].isupper() and not msg[1:2].isupper() else msg
+        msg = msg if msg.endswith((".", "!", "?")) else msg + "."
+        lead = "The first" if len(res.breakpoints) > 1 and (reds + ambers) > 1 else "It"
+        body = f"{' and '.join(parts).capitalize()}. {lead} is on Day {first.day_index + 1}{where}: {msg}"
     spend_pp = max(res.spend_pp.values()) if res.spend_pp else 0
     spend = f" Spend comes to ₹{spend_pp:,.0f} per person" + (f" against ₹{plan.budget_pp:,.0f}." if plan.budget_pp else ".")
     conf = "" if res.confidence >= 0.8 else f" Only {res.confidence:.0%} of the facts are verified, so treat the score as a guide."

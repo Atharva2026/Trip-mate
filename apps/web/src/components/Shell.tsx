@@ -72,8 +72,15 @@ export function Shell() {
           <NavLink to="/trips" className={link}>
             My trips
           </NavLink>
-          <NavLink to="/account" className={link}>
-            {who ? who.user.email : "Sign in"}
+          <NavLink to="/account" className={link} title={who?.user.email}>
+            {who ? (
+              <>
+                <span className="sm:hidden">Account</span>
+                <span className="hidden sm:inline">{who.user.email}</span>
+              </>
+            ) : (
+              "Sign in"
+            )}
           </NavLink>
         </nav>
       </header>

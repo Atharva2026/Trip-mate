@@ -7,6 +7,7 @@ import { api } from "../lib/api";
 import type { Badge } from "../lib/types";
 import { inr } from "../lib/format";
 import { Counts, ScoreStamp } from "../components/Severity";
+import { LoadFailed, PageLoading } from "./NotFound";
 
 export function ShareButton({
   planId,
@@ -126,9 +127,8 @@ export function Squad() {
       }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["share", token] }),
   });
-  if (q.isLoading) return <p className="p-8 text-ink-3">Loading</p>;
-  if (q.isError || !q.data)
-    return <p className="p-8 text-red">{(q.error as Error)?.message}</p>;
+  if (q.isLoading) return <PageLoading label="Opening the shared trip" />;
+  if (q.isError || !q.data) return <LoadFailed error={q.error} what="shared trip" />;
   const { plan, rehearsal, squad } = q.data;
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-8">

@@ -1,7 +1,8 @@
 import { Pause, Play, SkipBack } from "lucide-react";
 import clsx from "clsx";
+import { useEffect, useState } from "react";
 import { SPEEDS, useClock } from "../lib/clock";
-import type { Rehearsal } from "../lib/types";
+import type { Breakpoint, Rehearsal } from "../lib/types";
 import {
   clockFromT,
   fmtClock,
@@ -15,7 +16,38 @@ import { SEVERITY } from "./Severity";
 // "1 h = 4 s" reads as a ratio; on the button the seconds alone are enough.
 const short = (label: string) => label.replace("1 h = ", "");
 
+// Markers closer than this on screen share one diamond, so none hides another.
+const MARKER_GAP_PX = 22;
+
+/** Group problems whose markers would overlap at the track's current width. */
+function clusterMarkers(bps: Breakpoint[], frac: (t: number) => number, widthPx: number) {
+  const minGap = MARKER_GAP_PX / Math.max(1, widthPx);
+  const sorted = [...bps].sort((a, b) => a.t - b.t);
+  const groups: Breakpoint[][] = [];
+  for (const b of sorted) {
+    const last = groups[groups.length - 1];
+    if (last && frac(b.t) - frac(last[0].t) < minGap) last.push(b);
+    else groups.push([b]);
+  }
+  return groups;
+}
+
+/** Width of an element that may mount after the first render (a callback ref, not useRef). */
+function useWidth<T extends HTMLElement>() {
+  const [el, setEl] = useState<T | null>(null);
+  const [width, setWidth] = useState(800);
+  useEffect(() => {
+    if (!el) return;
+    setWidth(el.clientWidth);
+    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [el]);
+  return [setEl, width] as const;
+}
+
 export function PlaybackBar({ r }: { r: Rehearsal }) {
+  const [trackRef, trackWidth] = useWidth<HTMLDivElement>();
   const {
     t,
     playing,
@@ -136,7 +168,7 @@ export function PlaybackBar({ r }: { r: Rehearsal }) {
         </div>
       </div>
 
-      <div className="relative pt-7">
+      <div ref={trackRef} className="relative pt-7">
         {/* The current minute, riding the playhead */}
         <span
           aria-hidden
@@ -147,43 +179,65 @@ export function PlaybackBar({ r }: { r: Rehearsal }) {
         >
           {fmtClock(now)}
         </span>
-        {bps.map((b) => {
-          const on = b.id === selected;
+        {clusterMarkers(bps, frac, trackWidth).map((group) => {
+          const at = group.findIndex((b) => b.id === selected);
+          const on = at >= 0;
+          // Clicking a shared marker steps through its problems in time order.
+          const next = group[(at + 1) % group.length];
+          const worst = group.some((b) => b.severity === "red") ? "red" : "amber";
+          const label = group
+            .map((b) => `${SEVERITY[b.severity].label}: ${b.title}, ${fmtClock(b.sim_time)}`)
+            .join("; ");
           return (
             <button
-              key={b.id}
+              key={group[0].id}
               type="button"
-              aria-label={`${SEVERITY[b.severity].label}: ${b.title}, ${fmtClock(b.sim_time)}`}
+              aria-label={group.length > 1 ? `${group.length} problems. ${label}` : label}
               aria-pressed={on}
               onClick={() => {
-                seek(b.t);
-                select(b.id);
+                seek(next.t);
+                select(next.id);
               }}
               className="group absolute top-3.5 z-10 grid size-6 -translate-x-1/2 place-items-center"
-              style={{ left: pct(b.t) }}
+              style={{ left: `clamp(0.75rem, ${pct(group[0].t)}, calc(100% - 0.75rem))` }}
             >
               <span
                 className={clsx(
                   "size-3 rotate-45 rounded-[2px] border-2 border-white shadow-[var(--shadow-soft)] transition-transform duration-200 group-hover:scale-125",
-                  b.severity === "red" ? "bg-red" : "bg-amber",
+                  worst === "red" ? "bg-red" : "bg-amber",
                   on && "scale-150 ring-2 ring-ink/40",
                 )}
               />
+              {group.length > 1 && (
+                <span
+                  aria-hidden
+                  className="absolute -right-1.5 -top-1.5 grid size-4 place-items-center rounded-full bg-ink text-[0.625rem] font-bold leading-none text-white ring-2 ring-card"
+                >
+                  {group.length}
+                </span>
+              )}
               <span
                 role="tooltip"
                 className={clsx(
-                  "pointer-events-none absolute bottom-full mb-1.5 w-max max-w-56 rounded-lg bg-ink px-2.5 py-1.5 text-left text-xs text-white opacity-0 shadow-[var(--shadow-pop)] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100",
-                  frac(b.t) < 0.2
+                  "pointer-events-none absolute bottom-full mb-1.5 flex w-max max-w-60 flex-col gap-0.5 rounded-lg bg-ink px-2.5 py-1.5 text-left text-xs text-white opacity-0 shadow-[var(--shadow-pop)] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100",
+                  frac(group[0].t) < 0.2
                     ? "left-0"
-                    : frac(b.t) > 0.8
+                    : frac(group[0].t) > 0.8
                       ? "right-0"
                       : "left-1/2 -translate-x-1/2",
                 )}
               >
-                <span className="font-semibold">{b.title}</span>
-                <span className="ml-1.5 tabular-nums text-white/70">
-                  {fmtClock(b.sim_time)}
-                </span>
+                {group.map((b) => (
+                  <span key={b.id} className={clsx(b.id === selected && "underline")}>
+                    <span className="font-semibold">{b.title}</span>
+                    <span className="ml-1.5 tabular-nums text-white/70">
+                      {fmtClock(b.sim_time)}
+                    </span>
+                  </span>
+                ))}
+                {group.length > 1 && (
+                  <span className="text-white/60">Click again for the next one</span>
+                )}
               </span>
             </button>
           );
@@ -243,10 +297,10 @@ export function PlaybackBar({ r }: { r: Rehearsal }) {
             <span
               key={m}
               className={clsx(
-                "tabular absolute",
+                "tabular absolute whitespace-nowrap",
                 at < 0.04
                   ? ""
-                  : at > 0.96
+                  : at > 0.9
                     ? "-translate-x-full"
                     : "-translate-x-1/2",
               )}

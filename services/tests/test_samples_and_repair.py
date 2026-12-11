@@ -71,6 +71,9 @@ def test_reorder_tip_keeps_events_meals_and_clock():
     from services.engine.rehearse import rehearse
 
     doc = json.loads((Path(__file__).resolve().parents[2] / "data" / "samples" / "rishikesh.json").read_text())
+    # This checks the tip's ordering rules, so use the plan's own legs and straight-line
+    # estimates elsewhere: on the stop-to-stop road table the reorder isn't worth suggesting.
+    doc["world"]["routes"] = {k: r for k, r in doc["world"]["routes"].items() if r.get("source") != "OSRM table"}
     res = rehearse(Plan.model_validate(doc["plan"]), World.model_validate(doc["world"]))
     tips = [b for b in res.breakpoints if b.rule_id == "backtracking"]
     assert tips, "expected a reorder tip on Rishikesh day 1"
@@ -78,3 +81,36 @@ def test_reorder_tip_keeps_events_meals_and_clock():
     # The evening Aarti stays just before dinner, and lunch still splits the day.
     assert order[-2:] == ["Ganga Aarti at Triveni Ghat", "Dinner near Laxman Jhula"]
     assert order.index("Lunch near Laxman Jhula") == 3
+
+
+def test_pair_routes_fill_gaps_but_leave_the_plans_legs(gokarna, monkeypatch):
+    """Fixes are scored on the road table; the plan's own legs keep their routes."""
+    from services.agents import resolver
+    from services.engine.models import route_key
+
+    plan, world = gokarna
+    world = world.model_copy(deep=True)
+    world.routes = {k: r for k, r in world.routes.items() if r.source != resolver.TABLE_SOURCE}
+    own = dict(world.routes)
+    calls = []
+
+    def fake_table(points, profile="driving"):
+        calls.append(len(points))
+        n = len(points)
+        return [[0.0 if i == j else 42.0 for j in range(n)] for i in range(n)], [[0.0 if i == j else 30.0 for j in range(n)] for i in range(n)]
+
+    import services.tools.osrm as osrm
+    monkeypatch.setattr(osrm, "table_full", fake_table)
+    monkeypatch.setenv("TRIPMATE_OFFLINE", "0")
+    added = resolver.add_pair_routes(plan, world)
+    assert added > 0 and len(calls) == 1
+    for k, r in own.items():
+        assert world.routes[k] == r
+    d = plan.days[1]
+    first_last = route_key(d.stops[0].place, d.stops[-1].place, "cab")
+    assert world.routes[first_last].minutes == 42.0 and world.routes[first_last].source == resolver.TABLE_SOURCE
+    assert resolver.add_pair_routes(plan, world) == 0  # nothing left to fetch
+
+    monkeypatch.setenv("TRIPMATE_OFFLINE", "1")
+    world.routes = dict(own)
+    assert resolver.add_pair_routes(plan, world) == 0

@@ -319,7 +319,23 @@ class FixAllOutcome:
     applied: list[Applied]
 
 
-def fix_all(plan: Plan, world: World, max_rounds: int = MAX_ROUNDS) -> FixAllOutcome:
+def fix_all(plan: Plan, world: World, max_rounds: int = MAX_ROUNDS, _skip: frozenset[str] = frozenset()) -> FixAllOutcome:
+    out = _fix_all(plan, world, max_rounds, _skip)
+    if _skip:
+        return out
+    # A stop that ends up dropped makes any earlier step that only moved it pointless.
+    # Try again without those steps and keep the shorter run if it scores as well.
+    dropped = {r["name"] for a in out.applied if a.operator == "drop"
+               for d in a.diff for r in d.get("before", []) if r.get("status") == "removed"}
+    wasted = [a for a in out.applied if a.operator != "drop" and any(n in a.summary for n in dropped)]
+    if wasted:
+        alt = _fix_all(plan, world, max_rounds, frozenset(dropped))
+        if alt.result.score >= out.result.score and not alt.result.reds() and len(alt.applied) < len(out.applied):
+            return alt
+    return out
+
+
+def _fix_all(plan: Plan, world: World, max_rounds: int, skip: frozenset[str]) -> FixAllOutcome:
     current = plan
     res = rehearse(current, world)
     applied: list[Applied] = []
@@ -331,7 +347,9 @@ def fix_all(plan: Plan, world: World, max_rounds: int = MAX_ROUNDS) -> FixAllOut
         for bp in reds:
             if bp.id not in {b.id for b in res.reds()}:
                 continue  # an earlier fix this round already removed it
-            best = fixes_for(current, world, res, bp, limit=1)
+            # skip: stop names to drop rather than shuffle (see fix_all).
+            best = [f for f in fixes_for(current, world, res, bp, limit=MAX_FIXES_PER_BREAKPOINT if skip else 1)
+                    if f.operator == "drop" or not any(n in f.summary for n in skip)]
             if not best:
                 continue
             f = best[0]

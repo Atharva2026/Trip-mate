@@ -15,10 +15,10 @@ import { ScoreRing, SeverityBadge } from "./ui";
 import type { Severity } from "../lib/types";
 
 // Day 2 of the Gokarna sample, exactly as the engine rehearses it (see data/samples/gokarna.json).
-// Scores are the sample's real ones: 13 as written (3 break, 1 tight, 2 tips), 90 after Fix all.
+// Scores are the sample's real ones: 15 as written (3 break, 1 tight, 1 tip), 90 after Fix all.
 const M0 = 6 * 60;
 const M1 = 21 * 60 + 30;
-const SCORE = 13;
+const SCORE = 15;
 const FIXED = 90;
 const hm = (s: string) => {
   const [h, m] = s.split(":").map(Number);
@@ -417,7 +417,7 @@ export function HeroRehearsal({
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-tile)] bg-route-wash px-4 py-3">
           <p className="text-sm text-ink-2">
             <span className="font-semibold text-ink">Fix all</span> moves the
-            day around until nothing breaks: 13 becomes 90.
+            day around until nothing breaks: 15 becomes 90.
           </p>
           <button
             type="button"
