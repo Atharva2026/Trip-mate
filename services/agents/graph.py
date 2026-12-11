@@ -202,8 +202,10 @@ def narrator(state: IntakeState, config: RunnableConfig | None = None) -> Intake
     res = RehearsalResult.model_validate(state["result"])
     text = summarize(plan, res)
     if llm.available():
-        better = llm.chat("Rewrite this trip rehearsal summary in two friendly, plain sentences. Keep every number exactly.",
-                          text, max_tokens=200)
+        better = llm.chat("Rewrite this trip rehearsal summary in two friendly, plain sentences addressed to the traveller "
+                          "as 'you'. The trip has not happened yet: this is a simulation of their plan, so write in the "
+                          "present or future tense. Keep every number and place name exactly; add no new facts.",
+                          text, max_tokens=300)
         if better and all(str(n) in better for n in re.findall(r"\d+", text)[:3]):
             text = better.strip()
     _emit(config, "narrator", "done", text)

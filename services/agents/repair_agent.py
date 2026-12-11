@@ -20,13 +20,16 @@ from .resolver import overpass_alternatives
 
 logger = logging.getLogger("tripmate.repair_agent")
 
-REPAIR_SYSTEM = """You fix one problem in a day of a trip plan. Propose up to 3 small changes as JSON:
-[{"operator": "shift_time", "stop_id": str, "new_start": "HH:MM"} |
- {"operator": "reorder", "stop_id": str, "new_index": int} |
- {"operator": "change_mode", "leg_index": int, "mode": "cab"|"walk"|"bus"|"car"|"bike"} |
- {"operator": "move_day", "stop_id": str, "day_index": int} |
- {"operator": "drop", "stop_id": str},
- plus "summary": one short sentence for the traveller]. Prefer the smallest change."""
+REPAIR_SYSTEM = """You fix one problem in a day of a trip plan. Propose up to 3 small changes as a JSON array.
+Each element is ONE object holding the change and its own "summary" (one short sentence for the traveller).
+Allowed changes:
+ {"operator": "shift_time", "stop_id": str, "new_start": "HH:MM", "summary": str}
+ {"operator": "reorder", "stop_id": str, "new_index": int, "summary": str}
+ {"operator": "change_mode", "leg_index": int, "mode": "cab"|"walk"|"bus"|"car"|"bike", "summary": str}
+ {"operator": "move_day", "stop_id": str, "day_index": int, "summary": str}
+ {"operator": "drop", "stop_id": str, "summary": str}
+Example: [{"operator": "shift_time", "stop_id": "d1s3", "new_start": "16:00", "summary": "Visit the fort at 4 pm, after it reopens."}]
+Prefer the smallest change."""
 
 
 def llm_candidates(plan: Plan, bp: Breakpoint) -> list[Candidate]:
@@ -40,7 +43,12 @@ def llm_candidates(plan: Plan, bp: Breakpoint) -> list[Candidate]:
             lines.append(f"   leg {i}: {day.legs[i].mode}")
     data = llm.chat_json(REPAIR_SYSTEM, "\n".join(lines) + f"\nProblem: {bp.title}: {bp.message}", max_tokens=800)
     out: list[Candidate] = []
-    for item in data if isinstance(data, list) else []:
+    items = [i for i in data if isinstance(i, dict)] if isinstance(data, list) else []
+    # Some models put each summary in its own element after the change; fold it back in.
+    for prev, cur in zip(items, items[1:]):
+        if prev.get("operator") and not prev.get("summary") and not cur.get("operator") and cur.get("summary"):
+            prev["summary"] = cur["summary"]
+    for item in items:
         try:
             op = item.get("operator")
             summary = (item.get("summary") or "").strip()[:160]
